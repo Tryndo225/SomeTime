@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,14 +16,25 @@ public class PlayerController : MonoBehaviour
     [Header("Movement Settings")]
     [SerializeField] private float groundedMoveSpeed = 5f;
 
-    [SerializeField] private float airMoveSpeed = 2.5f;
+    [SerializeField] private float airMoveSpeed = 0.02f;
 
     [SerializeField] private float jumpForce = 5f;
+
+    [SerializeField] private float wallBounceForce = 3f;
+    [SerializeField] private float wallSlideDelay = 0.5f;
+    [SerializeField] private float wallSlideSpeed = 1f;
 
     [Header("Ground Check Settings")]
     [SerializeField] private LayerMask groundLayer;
 
-    [SerializeField] private float groundCheckDistance = 0.1f;
+    [SerializeField] private float groundCheckDistance = 0.02f;
+    [SerializeField] private float groundCheckOffset = 0.05f;
+
+    [Header("Wall Check Settings")]
+    [SerializeField] private LayerMask wallLayer;
+
+    [SerializeField] private float wallCheckDistance = 0.02f;
+    [SerializeField] private float wallCheckOffset = 0.05f;
 
     [Header("Inputs")]
     [SerializeField] private InputActionProperty jumpAction;
@@ -31,6 +43,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private bool autoAssign = true;
 
     private bool _isGrounded;
+    private int _isWalled;
+    private float _wallSlideTimer;
 
     private void Awake()
     {
@@ -117,7 +131,11 @@ public class PlayerController : MonoBehaviour
         if (col != null)
         {
             Gizmos.color = _isGrounded ? Color.green : Color.red;
-            Gizmos.DrawLine(new Vector2(col.bounds.min.x, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.max.x, col.bounds.min.y - groundCheckDistance));
+            Gizmos.DrawLine(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - groundCheckDistance));
+
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawLine(new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.max.y - wallCheckOffset));
+            Gizmos.DrawLine(new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.max.y - wallCheckOffset));
         }
     }
 
@@ -126,8 +144,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        // Ground Check
-        _isGrounded = Physics2D.Linecast(new Vector2(col.bounds.min.x, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.max.x, col.bounds.min.y - groundCheckDistance), groundLayer);
+        GroundedCheck();
         animator.SetBool("isGrounded", _isGrounded);
 
         if (Mathf.Abs(rb.linearVelocity.x) > 0)
@@ -140,15 +157,59 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private bool GroundedCheck()
+    {
+        _isGrounded = Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - groundCheckDistance), groundLayer);
+        return _isGrounded;
+    }
+
+    private bool WallCheck()
+    {
+        if (Physics2D.Linecast(new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.max.y - wallCheckOffset), wallLayer))
+        {
+            _isWalled = -1;
+            return true;
+        }
+        if (Physics2D.Linecast(new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.max.y - wallCheckOffset), wallLayer))
+        {
+            _isWalled = 1;
+            return true;
+        }
+        _isWalled = 0;
+        return false;
+    }
+
     private void FixedUpdate()
     {
-        // Movement
+        GroundedCheck();
+
         float moveInput = moveAction.action.ReadValue<float>();
         if (moveInput != 0f)
         {
             Vector3 scale = transform.localScale;
             scale.x = Mathf.Sign(moveInput) * Mathf.Abs(scale.x);
             transform.localScale = scale;
+        }
+
+        if (!_isGrounded && WallCheck() && Mathf.Sign(moveInput) == Mathf.Sign(_isWalled))
+        {
+            if (_wallSlideTimer > wallSlideDelay)
+            {
+                _wallSlideTimer = wallSlideDelay;
+            }
+            else if (_wallSlideTimer <= 0f)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, -wallSlideSpeed);
+            }
+            else
+            {
+                _wallSlideTimer -= Time.fixedDeltaTime;
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            }
+        }
+        else
+        {
+            _wallSlideTimer = 2f * wallSlideDelay;
         }
 
         float currentMoveSpeed = _isGrounded ? groundedMoveSpeed : airMoveSpeed;
@@ -165,9 +226,14 @@ public class PlayerController : MonoBehaviour
 
     private void OnJumpPerformed(InputAction.CallbackContext context)
     {
-        if (_isGrounded)
+        if (GroundedCheck())
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode2D.Impulse);
+        }
+        else if (WallCheck())
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode2D.Impulse);
+            rb.AddForce(Vector3.right * wallBounceForce * -_isWalled, ForceMode2D.Impulse);
         }
     }
 }
