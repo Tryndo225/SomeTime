@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
@@ -46,6 +47,8 @@ public class PlayerController : MonoBehaviour
     private int _isWalled;
     private float _wallSlideTimer;
 
+    // -- Component Setup --
+    // ---------------------
     private void Awake()
     {
         SetUp();
@@ -125,7 +128,6 @@ public class PlayerController : MonoBehaviour
 
     // -- Gizmos & Debug --
     // --------------------
-
     private void OnDrawGizmos()
     {
         if (col != null)
@@ -142,21 +144,96 @@ public class PlayerController : MonoBehaviour
     // -- Physics & Movement --
     // ------------------------
 
+    // -- Update Methods --
     private void Update()
     {
-        GroundedCheck();
-        animator.SetBool("isGrounded", _isGrounded);
+        float moveInput = moveAction.action.ReadValue<float>();
+        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.1f);
+        animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.02f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.02f), groundLayer));
+        var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
+        var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
+        animator.SetBool("WallLeft", WLeft);
+        animator.SetBool("WallRight", WRight);
+        HandleRotation(moveInput, WLeft);
+    }
 
-        if (Mathf.Abs(rb.linearVelocity.x) > 0)
+    private void FixedUpdate()
+    {
+        GroundedCheck();
+        float moveInput = moveAction.action.ReadValue<float>();
+        HandleWall(moveInput);
+        HandleXMovement(moveInput);
+    }
+
+    // -- Update Helpers --
+    private void HandleRotation(float moveInput, bool ovrd)
+    {
+        if (ovrd)
         {
-            animator.SetBool("isMoving", true);
+            transform.localScale = new Vector2(Mathf.Abs(transform.localScale.x), Mathf.Abs(transform.localScale.y));
+            return;
         }
-        else
+
+        if (moveInput != 0f)
         {
-            animator.SetBool("isMoving", false);
+            Vector3 scale = transform.localScale;
+            scale.x = Mathf.Sign(moveInput) * Mathf.Abs(scale.x);
+            transform.localScale = scale;
         }
     }
 
+    private void HandleWall(float moveInput)
+    {
+        if (!_isGrounded && WallCheck() && (moveInput < 0 && _isWalled < 0) || (moveInput > 0 && _isWalled > 0))
+        {
+            if (_wallSlideTimer > wallSlideDelay)
+            {
+                _wallSlideTimer = wallSlideDelay;
+            }
+            else if (_wallSlideTimer <= 0f)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, -wallSlideSpeed));
+            }
+            else
+            {
+                _wallSlideTimer -= Time.fixedDeltaTime;
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, 0f));
+            }
+        }
+        else
+        {
+            _wallSlideTimer = 2f * wallSlideDelay;
+        }
+    }
+
+    private void HandleXMovement(float moveInput)
+    {
+        float currentMoveSpeed = _isGrounded ? groundedMoveSpeed : airMoveSpeed;
+        if (_isGrounded)
+        {
+            rb.linearVelocity = new Vector2(moveInput * currentMoveSpeed, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.AddForce(new Vector2(moveInput * currentMoveSpeed, 0f), ForceMode2D.Impulse);
+        }
+    }
+
+    // -- Action Methods --
+    private void OnJumpPerformed(InputAction.CallbackContext context)
+    {
+        if (GroundedCheck())
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode2D.Impulse);
+        }
+        else if (WallCheck())
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode2D.Impulse);
+            rb.AddForce(Vector3.right * wallBounceForce * -_isWalled, ForceMode2D.Impulse);
+        }
+    }
+
+    // -- Check Methods --
     private bool GroundedCheck()
     {
         _isGrounded = Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - groundCheckDistance), groundLayer);
@@ -177,63 +254,5 @@ public class PlayerController : MonoBehaviour
         }
         _isWalled = 0;
         return false;
-    }
-
-    private void FixedUpdate()
-    {
-        GroundedCheck();
-
-        float moveInput = moveAction.action.ReadValue<float>();
-        if (moveInput != 0f)
-        {
-            Vector3 scale = transform.localScale;
-            scale.x = Mathf.Sign(moveInput) * Mathf.Abs(scale.x);
-            transform.localScale = scale;
-        }
-
-        if (!_isGrounded && WallCheck() && Mathf.Sign(moveInput) == Mathf.Sign(_isWalled))
-        {
-            if (_wallSlideTimer > wallSlideDelay)
-            {
-                _wallSlideTimer = wallSlideDelay;
-            }
-            else if (_wallSlideTimer <= 0f)
-            {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, -wallSlideSpeed);
-            }
-            else
-            {
-                _wallSlideTimer -= Time.fixedDeltaTime;
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-            }
-        }
-        else
-        {
-            _wallSlideTimer = 2f * wallSlideDelay;
-        }
-
-        float currentMoveSpeed = _isGrounded ? groundedMoveSpeed : airMoveSpeed;
-
-        if (_isGrounded)
-        {
-            rb.linearVelocity = new Vector2(moveInput * currentMoveSpeed, rb.linearVelocity.y);
-        }
-        else
-        {
-            rb.AddForce(new Vector2(moveInput * currentMoveSpeed, 0f), ForceMode2D.Impulse);
-        }
-    }
-
-    private void OnJumpPerformed(InputAction.CallbackContext context)
-    {
-        if (GroundedCheck())
-        {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode2D.Impulse);
-        }
-        else if (WallCheck())
-        {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode2D.Impulse);
-            rb.AddForce(Vector3.right * wallBounceForce * -_isWalled, ForceMode2D.Impulse);
-        }
     }
 }
