@@ -8,75 +8,92 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField, ReadOnly] private Rigidbody2D rb;
+    [SerializeField, ReadOnly]
+    private Rigidbody2D rb;
 
-    [SerializeField, ReadOnly] private Collider2D col;
-    [SerializeField, ReadOnly] private Animator animator;
+    [SerializeField, ReadOnly]
+    private Collider2D col;
 
-    [Header("Movement")]
-    [SerializeField] private float maxGroundSpeed = 6f;
+    [SerializeField, ReadOnly]
+    private Animator animator;
 
-    [SerializeField] private float maxAirSpeed = 6f;
-    [SerializeField] private float groundAccel = 60f;
-    [SerializeField] private float groundDecel = 70f;
-    [SerializeField] private float airAccel = 30f;
-    [SerializeField] private float airDecel = 10f;
-    [SerializeField] private float groundFriction = 10f; // extra stop help when grounded and no input
-    [SerializeField] private float airNoInputDecel = 0f;// decel when NO input in air (0 = keep momentum)
+    [Header("Movement Settings")]
+    [SerializeField]
+    private float groundedMoveSpeed = 5f;
 
-    [Header("Jump")]
-    [SerializeField] private float jumpForce = 12f;
+    [SerializeField]
+    private float airMoveSpeed = 0.02f;
 
-    [SerializeField] private float coyoteTime = 0.12f;
-    [SerializeField] private float jumpBufferTime = 0.12f;
-    [SerializeField] private float fallGravityMul = 1.6f;   // extra gravity when falling
-    [SerializeField] private float jumpCutMul = 2.0f;       // extra gravity when jump released early
-    [SerializeField] private float maxFallSpeed = 20f;
+    [SerializeField]
+    private float airMoveSpeedCap = 3f;
 
-    [Header("Walls")]
-    [SerializeField] private float wallSlideSpeed = 2.5f;
+    [SerializeField]
+    private float jumpHeight = 2f;
 
-    [SerializeField] private float wallStickTime = 0.2f;
-    [SerializeField] private Vector2 wallJumpForce = new Vector2(10f, 12f);
-    [SerializeField] private float wallJumpControlLock = 0.15f; // short delay before regaining horizontal control
+    [SerializeField]
+    private float jumpSpeed = 1f;
 
-    [Header("Ground Check")]
-    [SerializeField] private LayerMask groundLayer;
+    [SerializeField]
+    private float jumpBuffer = 0.2f;
 
-    [SerializeField] private float groundCheckDistance = 0.02f;
-    [SerializeField] private float groundCheckOffset = 0.05f;
+    [SerializeField]
+    private float wallBounceForce = 3f;
 
-    [Header("Wall Check")]
-    [SerializeField] private LayerMask wallLayer;
+    [SerializeField]
+    private float wallSlideDelay = 0.5f;
 
-    [SerializeField] private float wallCheckDistance = 0.02f;
-    [SerializeField] private float wallCheckOffset = 0.05f;
-    [SerializeField] private float wallRegrabCooldown = 0.30f; // time you cannot re-stick after walljump
-    [SerializeField] private float minWallJumpAwaySpeedX = 9f; // guaranteed horizontal speed away from wall
+    [SerializeField]
+    private float wallSlideSpeed = 1f;
+
+    [Header("Push Settings")]
+    [SerializeField] private LayerMask pushLayer;
+
+    [SerializeField] private float pushSpeed = 1f;
+
+    [Header("Ground Check Settings")]
+    [SerializeField]
+    private LayerMask groundLayer;
+
+    [SerializeField]
+    private float groundCheckDistance = 0.02f;
+
+    [SerializeField]
+    private float groundCheckOffset = 0.05f;
+
+    [SerializeField, Range(1, 10)]
+    private int groundCheckZones = 3;
+
+    [Header("Wall Check Settings")]
+    [SerializeField]
+    private LayerMask wallLayer;
+
+    [SerializeField]
+    private float wallCheckDistance = 0.02f;
+
+    [SerializeField]
+    private float wallCheckOffset = 0.05f;
+
+    [SerializeField, Range(1, 10)]
+    private int wallCheckZones = 3;
 
     [Header("Inputs")]
-    [SerializeField] private InputActionProperty jumpAction;
+    [SerializeField]
+    private InputActionProperty jumpAction;
 
-    [SerializeField] private InputActionProperty moveAction;
-    [SerializeField] private bool autoAssign = true;
+    [SerializeField]
+    private InputActionProperty moveAction;
 
     // state
+    [SerializeField] private bool autoAssign = true;
     public bool _isGrounded { get; private set; }
+    private int _isWalled;
+    private float _wallSlideTimer;
+    private float _jumpBufferTimer;
 
-    private int _isWalled; // -1 left, 1 right, 0 none
-    private float _timeSinceGrounded;
-    private float _timeSinceJumpPressed;
-    private bool _jumpHeld;
-    private float _wallStickCounter;
-    private float _wallControlLockTimer;
+    private bool _isMoving;
 
-    private float _moveInput; // raw input
-    private float _targetSpeed; // desiredspeed
-    private float _wallRegrabTimer;
-    private int _lastWallSide;
-
-    // Setup
-    // -----
+    // -- Component Setup -- //
+    // ---------------------
     private void Awake()
     {
         SetUp();
@@ -92,42 +109,38 @@ public class PlayerController : MonoBehaviour
         SetUp();
     }
 
+    private void Start()
+    {
+        _jumpBufferTimer = float.MinValue;
+    }
+
     private void SetUp()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
-
         if (autoAssign)
+        {
             AssignInputs();
+        }
     }
 
+    // -- Input Managing -- //
+    // --------------------
     private void OnEnable()
     {
-        if (jumpAction.action != null)
-        {
-            jumpAction.action.Enable();
-            jumpAction.action.performed += OnJumpPerformed;
-            jumpAction.action.canceled += OnJumpCanceled;
-        }
-        if (moveAction.action != null)
-        {
-            moveAction.action.Enable();
-        }
+        jumpAction.action.Enable();
+        moveAction.action.Enable();
+        jumpAction.action.performed += OnJumpPerformed;
+        jumpAction.action.canceled += OnJumpCanceled;
     }
 
     private void OnDisable()
     {
-        if (jumpAction.action != null)
-        {
-            jumpAction.action.performed -= OnJumpPerformed;
-            jumpAction.action.canceled -= OnJumpCanceled;
-            jumpAction.action.Disable();
-        }
-        if (moveAction.action != null)
-        {
-            moveAction.action.Disable();
-        }
+        jumpAction.action.performed -= OnJumpPerformed;
+        jumpAction.action.canceled -= OnJumpCanceled;
+        jumpAction.action.Disable();
+        moveAction.action.Disable();
     }
 
     private void AssignInputs()
@@ -138,8 +151,7 @@ public class PlayerController : MonoBehaviour
 
     private InputAction JumpDefaultAction()
     {
-        var action = new InputAction(type: InputActionType.Button);
-        action.AddBinding("<Keyboard>/space");
+        var action = new InputAction();
         action.AddBinding("<Keyboard>/w");
         action.AddBinding("<Gamepad>/buttonSouth");
         return action;
@@ -147,7 +159,7 @@ public class PlayerController : MonoBehaviour
 
     private InputAction MoveDefaultAction()
     {
-        var action = new InputAction(type: InputActionType.Value, expectedControlType: "Axis");
+        var action = new InputAction();
         action.AddCompositeBinding("1DAxis")
             .With("negative", "<Keyboard>/a")
             .With("positive", "<Keyboard>/d");
@@ -159,301 +171,254 @@ public class PlayerController : MonoBehaviour
 
     private void EnsureBound(ref InputActionProperty property, InputAction defaultAction)
     {
-        if (property.action == null)
-            property = new InputActionProperty(defaultAction);
+        if (property == null) property = new InputActionProperty(defaultAction);
     }
 
-    // Update (inputs/anim)
+    // -- Gizmos & Debug -- //
     // --------------------
+    private void OnDrawGizmos()
+    {
+        if (col != null)
+        {
+            float amountPerZone = (col.bounds.size.x - 2 * groundCheckOffset) / (groundCheckZones);
+            for (int i = 0; i < groundCheckZones; ++i)
+            {
+                Gizmos.color = Physics2D.Linecast(new Vector2(col.bounds.min.x + groundCheckOffset + i * amountPerZone, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.min.x + groundCheckOffset + (i + 1) * amountPerZone, col.bounds.min.y - groundCheckDistance), groundLayer) ? Color.green : Color.red;
+                Gizmos.DrawLine(new Vector2(col.bounds.min.x + groundCheckOffset + i * amountPerZone, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.min.x + groundCheckOffset + (i + 1) * amountPerZone, col.bounds.min.y - groundCheckDistance));
+            }
+
+            amountPerZone = (col.bounds.size.y - 2 * wallCheckOffset) / (wallCheckZones);
+            for (int i = 0; i < wallCheckZones; ++i)
+            {
+                Gizmos.color = Physics2D.Linecast(new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + wallCheckOffset + i * amountPerZone), new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + (i + 1) * amountPerZone), wallLayer) ? Color.green : Color.red;
+                Gizmos.DrawLine(new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + wallCheckOffset + i * amountPerZone), new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + (i + 1) * amountPerZone));
+                Gizmos.color = Physics2D.Linecast(new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + wallCheckOffset + i * amountPerZone), new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + (i + 1) * amountPerZone), wallLayer) ? Color.green : Color.red;
+                Gizmos.DrawLine(new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + wallCheckOffset + i * amountPerZone), new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + (i + 1) * amountPerZone));
+            }
+        }
+    }
+
+    // -- Physics & Movement -- //
+    // ------------------------
+    // -- Update Methods --
     private void Update()
     {
-        // read input
-        _moveInput = moveAction.action.ReadValue<float>();
-
-        // animator flags (use velocity for snappier feel)
-        var v = rb.linearVelocity;
-        animator.SetBool("isMoving", Mathf.Abs(v.x) > 0.1f);
-        animator.SetBool("isGrounded", _isGrounded);
-
-        // wall anims (only true if pressing into wall)
-        bool wallLeft = IsWallLeft() && _moveInput < 0f;
-        bool wallRight = IsWallRight() && _moveInput > 0f;
-        animator.SetBool("WallLeft", wallLeft);
-        animator.SetBool("WallRight", wallRight);
-
-        // face direction (don't flip during forced wall cling)
-        if (_moveInput != 0f && _wallControlLockTimer <= 0f)
-        {
-            var s = transform.localScale;
-            s.x = Mathf.Sign(_moveInput) * Mathf.Abs(s.x);
-            transform.localScale = s;
-        }
-
-        if (_wallRegrabTimer > 0f) _wallRegrabTimer -= Time.deltaTime;
-
-        // jump buffer timer
-        _timeSinceJumpPressed += Time.unscaledDeltaTime;
-        // coyote timer
-        if (_isGrounded) _timeSinceGrounded = 0f;
-        else _timeSinceGrounded += Time.unscaledDeltaTime;
-
-        if (_wallStickCounter > 0f) _wallStickCounter -= Time.deltaTime;
-        if (_wallControlLockTimer > 0f) _wallControlLockTimer -= Time.deltaTime;
+        float moveInput = moveAction.action.ReadValue<float>();
+        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f);
+        animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.02f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.02f), groundLayer));
+        var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.02f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.02f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
+        var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.02f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.02f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
+        animator.SetBool("onWall", WLeft || WRight);
+        HandleRotation(moveInput);
     }
 
-    // FixedUpdate (physics)
-    // ---------------------
     private void FixedUpdate()
     {
-        // ground and wall checks first
-        GroundedCheck();
-        WallCheck();
-
-        HandleHorizontal();
-        HandleVerticalGravity(); // variable jump, fall multipliers, wall slide clamp
-    }
-
-    // Input callbacks
-    // ---------------
-    private void OnJumpPerformed(InputAction.CallbackContext ctx)
-    {
-        _jumpHeld = true;
-        _timeSinceJumpPressed = 0f;
-
-        TryJump(); // immediate try for buffer-less feel
-    }
-
-    private void OnJumpCanceled(InputAction.CallbackContext ctx)
-    {
-        _jumpHeld = false;
-        // Jump cut handled in gravity step
-    }
-
-    // Movement helpers
-    // ----------------
-
-    private void HandleHorizontal()
-    {
-        bool controlLocked = _wallControlLockTimer > 0f;
-
-        float current = rb.linearVelocity.x;
-        float maxSpeed = _isGrounded ? maxGroundSpeed : maxAirSpeed;
-
-        // Base desired speed from input (unless control-locked)
-        float desired = controlLocked
-            ? Mathf.Sign(current) * Mathf.Min(Mathf.Abs(current), maxSpeed)
-            : _moveInput * maxSpeed;
-
-        // During regrab cooldown, ignore input that pushes back toward the wall we jumped from
-        if (_wallRegrabTimer > 0f && _lastWallSide != 0)
+        if (Time.time - _jumpBufferTimer < jumpBuffer)
         {
-            // If input is toward the last wall, suppress it
-            if (Mathf.Abs(_moveInput) > 0.01f && Mathf.Sign(_moveInput) == _lastWallSide)
-                desired = current;
-
-            // Also, don’t allow velocity to turn back toward that wall
-            if (Mathf.Abs(current) > 0.01f && Mathf.Sign(current) == _lastWallSide)
-                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            Jump();
         }
 
-        // Choose accel/decel behavior
-        float accel, decel;
-        if (_isGrounded)
+        GroundedCheck();
+        float moveInput = moveAction.action.ReadValue<float>();
+        HandlePushing(moveInput);
+        HandleWall(moveInput);
+        HandleHorizontalMovement(moveInput);
+    }
+
+    // -- Update Helpers --
+    private void HandleRotation(float moveInput)
+    {
+        if (moveInput != 0f)
         {
-            accel = groundAccel;
-            decel = groundDecel;
+            Vector3 scale = transform.localScale;
+            scale.x = Mathf.Sign(moveInput) * Mathf.Abs(scale.x);
+            transform.localScale = scale;
+        }
+    }
+
+    private void HandlePushing(float moveInput)
+    {
+        Vector2 boundsUp;
+        Vector2 boundsDown;
+        if (moveInput > 0)
+        {
+            boundsUp = new Vector2(col.bounds.max.x + 0.1f, col.bounds.max.y);
+            boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y);
         }
         else
         {
-            // In the air:
-            // - if no input: use very small/no decel (keep momentum)
-            // - if accelerating in same direction: use airAccel
-            // - if braking (changing direction): use airDecel
-            bool noInput = Mathf.Abs(desired) < 0.01f;
-            bool sameDir = Mathf.Sign(desired) == Mathf.Sign(current);
-
-            if (noInput) { accel = 0f; decel = airNoInputDecel; }
-            else if (sameDir) { accel = airAccel; decel = airAccel; }
-            else { accel = airDecel; decel = airDecel; }
+            boundsUp = new Vector2(col.bounds.min.x - 0.1f, col.bounds.max.y);
+            boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y);
         }
+        var hit = Physics2D.Linecast(boundsUp, boundsDown, pushLayer);
 
-        float speedDiff = desired - current;
-        float rate = (Mathf.Abs(desired) > 0.01f) ? accel : decel;
-
-        rb.AddForce(new Vector2(speedDiff * rate, 0f), ForceMode2D.Force);
-
-        // Ground-only extra friction when stopping (keep it off in air)
-        if (_isGrounded && Mathf.Abs(_moveInput) < 0.01f && Mathf.Abs(rb.linearVelocity.x) < 2f)
+        if (GroundedCheck() && hit)
         {
-            float fric = Mathf.Min(Mathf.Abs(rb.linearVelocity.x), groundFriction);
-            rb.AddForce(new Vector2(-Mathf.Sign(rb.linearVelocity.x) * fric, 0f), ForceMode2D.Impulse);
+            hit.transform.GetComponent<PushableBlock2D>().Push(moveInput);
+            animator.SetBool("isPushing", true);
+        }
+        else
+        {
+            animator.SetBool("isPushing", false);
         }
     }
 
-    private void HandleVerticalGravity()
+    private void HandleWall(float moveInput)
     {
-        var v = rb.linearVelocity;
-
-        // Wall slide handling
-        bool sliding = !_isGrounded && _isWalled != 0 && ((_isWalled < 0 && _moveInput < 0) || (_isWalled > 0 && _moveInput > 0));
-        if (sliding)
+        if (!_isGrounded && WallCheck() && (moveInput < 0 && _isWalled < 0) || (moveInput > 0 && _isWalled > 0) && rb.linearVelocity.y <= 0f)
         {
-            _wallStickCounter = Mathf.Max(_wallStickCounter, wallStickTime);
-            if (v.y < -wallSlideSpeed)
-                v.y = -wallSlideSpeed;
-            rb.linearVelocity = v;
+            if (_wallSlideTimer > wallSlideDelay)
+            {
+                _wallSlideTimer = wallSlideDelay;
+            }
+            else if (_wallSlideTimer <= 0f)
+            {
+                if (rb.linearVelocity.y < 0f)
+                {
+                    rb.linearVelocity = new Vector2(rb.linearVelocity.x, -wallSlideSpeed);
+                }
+            }
+            else
+            {
+                _wallSlideTimer -= Time.fixedDeltaTime;
+                if (rb.linearVelocity.y < 0f)
+                {
+                    rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+                }
+            }
         }
-
-        // Variable gravity (better jump feel)
-        float extraGrav = 0f;
-
-        if (v.y < 0f)
+        else
         {
-            // falling
-            extraGrav = Physics2D.gravity.y * (fallGravityMul - 1f);
+            _wallSlideTimer = 2f * wallSlideDelay;
         }
-        else if (v.y > 0f && !_jumpHeld)
-        {
-            // jump cut (released early)
-            extraGrav = Physics2D.gravity.y * (jumpCutMul - 1f);
-        }
-
-        if (sliding)
-        {
-            // while sliding, rely on slide clamp; no extra gravity
-            extraGrav = 0f;
-        }
-
-        if (extraGrav != 0f)
-            rb.AddForce(new Vector2(0f, extraGrav * rb.gravityScale), ForceMode2D.Force);
-
-        // Cap maximum fall speed
-        if (rb.linearVelocity.y < -maxFallSpeed)
-        {
-            var c = rb.linearVelocity;
-            c.y = -maxFallSpeed;
-            rb.linearVelocity = c;
-        }
-
-        // If jump was buffered and we just became grounded or stuck to wall, try again
-        if (_timeSinceJumpPressed <= jumpBufferTime)
-            TryJump();
     }
 
-    private void TryJump()
+    private void HandleHorizontalMovement(float moveInput)
     {
-        // 1) Grounded or within coyote
-        if (_timeSinceGrounded <= coyoteTime)
+        float currentMoveSpeed = _isGrounded ? groundedMoveSpeed : airMoveSpeed;
+        if (_isGrounded)
         {
-            var v = rb.linearVelocity;
-            v.y = 0f; // consistent jump height
-            rb.linearVelocity = v;
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-
-            _timeSinceJumpPressed = jumpBufferTime + 1f; // consume buffer
-            _timeSinceGrounded = coyoteTime + 1f;
-            return;
+            rb.linearVelocity = new Vector2(moveInput * currentMoveSpeed, rb.linearVelocity.y);
         }
-
-        if (_isWalled != 0 && ((_isWalled < 0 && _moveInput < 0f) || (_isWalled > 0 && _moveInput > 0f)))
+        else
         {
-            int side = _isWalled;       // wall we’re on: -1 = left, 1 = right
-            int away = -side;           // direction away from wall
-
-            _lastWallSide = side;
-            _wallRegrabTimer = wallRegrabCooldown;
-            _wallControlLockTimer = Mathf.Max(_wallControlLockTimer, wallJumpControlLock);
-
-            // Guarantee a strong push *away* horizontally, and reset vertical before applying jump
-            Vector2 v = rb.linearVelocity;
-            v.x = away * Mathf.Max(minWallJumpAwaySpeedX, Mathf.Abs(v.x));
-            v.y = 0f;
-            rb.linearVelocity = v;
-
-            // Vertical kick
-            rb.AddForce(new Vector2(0f, wallJumpForce.y), ForceMode2D.Impulse);
-
-            // Face away immediately
-            var s = transform.localScale;
-            s.x = away * Mathf.Abs(s.x);
-            transform.localScale = s;
-
-            // consume buffer
-            _timeSinceJumpPressed = jumpBufferTime + 1f;
-            return;
+            if (Mathf.Abs(rb.linearVelocity.x) < airMoveSpeedCap || Mathf.Abs(rb.linearVelocity.x) > Mathf.Abs(rb.linearVelocity.x + moveInput * currentMoveSpeed))
+            {
+                rb.AddForce(new Vector2(moveInput * currentMoveSpeed, 0f), ForceMode2D.Impulse);
+            }
         }
     }
 
-    // Checks
-    // ------
+    // -- Action Methods --
+    private void OnJumpPerformed(InputAction.CallbackContext context)
+    {
+        _jumpBufferTimer = Time.time;
+        Jump();
+    }
 
+    private void Jump()
+    {
+        if (GroundedCheck())
+        {
+            _jumpBufferTimer = 0f;
+            StartCoroutine(JumpCoroutine(jumpHeight, jumpSpeed));
+        }
+        else if (WallCheck())
+        {
+            _jumpBufferTimer = 0f;
+            StartCoroutine(WallJumpCoroutine(jumpHeight, -_isWalled * wallBounceForce, jumpSpeed));
+        }
+    }
+
+    private IEnumerator JumpCoroutine(float jumpAmount, float jumpSpeed)
+    {
+        float initialY = rb.position.y;
+        float targetY = initialY + jumpAmount;
+        while (rb.position.y < targetY)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpSpeed);
+            yield return new WaitForFixedUpdate();
+        }
+        StartCoroutine(CancelCoroutine());
+    }
+
+    private IEnumerator WallJumpCoroutine(float jumpAmountY, float jumpSpeedX, float jumpSpeedY)
+    {
+        float initialY = rb.position.y;
+
+        float targetY = initialY + jumpAmountY;
+
+        while (rb.position.y < targetY)
+        {
+            rb.linearVelocity = new Vector2(jumpSpeedX, jumpSpeedY);
+            yield return new WaitForFixedUpdate();
+        }
+        StartCoroutine(CancelCoroutine());
+    }
+
+    private void OnJumpCanceled(InputAction.CallbackContext context)
+    {
+        StopAllCoroutines();
+        StartCoroutine(CancelCoroutine());
+    }
+
+    private IEnumerator CancelCoroutine()
+    {
+        while (rb.linearVelocity.y > 0f)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y / 2);
+            yield return new WaitForFixedUpdate();
+        }
+    }
+
+    // -- Check Methods --
     private bool GroundedCheck()
     {
-        // Line from inner-left to inner-right at a small distance below feet
-        Vector2 a = new Vector2(col.bounds.min.x + groundCheckOffset, col.bounds.min.y - groundCheckDistance);
-        Vector2 b = new Vector2(col.bounds.max.x - groundCheckOffset, col.bounds.min.y - groundCheckDistance);
-        _isGrounded = Physics2D.Linecast(a, b, groundLayer);
-        return _isGrounded;
+        float amountPerZone = (col.bounds.size.x - 2 * groundCheckOffset) / (groundCheckZones);
+        for (int i = 0; i < groundCheckZones; i++)
+        {
+            if (Physics2D.Linecast(new Vector2(col.bounds.min.x + groundCheckOffset + i * amountPerZone, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.min.x + groundCheckOffset + (i + 1) * amountPerZone, col.bounds.min.y - groundCheckDistance), groundLayer))
+            {
+                _isGrounded = true;
+                return true;
+            }
+        }
+        _isGrounded = false;
+        return false;
     }
 
     private bool WallCheck()
     {
-        // During regrab cooldown, pretend there are no walls
-        if (_wallRegrabTimer > 0f)
+        float amountPerZone = (col.bounds.size.y - 2 * wallCheckOffset) / (wallCheckZones);
+
+        int count = 0;
+        for (int i = 0; i < wallCheckZones; i++)
+        {
+            if (Physics2D.Linecast(new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + wallCheckOffset + i * amountPerZone), new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + (i + 1) * amountPerZone), wallLayer))
+            {
+                count -= 1;
+            }
+            if (Physics2D.Linecast(new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + wallCheckOffset + i * amountPerZone), new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + (i + 1) * amountPerZone), wallLayer))
+            {
+                count += 1;
+            }
+        }
+
+        if (count == -3)
+        {
+            _isWalled = -1;
+            return true;
+        }
+        else if (count == 3)
+        {
+            _isWalled = 1;
+            return true;
+        }
+        else
         {
             _isWalled = 0;
             return false;
         }
-
-        bool left = IsWallLeft();
-        bool right = IsWallRight();
-
-        if (left) _isWalled = -1;
-        else if (right) _isWalled = 1;
-        else _isWalled = 0;
-
-        return _isWalled != 0;
-    }
-
-    private bool IsWallLeft()
-    {
-        Vector2 a = new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + wallCheckOffset);
-        Vector2 b = new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.max.y - wallCheckOffset);
-        return Physics2D.Linecast(a, b, wallLayer);
-    }
-
-    private bool IsWallRight()
-    {
-        Vector2 a = new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + wallCheckOffset);
-        Vector2 b = new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.max.y - wallCheckOffset);
-        return Physics2D.Linecast(a, b, wallLayer);
-    }
-
-    // Gizmos
-    // ------
-    private void OnDrawGizmos()
-    {
-        if (col == null) return;
-
-        // Ground line
-        Gizmos.color = _isGrounded ? Color.green : Color.red;
-        Gizmos.DrawLine(
-            new Vector2(col.bounds.min.x + groundCheckOffset, col.bounds.min.y - groundCheckDistance),
-            new Vector2(col.bounds.max.x - groundCheckOffset, col.bounds.min.y - groundCheckDistance)
-        );
-
-        // Left wall line
-        Gizmos.color = _isWalled < 0 ? Color.cyan : new Color(1f, 0.5f, 0f); // orange
-        Gizmos.DrawLine(
-            new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.min.y + wallCheckOffset),
-            new Vector2(col.bounds.min.x - wallCheckDistance, col.bounds.max.y - wallCheckOffset)
-        );
-
-        // Right wall line
-        Gizmos.color = _isWalled > 0 ? Color.cyan : new Color(1f, 0.5f, 0f);
-        Gizmos.DrawLine(
-            new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.min.y + wallCheckOffset),
-            new Vector2(col.bounds.max.x + wallCheckDistance, col.bounds.max.y - wallCheckOffset)
-        );
     }
 }
