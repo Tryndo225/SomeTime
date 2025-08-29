@@ -4,68 +4,87 @@ using UnityEngine.InputSystem;
 
 public class SliderScript : MonoBehaviour
 {
-    [SerializeField] private Vector3 startPosition;
-    [SerializeField] private Vector3 endPosition;
-    private float range;
+    [Range(0f, 1f)]
+    [SerializeField] private float startTime;
+    [SerializeField] private float changeSpeed;
+
+    [SerializeField] private GameObject player;
+    [SerializeField] private GameObject interactPrompt;
+
+    private float currentValue;
+
+    private bool interactible = false;
+    private bool interacting = false;
 
     [SerializeField] private List<TimePosition> affectedObjects;
 
-    private bool dragging = false;
-    private float startMousePosition;
-    private float startDragPosition;
-
     void Start()
     {
-        gameObject.transform.position = startPosition;
-        range = endPosition.x - startPosition.x;
-
         foreach (var affect in affectedObjects)
         {
-            affect.UpdatePosition((gameObject.transform.position.x - startPosition.x) / range);
+            affect.UpdatePosition(startTime);
         }
+
+        currentValue = startTime;
+
+        interactPrompt.SetActive(false);
     }
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (interactible && !interacting)
         {
-            Collider2D raycastHit = Physics2D.OverlapPoint(Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()));
-
-            if (raycastHit is null || raycastHit != gameObject.GetComponent<CircleCollider2D>()) return;
-            
-            dragging = true;
-            startMousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()).x;
-            startDragPosition = gameObject.transform.position.x;
+            interactPrompt.SetActive(true);
         }
-        else if (Mouse.current.leftButton.wasReleasedThisFrame)
+        else
         {
-            dragging = false;
+            interactPrompt.SetActive(false);
         }
 
-        if (dragging)
+        if (interacting)
         {
-            float newPosition = startDragPosition + Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()).x - startMousePosition;
-
-            if (newPosition < startPosition.x)
+            if (Keyboard.current.eKey.wasPressedThisFrame)
             {
-                gameObject.transform.position = startPosition;
+                interacting = false;
             }
-            else if (newPosition > endPosition.x)
+
+            if (Keyboard.current.rightArrowKey.isPressed)
             {
-                gameObject.transform.position = endPosition;
+                currentValue += Time.deltaTime * changeSpeed;
+            }
+            else if (Keyboard.current.leftArrowKey.isPressed)
+            {
+                currentValue -= Time.deltaTime * changeSpeed;
             }
             else
             {
-                gameObject.transform.position = new Vector3(
-                    startDragPosition + Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()).x - startMousePosition,
-                    gameObject.transform.position.y,
-                    gameObject.transform.position.z);
+                return;
             }
+
+            if (currentValue < 0) currentValue = 0;
+            else if (currentValue > 1) currentValue = 1;
 
             foreach (var affect in affectedObjects)
             {
-                affect.UpdatePosition((gameObject.transform.position.x - startPosition.x) / range);
+                affect.UpdatePosition(currentValue);
             }
         }
 
+        if (interactible && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            interacting = true;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other != player.GetComponent<CapsuleCollider2D>()) { return; }
+        interactible = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other != player.GetComponent<CapsuleCollider2D>()) { return; }
+        interactible = false;
+        interacting = false;
     }
 }
