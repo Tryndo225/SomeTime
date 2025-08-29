@@ -86,6 +86,7 @@ public class PlayerController : MonoBehaviour
 
     // state
     [SerializeField] private bool autoAssign = true;
+
     public bool _isGrounded { get; private set; }
     private int _isWalled;
     private float _wallSlideTimer;
@@ -211,11 +212,12 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         float moveInput = moveAction.action.ReadValue<float>();
-        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f);
-        animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.02f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.02f), groundLayer));
-        var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.02f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.02f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
-        var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.02f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.02f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
+        var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
+        var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
         animator.SetBool("onWall", WLeft || WRight);
+        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f);
+        animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.01f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.01f), groundLayer));
+        animator.Update(0f);
         HandleRotation(moveInput);
     }
 
@@ -251,16 +253,16 @@ public class PlayerController : MonoBehaviour
         if (moveInput > 0)
         {
             boundsUp = new Vector2(col.bounds.max.x + 0.1f, col.bounds.max.y);
-            boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y);
+            boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y + 0.3f);
         }
         else
         {
             boundsUp = new Vector2(col.bounds.min.x - 0.1f, col.bounds.max.y);
-            boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y);
+            boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y + 0.3f);
         }
         var hit = Physics2D.Linecast(boundsUp, boundsDown, pushLayer);
 
-        if (GroundedCheck() && hit)
+        if (GroundedCheck() && hit && Mathf.Abs(moveInput) > 0f)
         {
             hit.transform.GetComponent<PushableBlock2D>().Push(moveInput);
             animator.SetBool("isPushing", true);
