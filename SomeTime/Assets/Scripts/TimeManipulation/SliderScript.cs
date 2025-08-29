@@ -40,34 +40,7 @@ public class SliderScript : MonoBehaviour
             interactPrompt.SetActive(false);
         }
 
-        if (interacting)
-        {
-            if (Keyboard.current.eKey.wasPressedThisFrame)
-            {
-                interacting = false;
-            }
-
-            if (Keyboard.current.rightArrowKey.isPressed)
-            {
-                currentValue += Time.deltaTime * changeSpeed;
-            }
-            else if (Keyboard.current.leftArrowKey.isPressed)
-            {
-                currentValue -= Time.deltaTime * changeSpeed;
-            }
-            else
-            {
-                return;
-            }
-
-            if (currentValue < 0) currentValue = 0;
-            else if (currentValue > 1) currentValue = 1;
-
-            foreach (var affect in affectedObjects)
-            {
-                affect.UpdatePosition(currentValue);
-            }
-        }
+        if (interacting) Interact();
 
         if (interactible && Keyboard.current.eKey.wasPressedThisFrame)
         {
@@ -86,5 +59,34 @@ public class SliderScript : MonoBehaviour
         if (other != player.GetComponent<CapsuleCollider2D>()) { return; }
         interactible = false;
         interacting = false;
+    }
+
+    private void Interact()
+    {
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            interacting = false;
+        }
+
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            currentValue += Time.deltaTime * changeSpeed;
+        }
+        else if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            currentValue -= Time.deltaTime * changeSpeed;
+        }
+        else
+        {
+            return;
+        }
+
+        if (currentValue < 0) currentValue = 0;
+        else if (currentValue > 1) currentValue = 1;
+
+        foreach (var affect in affectedObjects)
+        {
+            affect.UpdatePosition(currentValue);
+        }
     }
 }
