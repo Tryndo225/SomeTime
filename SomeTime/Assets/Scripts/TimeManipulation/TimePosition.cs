@@ -3,6 +3,11 @@ using UnityEngine.UIElements;
 using System.Collections.Generic;
 using System.Linq;
 
+public interface ITimeAffectable
+{
+    public void UpdateObject(float num);
+}
+
 [System.Serializable]
 public struct PositionInTime
 {
@@ -11,8 +16,7 @@ public struct PositionInTime
     public float pointInTime;
 }
 
-
-public class TimePosition : MonoBehaviour
+public class TimePosition : MonoBehaviour, ITimeAffectable
 {
     [SerializeField] private List<PositionInTime> keyframes;
     void Start()

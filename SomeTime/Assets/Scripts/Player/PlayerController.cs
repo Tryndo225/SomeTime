@@ -61,7 +61,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private bool autoAssign = true;
 
     // state
-    private bool _isGrounded;
+    public bool _isGrounded { get; private set; }
 
     private int _isWalled; // -1 left, 1 right, 0 none
     private float _timeSinceGrounded;

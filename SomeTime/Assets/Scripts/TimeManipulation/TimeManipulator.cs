@@ -17,26 +17,35 @@ public class SliderScript : MonoBehaviour
 
     private int hitTimeBlockers = 0;
 
-    [SerializeField] private List<TimePosition> affectedObjects;
+    [SerializeField] private List<MonoBehaviour> affectedObjects;
     [SerializeField] private AudioSource musicPlayer;
-    [SerializeField] private AudioClip timeSlow;
-    [SerializeField] private AudioClip timeQuicken;
 
-    [SerializeField] private float pitchLimit;
+    [SerializeField] private float lowPassLimit;
+    [SerializeField] private float baseLowPass;
+
+    private bool manipulating = false;
 
     void Start()
     {
         foreach (var affect in affectedObjects)
         {
-            affect.UpdateObject(startTime);
+            ((ITimeAffectable)affect).UpdateObject(startTime);
         }
 
         currentValue = startTime;
     }
     void Update()
     {
-        if (hitTimeBlockers > 0) InteractAuto();
-        else InteractPlayer();
+        if (hitTimeBlockers > 0)
+        {
+            musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency = lowPassLimit;
+            InteractAuto();
+        }
+        else
+        {
+            if (!manipulating) musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency = baseLowPass;
+            if (player.GetComponent<PlayerController>()._isGrounded) InteractPlayer();
+        }
     }
 
     public void EnteredTimeBlocker(Collider2D other)
@@ -53,10 +62,10 @@ public class SliderScript : MonoBehaviour
 
     private void InteractPlayer()
     {
-        if ((Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame) && musicPlayer.pitch == 1)
+        if ((Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame) && musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency == baseLowPass)
         {
-            StartCoroutine(SoundCoroutine(0.5f, false));
-            musicPlayer.PlayOneShot(timeSlow);
+            StartCoroutine(SoundCoroutine(0.2f, false));
+            manipulating = true;
         }
 
 
@@ -70,10 +79,10 @@ public class SliderScript : MonoBehaviour
         }
         else
         {
-            if (musicPlayer.pitch == pitchLimit)
+            if (musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency == lowPassLimit)
             {
-                StartCoroutine(SoundCoroutine(0.5f, true));
-                musicPlayer.PlayOneShot(timeQuicken);
+                StartCoroutine(SoundCoroutine(0.2f, true));
+                manipulating = false;
             }
             return;
         }
@@ -83,7 +92,7 @@ public class SliderScript : MonoBehaviour
 
         foreach (var affect in affectedObjects)
         {
-            affect.UpdateObject(currentValue);
+            ((ITimeAffectable)affect).UpdateObject(currentValue);
         }
     }
 
@@ -95,7 +104,7 @@ public class SliderScript : MonoBehaviour
 
         foreach (var affect in affectedObjects)
         {
-            affect.UpdateObject(currentValue);
+            ((ITimeAffectable)affect).UpdateObject(currentValue);
         }
     }
 
@@ -105,7 +114,7 @@ public class SliderScript : MonoBehaviour
         while (time < duration)
         {
             time += Time.deltaTime;
-            musicPlayer.pitch = up ? Mathf.Lerp(pitchLimit, 1, time / duration) : Mathf.Lerp(1, pitchLimit, time / duration);
+            musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency = up ? Mathf.Lerp(lowPassLimit, baseLowPass, time / duration) : Mathf.Lerp(baseLowPass, lowPassLimit, time / duration);
             yield return null;
         }
     }
