@@ -44,7 +44,6 @@ public class PushableBlock2D : MonoBehaviour
         float targetVx = pushIntent * moveSpeed;
         currentVx = Mathf.MoveTowards(currentVx, targetVx, accel * Time.fixedDeltaTime);
 
-        // propose a move and clamp with a cast so we never enter obstacles
         Vector2 delta = new Vector2(currentVx * Time.fixedDeltaTime, 0f);
 
         if (delta.sqrMagnitude > 0f)
@@ -54,14 +53,12 @@ public class PushableBlock2D : MonoBehaviour
 
             for (int i = 0; i < count; i++)
             {
-                // opposing normals only (a wall in front of us)
                 if (Vector2.Dot(delta.normalized, hits[i].normal) < -0.0001f)
                     allowed = Mathf.Min(allowed, Mathf.Max(0f, hits[i].distance - skin));
             }
 
             if (allowed < delta.magnitude)
             {
-                // blocked ? stop horizontal velocity
                 currentVx = 0f;
                 delta = delta.normalized * allowed;
             }
@@ -69,7 +66,6 @@ public class PushableBlock2D : MonoBehaviour
             rb.MovePosition(rb.position + delta);
         }
 
-        // must be set again next step by the player; otherwise we stop
         pushIntent = 0f;
     }
 }
