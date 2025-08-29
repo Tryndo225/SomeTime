@@ -153,8 +153,8 @@ MonoBehaviour:
   - position: {x: 4.89, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     pointInTime: 0
-  - position: {x: 1.15, y: -1.75, z: 0}
-    rotation: {x: 0, y: 0, z: 0.30269426, w: 0.9530877}
+  - position: {x: 2.42, y: -1.27, z: 0}
+    rotation: {x: 0, y: 0, z: 0.37518907, w: 0.9269483}
     pointInTime: 0.5
   - position: {x: 0.26, y: -4.45, z: 0}
     rotation: {x: 0, y: 0, z: 0.70320857, w: 0.7109836}
@@ -225,8 +225,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 726753602}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7032112, w: 0.710981}
-  m_LocalPosition: {x: 4.85, y: 0.02, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.37519103, w: 0.92694753}
+  m_LocalPosition: {x: 2.42, y: -1.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
