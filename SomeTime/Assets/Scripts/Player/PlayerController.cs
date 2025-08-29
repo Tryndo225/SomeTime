@@ -19,9 +19,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float maxAirSpeed = 6f;
     [SerializeField] private float groundAccel = 60f;
     [SerializeField] private float groundDecel = 70f;
-    [SerializeField] private float airAccel = 35f;
-    [SerializeField] private float airDecel = 35f;
+    [SerializeField] private float airAccel = 30f;
+    [SerializeField] private float airDecel = 10f;
     [SerializeField] private float groundFriction = 10f; // extra stop help when grounded and no input
+    [SerializeField] private float airNoInputDecel = 0f;// decel when NO input in air (0 = keep momentum)
 
     [Header("Jump")]
     [SerializeField] private float jumpForce = 12f;
@@ -50,6 +51,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float wallCheckDistance = 0.02f;
     [SerializeField] private float wallCheckOffset = 0.05f;
+    [SerializeField] private float wallRegrabCooldown = 0.30f; // time you cannot re-stick after walljump
+    [SerializeField] private float minWallJumpAwaySpeedX = 9f; // guaranteed horizontal speed away from wall
 
     [Header("Inputs")]
     [SerializeField] private InputActionProperty jumpAction;
@@ -69,6 +72,8 @@ public class PlayerController : MonoBehaviour
 
     private float _moveInput; // raw input
     private float _targetSpeed; // desiredspeed
+    private float _wallRegrabTimer;
+    private int _lastWallSide;
 
     // Setup
     // -----
@@ -184,6 +189,8 @@ public class PlayerController : MonoBehaviour
             transform.localScale = s;
         }
 
+        if (_wallRegrabTimer > 0f) _wallRegrabTimer -= Time.deltaTime;
+
         // jump buffer timer
         _timeSinceJumpPressed += Time.unscaledDeltaTime;
         // coyote timer
@@ -227,26 +234,55 @@ public class PlayerController : MonoBehaviour
 
     private void HandleHorizontal()
     {
-        // If wall-jumping, briefly lock horizontal control
         bool controlLocked = _wallControlLockTimer > 0f;
 
         float current = rb.linearVelocity.x;
-
-        // Choose accel/decel rates
-        float accel = _isGrounded ? groundAccel : airAccel;
-        float decel = _isGrounded ? groundDecel : airDecel;
         float maxSpeed = _isGrounded ? maxGroundSpeed : maxAirSpeed;
 
-        // Desired target speed from input (unless locked)
-        float desired = controlLocked ? Mathf.Sign(current) * Mathf.Min(Mathf.Abs(current), maxSpeed) : _moveInput * maxSpeed;
+        // Base desired speed from input (unless control-locked)
+        float desired = controlLocked
+            ? Mathf.Sign(current) * Mathf.Min(Mathf.Abs(current), maxSpeed)
+            : _moveInput * maxSpeed;
+
+        // During regrab cooldown, ignore input that pushes back toward the wall we jumped from
+        if (_wallRegrabTimer > 0f && _lastWallSide != 0)
+        {
+            // If input is toward the last wall, suppress it
+            if (Mathf.Abs(_moveInput) > 0.01f && Mathf.Sign(_moveInput) == _lastWallSide)
+                desired = current;
+
+            // Also, don’t allow velocity to turn back toward that wall
+            if (Mathf.Abs(current) > 0.01f && Mathf.Sign(current) == _lastWallSide)
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        }
+
+        // Choose accel/decel behavior
+        float accel, decel;
+        if (_isGrounded)
+        {
+            accel = groundAccel;
+            decel = groundDecel;
+        }
+        else
+        {
+            // In the air:
+            // - if no input: use very small/no decel (keep momentum)
+            // - if accelerating in same direction: use airAccel
+            // - if braking (changing direction): use airDecel
+            bool noInput = Mathf.Abs(desired) < 0.01f;
+            bool sameDir = Mathf.Sign(desired) == Mathf.Sign(current);
+
+            if (noInput) { accel = 0f; decel = airNoInputDecel; }
+            else if (sameDir) { accel = airAccel; decel = airAccel; }
+            else { accel = airDecel; decel = airDecel; }
+        }
 
         float speedDiff = desired - current;
         float rate = (Mathf.Abs(desired) > 0.01f) ? accel : decel;
 
-        float force = speedDiff * rate; // since rb is dynamic, force = accel
-        rb.AddForce(new Vector2(force, 0f), ForceMode2D.Force);
+        rb.AddForce(new Vector2(speedDiff * rate, 0f), ForceMode2D.Force);
 
-        // Optional extra ground friction when fully stopped and no input
+        // Ground-only extra friction when stopping (keep it off in air)
         if (_isGrounded && Mathf.Abs(_moveInput) < 0.01f && Mathf.Abs(rb.linearVelocity.x) < 2f)
         {
             float fric = Mathf.Min(Mathf.Abs(rb.linearVelocity.x), groundFriction);
@@ -319,23 +355,32 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // 2) Wall jump (press while pushing into a wall)
         if (_isWalled != 0 && ((_isWalled < 0 && _moveInput < 0f) || (_isWalled > 0 && _moveInput > 0f)))
         {
-            // push away from wall, up
-            int dir = -_isWalled; // opposite of wall
-            rb.linearVelocity = new Vector2(0f, 0f);
-            rb.AddForce(new Vector2(dir * wallJumpForce.x, wallJumpForce.y), ForceMode2D.Impulse);
+            int side = _isWalled;       // wall we’re on: -1 = left, 1 = right
+            int away = -side;           // direction away from wall
 
-            _wallControlLockTimer = wallJumpControlLock;
-            _wallStickCounter = 0f;
+            _lastWallSide = side;
+            _wallRegrabTimer = wallRegrabCooldown;
+            _wallControlLockTimer = Mathf.Max(_wallControlLockTimer, wallJumpControlLock);
 
-            // face the new direction immediately
+            // Guarantee a strong push *away* horizontally, and reset vertical before applying jump
+            Vector2 v = rb.linearVelocity;
+            v.x = away * Mathf.Max(minWallJumpAwaySpeedX, Mathf.Abs(v.x));
+            v.y = 0f;
+            rb.linearVelocity = v;
+
+            // Vertical kick
+            rb.AddForce(new Vector2(0f, wallJumpForce.y), ForceMode2D.Impulse);
+
+            // Face away immediately
             var s = transform.localScale;
-            s.x = dir * Mathf.Abs(s.x);
+            s.x = away * Mathf.Abs(s.x);
             transform.localScale = s;
 
+            // consume buffer
             _timeSinceJumpPressed = jumpBufferTime + 1f;
+            return;
         }
     }
 
@@ -353,6 +398,13 @@ public class PlayerController : MonoBehaviour
 
     private bool WallCheck()
     {
+        // During regrab cooldown, pretend there are no walls
+        if (_wallRegrabTimer > 0f)
+        {
+            _isWalled = 0;
+            return false;
+        }
+
         bool left = IsWallLeft();
         bool right = IsWallRight();
 

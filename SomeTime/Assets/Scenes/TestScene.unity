@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 45d0f0b855dbb32489f26d9f792e1514, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1017,14 +1017,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   rb: {fileID: 2125636573}
-  col: {fileID: 0}
+  col: {fileID: 2125636574}
   animator: {fileID: 2125636568}
-  groundedMoveSpeed: 5
-  airMoveSpeed: 0.05
+  maxGroundSpeed: 6
+  maxAirSpeed: 6
+  groundAccel: 60
+  groundDecel: 70
+  airAccel: 35
+  airDecel: 35
+  groundFriction: 10
+  airNoInputDecel: 0
   jumpForce: 5
-  wallBounceForce: 3
-  wallSlideDelay: 0.5
-  wallSlideDamper: 0.5
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
+  fallGravityMul: 1.6
+  jumpCutMul: 2
+  maxFallSpeed: 20
+  wallSlideSpeed: 2.5
+  wallStickTime: 0.2
+  wallJumpForce: {x: 10, y: 12}
+  wallJumpControlLock: 0.15
   groundLayer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -1035,6 +1047,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   wallCheckDistance: 0.1
   wallCheckOffset: 0.05
+  wallRegrabCooldown: 0.3
+  minWallJumpAwaySpeedX: 9
   jumpAction:
     m_UseReference: 0
     m_Action:
