@@ -1,5 +1,7 @@
-using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class SliderScript : MonoBehaviour
@@ -16,6 +18,11 @@ public class SliderScript : MonoBehaviour
     private int hitTimeBlockers = 0;
 
     [SerializeField] private List<TimePosition> affectedObjects;
+    [SerializeField] private AudioSource musicPlayer;
+    [SerializeField] private AudioClip timeSlow;
+    [SerializeField] private AudioClip timeQuicken;
+
+    [SerializeField] private float pitchLimit;
 
     void Start()
     {
@@ -46,6 +53,13 @@ public class SliderScript : MonoBehaviour
 
     private void InteractPlayer()
     {
+        if ((Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame) && musicPlayer.pitch == 1)
+        {
+            StartCoroutine(SoundCoroutine(0.5f, false));
+            musicPlayer.PlayOneShot(timeSlow);
+        }
+
+
         if (Keyboard.current.rightArrowKey.isPressed)
         {
             currentValue += Time.deltaTime * changeSpeedPlayer;
@@ -56,6 +70,11 @@ public class SliderScript : MonoBehaviour
         }
         else
         {
+            if (musicPlayer.pitch == pitchLimit)
+            {
+                StartCoroutine(SoundCoroutine(0.5f, true));
+                musicPlayer.PlayOneShot(timeQuicken);
+            }
             return;
         }
 
@@ -77,6 +96,17 @@ public class SliderScript : MonoBehaviour
         foreach (var affect in affectedObjects)
         {
             affect.UpdateObject(currentValue);
+        }
+    }
+
+    private IEnumerator SoundCoroutine(float duration, bool up)
+    {
+        float time = 0;
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            musicPlayer.pitch = up ? Mathf.Lerp(pitchLimit, 1, time / duration) : Mathf.Lerp(1, pitchLimit, time / duration);
+            yield return null;
         }
     }
 }
