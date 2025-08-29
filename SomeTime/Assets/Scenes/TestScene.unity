@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 45d0f0b855dbb32489f26d9f792e1514, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -900,7 +900,7 @@ GameObject:
   - component: {fileID: 2125636569}
   - component: {fileID: 2125636568}
   - component: {fileID: 2125636573}
-  - component: {fileID: 2125636572}
+  - component: {fileID: 2125636574}
   - component: {fileID: 2125636571}
   m_Layer: 0
   m_Name: Player
@@ -1017,14 +1017,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   rb: {fileID: 2125636573}
-  col: {fileID: 2125636572}
+  col: {fileID: 2125636574}
   animator: {fileID: 2125636568}
-  groundedMoveSpeed: 5
-  airMoveSpeed: 0.05
+  maxGroundSpeed: 6
+  maxAirSpeed: 6
+  groundAccel: 60
+  groundDecel: 70
+  airAccel: 35
+  airDecel: 35
+  groundFriction: 10
+  airNoInputDecel: 0
   jumpForce: 5
-  wallBounceForce: 3
-  wallSlideDelay: 0.5
-  wallSlideSpeed: 1
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
+  fallGravityMul: 1.6
+  jumpCutMul: 2
+  maxFallSpeed: 20
+  wallSlideSpeed: 2.5
+  wallStickTime: 0.2
+  wallJumpForce: {x: 10, y: 12}
+  wallJumpControlLock: 0.15
   groundLayer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -1035,6 +1047,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   wallCheckDistance: 0.1
   wallCheckOffset: 0.05
+  wallRegrabCooldown: 0.3
+  minWallJumpAwaySpeedX: 9
   jumpAction:
     m_UseReference: 0
     m_Action:
@@ -1124,8 +1138,35 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: 0}
   autoAssign: 1
---- !u!70 &2125636572
-CapsuleCollider2D:
+--- !u!50 &2125636573
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125636567}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
+--- !u!61 &2125636574
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1159,35 +1200,17 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.5, y: 1.5}
-  m_Direction: 0
---- !u!50 &2125636573
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2125636567}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 4
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2, y: 2}
+    newSize: {x: 1, y: 1.5}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 1.35}
+  m_EdgeRadius: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
