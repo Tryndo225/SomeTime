@@ -6,15 +6,14 @@ public class SliderScript : MonoBehaviour
 {
     [Range(0f, 1f)]
     [SerializeField] private float startTime;
-    [SerializeField] private float changeSpeed;
+    [SerializeField] private float changeSpeedPlayer;
+    [SerializeField] private float changeSpeedAuto;
 
     [SerializeField] private GameObject player;
-    [SerializeField] private GameObject interactPrompt;
 
     private float currentValue;
 
-    private bool interactible = false;
-    private bool interacting = false;
+    private int hitTimeBlockers = 0;
 
     [SerializeField] private List<TimePosition> affectedObjects;
 
@@ -22,59 +21,38 @@ public class SliderScript : MonoBehaviour
     {
         foreach (var affect in affectedObjects)
         {
-            affect.UpdatePosition(startTime);
+            affect.UpdateObject(startTime);
         }
 
         currentValue = startTime;
-
-        interactPrompt.SetActive(false);
     }
     void Update()
     {
-        if (interactible && !interacting)
-        {
-            interactPrompt.SetActive(true);
-        }
-        else
-        {
-            interactPrompt.SetActive(false);
-        }
-
-        if (interacting) Interact();
-
-        if (interactible && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            interacting = true;
-        }
+        if (hitTimeBlockers > 0) InteractAuto();
+        else InteractPlayer();
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void EnteredTimeBlocker(Collider2D other)
     {
         if (other != player.GetComponent<CapsuleCollider2D>()) { return; }
-        interactible = true;
+        hitTimeBlockers++;
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    public void ExitedTimeBlocker(Collider2D other)
     {
         if (other != player.GetComponent<CapsuleCollider2D>()) { return; }
-        interactible = false;
-        interacting = false;
+        hitTimeBlockers--;
     }
 
-    private void Interact()
+    private void InteractPlayer()
     {
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            interacting = false;
-        }
-
         if (Keyboard.current.rightArrowKey.isPressed)
         {
-            currentValue += Time.deltaTime * changeSpeed;
+            currentValue += Time.deltaTime * changeSpeedPlayer;
         }
         else if (Keyboard.current.leftArrowKey.isPressed)
         {
-            currentValue -= Time.deltaTime * changeSpeed;
+            currentValue -= Time.deltaTime * changeSpeedPlayer;
         }
         else
         {
@@ -86,7 +64,19 @@ public class SliderScript : MonoBehaviour
 
         foreach (var affect in affectedObjects)
         {
-            affect.UpdatePosition(currentValue);
+            affect.UpdateObject(currentValue);
+        }
+    }
+
+    private void InteractAuto()
+    {
+        currentValue += Time.deltaTime * changeSpeedAuto;
+
+        if (currentValue > 1) currentValue = 1;
+
+        foreach (var affect in affectedObjects)
+        {
+            affect.UpdateObject(currentValue);
         }
     }
 }

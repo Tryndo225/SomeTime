@@ -20,7 +20,7 @@ public class TimePosition : MonoBehaviour
         keyframes = keyframes.OrderBy(x => x.pointInTime).ToList();
     }
 
-    public void UpdatePosition(float currentTime)
+    public void UpdateObject(float currentTime)
     {
         PositionInTime firstPosition = keyframes.Where(x => x.pointInTime <= currentTime).Last();
         PositionInTime secondPosition = keyframes.Where(x => x.pointInTime >= currentTime).First();
