@@ -31,6 +31,9 @@ public class PlayerController : MonoBehaviour
     private float jumpHeight = 2f;
 
     [SerializeField]
+    private float jumpDempening = 0.1f;
+
+    [SerializeField]
     private float jumpSpeed = 1f;
 
     [SerializeField]
@@ -47,8 +50,6 @@ public class PlayerController : MonoBehaviour
 
     [Header("Push Settings")]
     [SerializeField] private LayerMask pushLayer;
-
-    [SerializeField] private float pushSpeed = 1f;
 
     [Header("Ground Check Settings")]
     [SerializeField]
@@ -89,8 +90,14 @@ public class PlayerController : MonoBehaviour
     private int _isWalled;
     private float _wallSlideTimer;
     private float _jumpBufferTimer;
+    private bool _isPushing;
 
-    private bool _isMoving;
+    // -- Public Properties -- //
+    public bool Pushing => _isPushing;
+
+    public bool Grounded => _isGrounded;
+    public bool Walled => _isWalled != 0;
+    public int WallDirection => _isWalled;
 
     // -- Component Setup -- //
     // ---------------------
@@ -200,7 +207,7 @@ public class PlayerController : MonoBehaviour
 
     // -- Physics & Movement -- //
     // ------------------------
-    // -- Update Methods --
+    // -- Update Methods -- //
     private void Update()
     {
         float moveInput = moveAction.action.ReadValue<float>();
@@ -367,7 +374,7 @@ public class PlayerController : MonoBehaviour
     {
         while (rb.linearVelocity.y > 0f)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y / 2);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpDempening);
             yield return new WaitForFixedUpdate();
         }
     }
