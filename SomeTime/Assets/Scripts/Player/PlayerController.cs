@@ -244,12 +244,14 @@ public class PlayerController : MonoBehaviour
 
         if (!originalGrounded && !originalOnWall && (animator.GetBool("isGrounded") || animator.GetBool("onWall")))
         {
-            SoundManager.Instance.PlaySFXClip(landSound[Random.Range(0, landSound.Length)]);
+            if (landSound.Length > 0)
+                SoundManager.Instance.PlaySFXClip(landSound[Random.Range(0, landSound.Length)]);
         }
 
         if (animator.GetBool("onWall"))
         {
-            SoundManager.Instance.PlaySFXClip(wallSlideSound[Random.Range(0, wallSlideSound.Length)]);
+            if (wallSlideSound.Length > 0)
+                SoundManager.Instance.ContinueSFXClip(wallSlideSound[Random.Range(0, wallSlideSound.Length)]);
         }
 
         if (animator.GetBool("isMoving") && animator.GetBool("isGrounded") && !animator.GetBool("isPushing"))
@@ -257,7 +259,8 @@ public class PlayerController : MonoBehaviour
             _stepTiming += Time.deltaTime;
             if (_stepTiming > stepInterval)
             {
-                SoundManager.Instance.PlaySFXClip(stepSound[Random.Range(0, stepSound.Length)]);
+                if (stepSound.Length > 0)
+                    SoundManager.Instance.PlaySFXClip(stepSound[Random.Range(0, stepSound.Length)]);
                 _stepTiming = 0f;
             }
         }
@@ -379,13 +382,15 @@ public class PlayerController : MonoBehaviour
         if (GroundedCheck())
         {
             _jumpBufferTimer = 0f;
-            SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
+            if (jumpSound.Length > 0)
+                SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
             StartCoroutine(JumpCoroutine(jumpHeight, jumpSpeed));
         }
         else if (WallCheck())
         {
             _jumpBufferTimer = 0f;
-            SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
+            if (jumpSound.Length > 0)
+                SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
             StartCoroutine(WallJumpCoroutine(jumpHeight, -_isWalled * wallBounceForce, jumpSpeed));
         }
     }

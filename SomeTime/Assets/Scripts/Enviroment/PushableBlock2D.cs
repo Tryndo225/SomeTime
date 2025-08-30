@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -73,11 +74,11 @@ public class PushableBlock2D : MonoBehaviour
                 timepos.RecordPosition(_rb.position + delta, transform.localRotation);
         }
 
-        if (targetVx == 0f || delta.sqrMagnitude < 0.01f)
+        if (pushSound != null && (targetVx == 0f || delta.sqrMagnitude < 0.01f))
         {
             SoundManager.Instance?.ResetSFXClip(pushSound);
         }
-        else if (delta.sqrMagnitude > 0.01f)
+        else if (pushSound != null && delta.sqrMagnitude > 0.01f)
         {
             SoundManager.Instance?.ContinueSFXClip(pushSound);
         }

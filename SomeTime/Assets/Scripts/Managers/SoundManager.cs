@@ -20,6 +20,8 @@ public class SoundManager : Singleton<SoundManager>
 
     private AudioSource _musicSource;
     private List<SoundManagerHelper> _sfxSources = new List<SoundManagerHelper>();
+    private List<SoundManagerHelper> _toBeContinued = new List<SoundManagerHelper>();
+    private List<SoundManagerHelper> _onContinue = new List<SoundManagerHelper>();
 
     private Dictionary<AudioClip, SoundManagerHelper> _sfxMapping = new Dictionary<AudioClip, SoundManagerHelper>();
 
@@ -117,6 +119,12 @@ public class SoundManager : Singleton<SoundManager>
     public void ContinueSFXClip(AudioClip clip)
     {
         PlaySFXClip(clip, transform, 1f, 1f, true, 0.0f, false);
+
+        if (!_toBeContinued.Contains(_sfxMapping[clip]))
+            _toBeContinued.Add(_sfxMapping[clip]);
+
+        if (!_onContinue.Contains(_sfxMapping[clip]))
+            _onContinue.Add(_sfxMapping[clip]);
     }
 
     public void PlaySFXClip(AudioClip clip, Transform transform)
@@ -173,6 +181,25 @@ public class SoundManager : Singleton<SoundManager>
         if (_camera != null)
         {
             transform.position = _camera.transform.position;
+        }
+    }
+
+    public void FixedUpdate()
+    {
+        for (int i = 0; i < _onContinue.Count; ++i)
+        {
+            if (_toBeContinued.Contains(_onContinue[i]))
+            {
+                _onContinue[i].IsUsed = true;
+                _toBeContinued.Remove(_onContinue[i]);
+            }
+            else
+            {
+                _onContinue[i].StopSound();
+                _sfxMapping.Remove(_onContinue[i].Clip);
+                _onContinue.RemoveAt(i);
+                --i;
+            }
         }
     }
 }

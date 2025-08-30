@@ -42,6 +42,7 @@ public class SoundManagerHelper : MonoBehaviour
     {
         if (audioSource != null && Clip != null)
         {
+            StopAllCoroutines();
             IsUsed = true;
             audioSource.Play();
             if (!Loop)
@@ -59,6 +60,7 @@ public class SoundManagerHelper : MonoBehaviour
     {
         if (audioSource != null && audioSource.isPlaying)
         {
+            StopAllCoroutines();
             audioSource.Pause();
         }
     }
@@ -67,6 +69,7 @@ public class SoundManagerHelper : MonoBehaviour
     {
         if (audioSource != null && audioSource.isPlaying)
         {
+            StopAllCoroutines();
             audioSource.Stop();
             IsUsed = false;
         }
@@ -76,6 +79,7 @@ public class SoundManagerHelper : MonoBehaviour
     {
         if (audioSource != null)
         {
+            StopAllCoroutines();
             audioSource.Stop();
             audioSource.time = 0f;
         }
