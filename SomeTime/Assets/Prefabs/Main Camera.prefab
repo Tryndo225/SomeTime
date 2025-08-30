@@ -151,4 +151,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollowSwitch
   player: {fileID: 0}
-  boundsXY: {x: 9.5, y: 5.5}
+  boundsXY: {x: 9, y: 5}

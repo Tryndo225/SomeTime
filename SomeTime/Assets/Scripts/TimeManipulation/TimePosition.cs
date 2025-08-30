@@ -1,52 +1,145 @@
-using UnityEngine;
-using UnityEngine.UIElements;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEditor.PlayerSettings;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 public interface ITimeAffectable
 {
-    public void UpdateObject(float num);
+    public void UpdateObject(float num, bool m);
 
     public float GetMaxTime();
 }
 
 [System.Serializable]
-public struct PositionInTime
+public class PositionInTime
 {
     public Vector3 position;
     public Quaternion rotation;
     public float pointInTime;
-    public PositionProperty property;
-}
+    [NonSerialized] public float originalPointInTime;
+    [NonSerialized] public PositionInTime branchParent = null;
 
-public enum PositionProperty
-{
-    Scripted,
-    PlayerAdded
+    public PositionInTime() { }
+    public PositionInTime(Vector3 pos, Quaternion rot, float timePoint, PositionInTime parent = null)
+    {
+        position = pos;
+        rotation = rot;
+        pointInTime = timePoint;
+        branchParent = parent;
+        originalPointInTime = timePoint;
+    }
 }
 
 public class TimePosition : MonoBehaviour, ITimeAffectable
 {
     [SerializeField] private List<PositionInTime> keyframes;
 
-    private float _currentTime = 0f;
+    private PositionInTime lastKeyframePosition;
+    private float currentTimeStore;
 
-    private void Start()
+    public float branchInterpolationCoefficient;
+    private float timer = 0;
+
+    void Start()
     {
         keyframes = keyframes.OrderBy(x => x.pointInTime).ToList();
+
+        foreach (var keyframe in keyframes)
+        {
+            keyframe.originalPointInTime = keyframe.pointInTime;
+        }
+    }
+    void Update()
+    {
+        currentTimeStore = FindAnyObjectByType<SliderScript>().currentValue;
+
+        timer += Time.deltaTime;
+
+        if (timer >= 0.1)
+        {
+            timer = 0;
+            if (lastKeyframePosition.branchParent is not null && 
+                (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.rotation != lastKeyframePosition.rotation) &&
+                gameObject.GetComponent<Rigidbody2D>().gravityScale == 1)
+            {
+                NewPhysicsPosition();
+            }
+        }
     }
 
-    public float GetMaxTime()
+    public void UpdateObject(float currentTime, bool manipulating)
     {
-        return keyframes.Count > 0 ? keyframes.Last().pointInTime : 0f;
-    }
+        if (lastKeyframePosition is null)
+        {
+            lastKeyframePosition = keyframes[0];
+        }
 
-    public void UpdateObject(float currentTime)
-    {
-        _currentTime = currentTime;
+        if (currentTime > lastKeyframePosition.pointInTime && lastKeyframePosition.branchParent != null)
+        {
+            if (manipulating)
+            {
+                gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+                gameObject.GetComponent<Rigidbody2D>().gravityScale = 1;
+                gameObject.GetComponent<Rigidbody2D>().freezeRotation = false;
+            }
+            else if (gameObject.GetComponent<Rigidbody2D>().bodyType != RigidbodyType2D.Kinematic)
+            {
+                gameObject.GetComponent<Rigidbody2D>().gravityScale = 0;
+                gameObject.GetComponent<Rigidbody2D>().freezeRotation = true;
+                gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            }
+            return;
+        }
+        else if (gameObject.GetComponent<Rigidbody2D>().bodyType != RigidbodyType2D.Kinematic)
+        {
+            gameObject.GetComponent<Rigidbody2D>().gravityScale = 0;
+            gameObject.GetComponent<Rigidbody2D>().freezeRotation = true;
+            gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+        }
 
-        PositionInTime firstPosition = keyframes.Where(x => x.pointInTime <= currentTime).Last();
-        PositionInTime secondPosition = keyframes.Where(x => x.pointInTime >= currentTime).First();
+        PositionInTime firstPosition;
+        PositionInTime secondPosition;
+
+        if (lastKeyframePosition.branchParent is not null)
+        {
+            //lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.rotation, (lastKeyframePosition.pointInTime - lastKeyframePosition.branchParent.pointInTime) * (Vector3.Distance(gameObject.transform.position, lastKeyframePosition.position) / Vector3.Distance(lastKeyframePosition.branchParent.position, lastKeyframePosition.position)), lastKeyframePosition.branchParent);
+
+            if (currentTime <= lastKeyframePosition.branchParent.pointInTime)
+            {
+                lastKeyframePosition.branchParent.pointInTime = lastKeyframePosition.branchParent.originalPointInTime;
+                lastKeyframePosition = lastKeyframePosition.branchParent;
+            }
+
+            if (lastKeyframePosition.branchParent is not null)
+            {
+                secondPosition = lastKeyframePosition;
+                firstPosition = lastKeyframePosition.branchParent;
+            }
+            else
+            {
+                firstPosition = keyframes.Where(x => x.pointInTime <= currentTime).Last();
+                secondPosition = keyframes.Where(x => x.pointInTime >= currentTime).First();
+            }
+        }
+        else
+        {
+            firstPosition = keyframes.Where(x => x.pointInTime <= currentTime).Last();
+
+            if (currentTime > 1)
+            {
+                secondPosition = new PositionInTime(firstPosition.position, firstPosition.rotation, Int32.MaxValue);
+            }
+            else
+            {
+                secondPosition = keyframes.Where(x => x.pointInTime >= currentTime).First();
+            }
+        }
 
         if (firstPosition.pointInTime == keyframes.Last().pointInTime)
         {
@@ -66,28 +159,27 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             gameObject.transform.rotation = Quaternion.Slerp(firstPosition.rotation, secondPosition.rotation, normalizedTime);
         }
     }
-
-    public int GetInsertionIndex(float currentTime)
+    public void RecordPosition(Vector2 pos, Quaternion rot)
     {
-        return keyframes.FindIndex(x => x.pointInTime > currentTime);
+        if (lastKeyframePosition.pointInTime == currentTimeStore)
+        {
+            lastKeyframePosition.position = pos;
+            lastKeyframePosition.rotation = rot;
+
+            lastKeyframePosition.branchParent.pointInTime = ((currentTimeStore - lastKeyframePosition.pointInTime) * (Vector3.Distance(lastKeyframePosition.branchParent.position, pos) / Vector3.Distance(lastKeyframePosition.branchParent.branchParent.position, lastKeyframePosition.branchParent.position))) + lastKeyframePosition.branchParent.pointInTime;
+        }
+        else
+        {
+            lastKeyframePosition = new PositionInTime(pos, rot, ((currentTimeStore - lastKeyframePosition.pointInTime) / 2) + lastKeyframePosition.pointInTime, lastKeyframePosition);
+            lastKeyframePosition = new PositionInTime(pos, rot, currentTimeStore, lastKeyframePosition);
+        }
     }
-
-    public void RecordPosition(Vector2 position, Quaternion rotation)
+    private void NewPhysicsPosition()
     {
-        int currentIndex = GetInsertionIndex(_currentTime);
-
-        if (currentIndex == -1)
-            currentIndex = keyframes.Count;
-
-        if (currentIndex > 0 && keyframes[currentIndex - 1].property == PositionProperty.PlayerAdded)
-            keyframes.RemoveAt(currentIndex - 1);
-
-        float currentKeyframeTime = currentIndex > 0 ? keyframes[currentIndex - 1].pointInTime : 0f;
-        float nextKeyframeTime = Mathf.Max(currentKeyframeTime + 0.1f, 1f);
-
-        PositionInTime newPos = new PositionInTime { position = position, rotation = rotation, pointInTime = nextKeyframeTime, property = PositionProperty.PlayerAdded };
-
-        _currentTime = nextKeyframeTime;
-        keyframes.Insert(currentIndex, newPos);
+        lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.rotation, currentTimeStore, lastKeyframePosition);
+    }
+    public float GetMaxTime()
+    {
+        return Mathf.Max(keyframes.Last().pointInTime, lastKeyframePosition.pointInTime);
     }
 }
