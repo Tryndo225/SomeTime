@@ -16,7 +16,8 @@ public class SliderScript : MonoBehaviour
 
     private float currentValue;
 
-    private int hitTimeBlockers = 0;
+    private int hitForwardTimeBlockers = 0;
+    private int hitStillTimeBlockers = 0;
 
     [SerializeField] private List<MonoBehaviour> affectedObjects;
     [SerializeField] private AudioSource musicPlayer;
@@ -38,28 +39,40 @@ public class SliderScript : MonoBehaviour
 
     private void Update()
     {
-        if (hitTimeBlockers > 0)
+        if (hitForwardTimeBlockers > 0)
         {
-            musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency = lowPassLimit;
             InteractAuto();
         }
-        else
+        else if (player.GetComponent<PlayerController>()._isGrounded && hitStillTimeBlockers == 0)
         {
-            if (!manipulating) musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency = baseLowPass;
-            if (player.GetComponent<PlayerController>()._isGrounded) InteractPlayer();
+            InteractPlayer();
         }
     }
 
-    public void EnteredTimeBlocker(Collider2D other)
+    public void TriggerTimeBlocker(TimeBlocker.BlockerType type, Collider2D other, int increment)
     {
         if (other != player.GetComponent<CapsuleCollider2D>()) { return; }
-        hitTimeBlockers++;
-    }
 
-    public void ExitedTimeBlocker(Collider2D other)
-    {
-        if (other != player.GetComponent<CapsuleCollider2D>()) { return; }
-        hitTimeBlockers--;
+        bool wasZero = hitForwardTimeBlockers + hitStillTimeBlockers == 0;
+
+        switch (type)
+        {
+            case TimeBlocker.BlockerType.FORWARD:
+                hitForwardTimeBlockers += increment;
+                break;
+            case TimeBlocker.BlockerType.STILL:
+                hitStillTimeBlockers += increment;
+                break;
+        }
+
+        if (hitForwardTimeBlockers + hitStillTimeBlockers == 1 && wasZero)
+        {
+            if (!manipulating) StartCoroutine(SoundCoroutine(0.2f, false));
+        }
+        else if (hitForwardTimeBlockers + hitStillTimeBlockers == 0 && !wasZero)
+        {
+            if (!manipulating) StartCoroutine(SoundCoroutine(0.2f, true));
+        }
     }
 
     private void InteractPlayer()
