@@ -31,6 +31,9 @@ public class PlayerController : MonoBehaviour
     private float jumpHeight = 2f;
 
     [SerializeField]
+    private float jumpDempening = 0.1f;
+
+    [SerializeField]
     private float jumpSpeed = 1f;
 
     [SerializeField]
@@ -47,8 +50,6 @@ public class PlayerController : MonoBehaviour
 
     [Header("Push Settings")]
     [SerializeField] private LayerMask pushLayer;
-
-    [SerializeField] private float pushSpeed = 1f;
 
     [Header("Ground Check Settings")]
     [SerializeField]
@@ -85,12 +86,19 @@ public class PlayerController : MonoBehaviour
 
     // state
     [SerializeField] private bool autoAssign = true;
+
     public bool _isGrounded { get; private set; }
     private int _isWalled;
     private float _wallSlideTimer;
     private float _jumpBufferTimer;
+    private bool _isPushing;
 
-    private bool _isMoving;
+    // -- Public Properties -- //
+    public bool Pushing => _isPushing;
+
+    public bool Grounded => _isGrounded;
+    public bool Walled => _isWalled != 0;
+    public int WallDirection => _isWalled;
 
     // -- Component Setup -- //
     // ---------------------
@@ -200,15 +208,16 @@ public class PlayerController : MonoBehaviour
 
     // -- Physics & Movement -- //
     // ------------------------
-    // -- Update Methods --
+    // -- Update Methods -- //
     private void Update()
     {
         float moveInput = moveAction.action.ReadValue<float>();
-        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f);
-        animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.02f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.02f), groundLayer));
-        var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.02f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.02f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
-        var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.02f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.02f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
+        var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
+        var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
         animator.SetBool("onWall", WLeft || WRight);
+        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f);
+        animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.01f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.01f), groundLayer));
+        animator.Update(0f);
         HandleRotation(moveInput);
     }
 
@@ -244,16 +253,16 @@ public class PlayerController : MonoBehaviour
         if (moveInput > 0)
         {
             boundsUp = new Vector2(col.bounds.max.x + 0.1f, col.bounds.max.y);
-            boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y);
+            boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y + 0.3f);
         }
         else
         {
             boundsUp = new Vector2(col.bounds.min.x - 0.1f, col.bounds.max.y);
-            boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y);
+            boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y + 0.3f);
         }
         var hit = Physics2D.Linecast(boundsUp, boundsDown, pushLayer);
 
-        if (GroundedCheck() && hit)
+        if (GroundedCheck() && hit && Mathf.Abs(moveInput) > 0f)
         {
             hit.transform.GetComponent<PushableBlock2D>().Push(moveInput);
             animator.SetBool("isPushing", true);
@@ -367,7 +376,7 @@ public class PlayerController : MonoBehaviour
     {
         while (rb.linearVelocity.y > 0f)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y / 2);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpDempening);
             yield return new WaitForFixedUpdate();
         }
     }
