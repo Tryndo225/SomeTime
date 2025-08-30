@@ -111,11 +111,9 @@ public class SliderScript : MonoBehaviour
     {
         currentValue += Time.deltaTime * changeSpeedAuto;
 
-        if (currentValue > 1) currentValue = 1;
-
         foreach (var affect in affectedObjects)
         {
-            ((ITimeAffectable)affect).UpdateObject(currentValue, manipulating);
+            ((ITimeAffectable)affect).UpdateObject(currentValue, true);
         }
     }
 

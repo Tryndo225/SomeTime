@@ -78,7 +78,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             lastKeyframePosition = keyframes[0];
         }
 
-        if (currentTime > lastKeyframePosition.pointInTime && lastKeyframePosition.branchParent != null)
+        if (currentTime > lastKeyframePosition.pointInTime && lastKeyframePosition.branchParent is not null)
         {
             if (manipulating)
             {
@@ -108,8 +108,6 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
 
         if (lastKeyframePosition.branchParent is not null)
         {
-            //lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.rotation, (lastKeyframePosition.pointInTime - lastKeyframePosition.branchParent.pointInTime) * (Vector3.Distance(gameObject.transform.position, lastKeyframePosition.position) / Vector3.Distance(lastKeyframePosition.branchParent.position, lastKeyframePosition.position)), lastKeyframePosition.branchParent);
-
             if (currentTime <= lastKeyframePosition.branchParent.pointInTime)
             {
                 lastKeyframePosition.branchParent.pointInTime = lastKeyframePosition.branchParent.originalPointInTime;
@@ -157,6 +155,15 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
 
             gameObject.transform.position = Vector3.Lerp(firstPosition.position, secondPosition.position, normalizedTime);
             gameObject.transform.rotation = Quaternion.Slerp(firstPosition.rotation, secondPosition.rotation, normalizedTime);
+        }
+
+        if (lastKeyframePosition.branchParent is not null && lastKeyframePosition.branchParent.branchParent is not null)
+        {
+            lastKeyframePosition = new PositionInTime(
+                    gameObject.transform.position,
+                    gameObject.transform.rotation,
+                    currentTime,
+                    lastKeyframePosition.branchParent);
         }
     }
     public void RecordPosition(Vector2 pos, Quaternion rot)
