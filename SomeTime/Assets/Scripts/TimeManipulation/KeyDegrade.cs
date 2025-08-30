@@ -15,7 +15,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
 
     public float GetMaxTime() => goneTime;
 
-    public void UpdateObject(float currentTime)
+    public void UpdateObject(float currentTime, bool m)
     {
         gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 0, 0, 1 - (currentTime / goneTime));
         if (currentTime / goneTime >= 1)

@@ -35,7 +35,7 @@ public class PushableBlock2D : MonoBehaviour
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        _rb.bodyType = RigidbodyType2D.Kinematic;
+        _rb.bodyType = RigidbodyType2D.Dynamic;
         _rb.useFullKinematicContacts = true;
         _rb.gravityScale = 0f;
         _rb.freezeRotation = true;

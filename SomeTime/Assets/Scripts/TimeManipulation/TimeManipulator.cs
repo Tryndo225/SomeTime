@@ -14,7 +14,7 @@ public class SliderScript : MonoBehaviour
 
     [SerializeField] private GameObject player;
 
-    private float currentValue;
+    public float currentValue { get; private set; }
 
     private int hitForwardTimeBlockers = 0;
     private int hitStillTimeBlockers = 0;
@@ -31,7 +31,7 @@ public class SliderScript : MonoBehaviour
     {
         foreach (var affect in affectedObjects)
         {
-            ((ITimeAffectable)affect).UpdateObject(startTime);
+            ((ITimeAffectable)affect).UpdateObject(startTime, false);
         }
 
         currentValue = startTime;
@@ -85,11 +85,11 @@ public class SliderScript : MonoBehaviour
 
         if (Keyboard.current.rightArrowKey.isPressed)
         {
-            currentValue += Time.deltaTime * changeSpeedPlayer;
+            currentValue += Time.unscaledDeltaTime * changeSpeedPlayer;
         }
         else if (Keyboard.current.leftArrowKey.isPressed)
         {
-            currentValue -= Time.deltaTime * changeSpeedPlayer;
+            currentValue -= Time.unscaledDeltaTime * changeSpeedPlayer;
         }
         else
         {
@@ -98,36 +98,24 @@ public class SliderScript : MonoBehaviour
                 StartCoroutine(SoundCoroutine(0.2f, true));
                 manipulating = false;
             }
-            return;
         }
 
         if (currentValue < 0) currentValue = 0;
-        else if (currentValue > 1) currentValue = 1;
 
         foreach (var affect in affectedObjects)
         {
-            ((ITimeAffectable)affect).UpdateObject(currentValue);
+            ((ITimeAffectable)affect).UpdateObject(currentValue, manipulating);
         }
     }
-
     private void InteractAuto()
     {
         currentValue += Time.deltaTime * changeSpeedAuto;
 
-        float maxValue = 1f;
+        if (currentValue > 1) currentValue = 1;
 
         foreach (var affect in affectedObjects)
         {
-            var localMax = ((ITimeAffectable)affect).GetMaxTime();
-            if (maxValue < localMax)
-                maxValue = localMax;
-        }
-
-        if (currentValue > maxValue) currentValue = maxValue;
-
-        foreach (var affect in affectedObjects)
-        {
-            ((ITimeAffectable)affect).UpdateObject(currentValue);
+            ((ITimeAffectable)affect).UpdateObject(currentValue, manipulating);
         }
     }
 
@@ -136,9 +124,22 @@ public class SliderScript : MonoBehaviour
         float time = 0;
         while (time < duration)
         {
-            time += Time.deltaTime;
+            time += Time.unscaledDeltaTime;
             musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency = up ? Mathf.Lerp(lowPassLimit, baseLowPass, time / duration) : Mathf.Lerp(baseLowPass, lowPassLimit, time / duration);
             yield return null;
         }
+    }
+
+    public float GetMaxTime()
+    {
+        float max = 0;
+        foreach (var affect in affectedObjects)
+        {
+            float possibleMax = ((ITimeAffectable)affect).GetMaxTime();
+
+            if (max < possibleMax) max = possibleMax;
+        }
+
+        return max;
     }
 }
