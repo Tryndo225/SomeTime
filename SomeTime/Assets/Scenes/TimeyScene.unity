@@ -574,7 +574,9 @@ GameObject:
   - component: {fileID: 726753604}
   - component: {fileID: 726753603}
   - component: {fileID: 726753606}
-  m_Layer: 0
+  - component: {fileID: 726753608}
+  - component: {fileID: 726753607}
+  m_Layer: 6
   m_Name: TimedBox 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -722,6 +724,51 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &726753607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726753602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540088f12c079c74fb8cf31694cd0266, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PushableBlock2D
+  moveSpeed: 1
+  accel: 50
+  skin: 0.01
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 127
+--- !u!50 &726753608
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726753602}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &764692780
 GameObject:
   m_ObjectHideFlags: 0
@@ -1161,8 +1208,6 @@ MonoBehaviour:
   - {fileID: 1419276739}
   - {fileID: 764692781}
   musicPlayer: {fileID: 173817471}
-  timeSlow: {fileID: 8300000, guid: 6e69173b979be8b489e9d163648b9e0d, type: 3}
-  timeQuicken: {fileID: 8300000, guid: 4141ee87f0b66be439a75c011ec95dca, type: 3}
   lowPassLimit: 1000
   baseLowPass: 22000
 --- !u!1 &1419276738
@@ -1744,7 +1789,7 @@ Transform:
   m_GameObject: {fileID: 2141417129}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.24, y: -2.75, z: 0}
+  m_LocalPosition: {x: -6.4, y: -2.75, z: 0}
   m_LocalScale: {x: 4.5073, y: 4.5073, z: 4.5073}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1787,48 +1832,43 @@ MonoBehaviour:
   rb: {fileID: 2145214687}
   col: {fileID: 2145214686}
   animator: {fileID: 2145214688}
-  maxGroundSpeed: 6
-  maxAirSpeed: 6
-  groundAccel: 60
-  groundDecel: 70
-  airAccel: 30
-  airDecel: 10
-  groundFriction: 10
-  airNoInputDecel: 0
-  jumpForce: 5
-  coyoteTime: 0.12
-  jumpBufferTime: 0.12
-  fallGravityMul: 1.6
-  jumpCutMul: 2
-  maxFallSpeed: 20
+  groundedMoveSpeed: 5
+  airMoveSpeed: 0.5
+  airMoveSpeedCap: 5
+  jumpHeight: 2
+  jumpSpeed: 10
+  jumpBuffer: 0.2
+  wallBounceForce: 6
+  wallSlideDelay: 0.3
   wallSlideSpeed: 2
-  wallStickTime: 0.2
-  wallJumpForce: {x: 5, y: 6}
-  wallJumpControlLock: 0.15
+  pushLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  pushSpeed: 1
   groundLayer:
     serializedVersion: 2
-    m_Bits: 55
-  groundCheckDistance: 0.1
+    m_Bits: 247
+  groundCheckDistance: 0.02
   groundCheckOffset: 0.05
+  groundCheckZones: 3
   wallLayer:
     serializedVersion: 2
-    m_Bits: 55
-  wallCheckDistance: 0.1
+    m_Bits: 247
+  wallCheckDistance: 0.02
   wallCheckOffset: 0.05
-  wallRegrabCooldown: 0.3
-  minWallJumpAwaySpeedX: 9
+  wallCheckZones: 3
   jumpAction:
     m_UseReference: 0
     m_Action:
       m_Name: Jump
-      m_Type: 0
+      m_Type: 1
       m_ExpectedControlType: 
-      m_Id: bd2b5a92-d51c-4948-9e34-cf0ef15e545a
+      m_Id: 3057391c-84c0-47ca-8c48-3faf5f3cb808
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: cad5e4b0-9043-4df6-8b71-003a62493757
+        m_Id: ca83aaf5-75fd-48df-a0bf-19552b43ec7b
         m_Path: <Keyboard>/w
         m_Interactions: 
         m_Processors: 
@@ -1836,7 +1876,7 @@ MonoBehaviour:
         m_Action: Jump
         m_Flags: 0
       - m_Name: 
-        m_Id: 473f647a-4942-4b68-81ed-d81720bac367
+        m_Id: a1a17b9b-4c36-4dd2-904a-083e3d745a94
         m_Path: <Gamepad>/buttonSouth
         m_Interactions: 
         m_Processors: 
@@ -1850,13 +1890,13 @@ MonoBehaviour:
     m_Action:
       m_Name: Move
       m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: fdca434a-5a41-4783-9182-bf03f8916546
+      m_ExpectedControlType: Axis
+      m_Id: dea0f8ef-3ff7-453e-a46f-511227a871cc
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 1DAxis
-        m_Id: 0156fa1f-81d6-49d4-b774-d95f73baee3c
+        m_Id: 8fcd3604-ffbf-42b2-801d-25cfd3d77987
         m_Path: 1DAxis
         m_Interactions: 
         m_Processors: 
@@ -1864,7 +1904,7 @@ MonoBehaviour:
         m_Action: Move
         m_Flags: 4
       - m_Name: negative
-        m_Id: db900bf0-7140-4c76-9441-7d15dec7bfd1
+        m_Id: 14b9eadb-ed71-4d9c-b164-6c63a62daf04
         m_Path: <Keyboard>/a
         m_Interactions: 
         m_Processors: 
@@ -1872,7 +1912,7 @@ MonoBehaviour:
         m_Action: Move
         m_Flags: 8
       - m_Name: positive
-        m_Id: 17da50cb-ff56-42f3-83ed-6f7c40777d30
+        m_Id: 55d4076f-d9b4-4530-a9b5-9e19f872a50e
         m_Path: <Keyboard>/d
         m_Interactions: 
         m_Processors: 
@@ -1880,7 +1920,7 @@ MonoBehaviour:
         m_Action: Move
         m_Flags: 8
       - m_Name: 1DAxis
-        m_Id: 548ac091-c605-46b3-aab5-c83b88d05e3d
+        m_Id: 79ef6384-a08d-498c-a334-6ab5146e68ff
         m_Path: 1DAxis
         m_Interactions: 
         m_Processors: 
@@ -1888,7 +1928,7 @@ MonoBehaviour:
         m_Action: Move
         m_Flags: 4
       - m_Name: negative
-        m_Id: 2b6e91ea-5772-4e83-b16d-55a1c27d565c
+        m_Id: 26c119dd-7cdc-4cc9-b44d-00c353005eb2
         m_Path: <Gamepad>/leftStick/left
         m_Interactions: 
         m_Processors: 
@@ -1896,7 +1936,7 @@ MonoBehaviour:
         m_Action: Move
         m_Flags: 8
       - m_Name: positive
-        m_Id: bf4aa902-8962-44cd-8eb9-0dd30c9edb77
+        m_Id: 49e78da2-7055-4aea-a5e1-55b7e978e3fc
         m_Path: <Gamepad>/leftStick/right
         m_Interactions: 
         m_Processors: 
@@ -1958,7 +1998,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 2.5
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
