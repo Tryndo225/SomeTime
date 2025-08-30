@@ -14,62 +14,74 @@ public class PushableBlock2D : MonoBehaviour
     [Tooltip("Layers considered obstacles (walls/ground). DO NOT include the Player or this block's own layer.")]
     [SerializeField] private LayerMask obstacleLayers;
 
-    private Rigidbody2D rb;
-    private ContactFilter2D filter;
-    private readonly RaycastHit2D[] hits = new RaycastHit2D[6];
+    [Header("Sound FX")]
+    [SerializeField] private AudioClip pushSound;
 
-    private float pushIntent;
-    private float currentVx;
+    private Rigidbody2D _rb;
+    private ContactFilter2D _filter;
+    private readonly RaycastHit2D[] _hits = new RaycastHit2D[6];
 
-    public float CurrentVx => currentVx;
+    private float _pushIntent;
+    private float _currentVx;
+
+    public float CurrentVx => _currentVx;
 
     public void Push(float dir)
     {
-        pushIntent = Mathf.Clamp(dir, -1f, 1f);
+        _pushIntent = Mathf.Clamp(dir, -1f, 1f);
     }
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        rb.bodyType = RigidbodyType2D.Kinematic;
-        rb.useFullKinematicContacts = true;
-        rb.gravityScale = 0f;
-        rb.freezeRotation = true;
+        _rb = GetComponent<Rigidbody2D>();
+        _rb.bodyType = RigidbodyType2D.Kinematic;
+        _rb.useFullKinematicContacts = true;
+        _rb.gravityScale = 0f;
+        _rb.freezeRotation = true;
 
-        filter = new ContactFilter2D { useLayerMask = true, layerMask = obstacleLayers, useTriggers = false };
+        _filter = new ContactFilter2D { useLayerMask = true, layerMask = obstacleLayers, useTriggers = false };
     }
 
     private void FixedUpdate()
     {
-        float targetVx = pushIntent * moveSpeed;
-        currentVx = Mathf.MoveTowards(currentVx, targetVx, accel * Time.fixedDeltaTime);
+        float targetVx = _pushIntent * moveSpeed;
+        _currentVx = Mathf.MoveTowards(_currentVx, targetVx, accel * Time.fixedDeltaTime);
 
-        Vector2 delta = new Vector2(currentVx * Time.fixedDeltaTime, 0f);
+        Vector2 delta = new Vector2(_currentVx * Time.fixedDeltaTime, 0f);
 
         if (delta.sqrMagnitude > 0f)
         {
-            int count = rb.Cast(delta.normalized, filter, hits, delta.magnitude + skin);
+            int count = _rb.Cast(delta.normalized, _filter, _hits, delta.magnitude + skin);
             float allowed = delta.magnitude;
 
             for (int i = 0; i < count; i++)
             {
-                if (Vector2.Dot(delta.normalized, hits[i].normal) < -0.0001f)
-                    allowed = Mathf.Min(allowed, Mathf.Max(0f, hits[i].distance - skin));
+                if (Vector2.Dot(delta.normalized, _hits[i].normal) < -0.0001f)
+                    allowed = Mathf.Min(allowed, Mathf.Max(0f, _hits[i].distance - skin));
             }
 
             if (allowed < delta.magnitude)
             {
-                currentVx = 0f;
+                _currentVx = 0f;
                 delta = delta.normalized * allowed;
             }
 
-            rb.MovePosition(rb.position + delta);
+            _rb.MovePosition(_rb.position + delta);
 
             var timepos = GetComponent<TimePosition>();
             if (timepos != null)
-                timepos.RecordPosition(rb.position + delta, transform.localRotation);
+                timepos.RecordPosition(_rb.position + delta, transform.localRotation);
         }
 
-        pushIntent = 0f;
+        if (targetVx == 0f || delta.sqrMagnitude < 0.01f)
+        {
+            SoundManager.Instance?.ResetSFXClip(pushSound);
+        }
+        else if (delta.sqrMagnitude > 0.01f)
+        {
+            SoundManager.Instance?.ContinueSFXClip(pushSound);
+        }
+
+        _pushIntent = 0f;
     }
 }

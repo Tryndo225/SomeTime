@@ -84,8 +84,28 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private InputActionProperty moveAction;
 
+    [SerializeField]
+    private bool autoAssign = true;
+
+    [Header("Sounds")]
+    [SerializeField]
+    private AudioClip[] jumpSound;
+
+    [SerializeField]
+    private AudioClip[] stepSound;
+
+    [SerializeField]
+    private float stepInterval = 0.5f;
+
+    private float _stepTiming = 0f;
+
+    [SerializeField]
+    private AudioClip[] landSound;
+
+    [SerializeField]
+    private AudioClip[] wallSlideSound;
+
     // state
-    [SerializeField] private bool autoAssign = true;
 
     public bool _isGrounded { get; private set; }
     private int _isWalled;
@@ -211,6 +231,9 @@ public class PlayerController : MonoBehaviour
     // -- Update Methods -- //
     private void Update()
     {
+        bool originalGrounded = animator.GetBool("isGrounded");
+        bool originalOnWall = animator.GetBool("onWall");
+
         float moveInput = moveAction.action.ReadValue<float>();
         var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
         var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
@@ -218,6 +241,31 @@ public class PlayerController : MonoBehaviour
         animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f);
         animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.01f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.01f), groundLayer));
         animator.Update(0f);
+
+        if (!originalGrounded && !originalOnWall && (animator.GetBool("isGrounded") || animator.GetBool("onWall")))
+        {
+            SoundManager.Instance.PlaySFXClip(landSound[Random.Range(0, landSound.Length)]);
+        }
+
+        if (animator.GetBool("onWall"))
+        {
+            SoundManager.Instance.PlaySFXClip(wallSlideSound[Random.Range(0, wallSlideSound.Length)]);
+        }
+
+        if (animator.GetBool("isMoving") && animator.GetBool("isGrounded") && !animator.GetBool("isPushing"))
+        {
+            _stepTiming += Time.deltaTime;
+            if (_stepTiming > stepInterval)
+            {
+                SoundManager.Instance.PlaySFXClip(stepSound[Random.Range(0, stepSound.Length)]);
+                _stepTiming = 0f;
+            }
+        }
+        else
+        {
+            _stepTiming = 0f;
+        }
+
         HandleRotation(moveInput);
     }
 
@@ -331,11 +379,13 @@ public class PlayerController : MonoBehaviour
         if (GroundedCheck())
         {
             _jumpBufferTimer = 0f;
+            SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
             StartCoroutine(JumpCoroutine(jumpHeight, jumpSpeed));
         }
         else if (WallCheck())
         {
             _jumpBufferTimer = 0f;
+            SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
             StartCoroutine(WallJumpCoroutine(jumpHeight, -_isWalled * wallBounceForce, jumpSpeed));
         }
     }
@@ -344,7 +394,8 @@ public class PlayerController : MonoBehaviour
     {
         float initialY = rb.position.y;
         float targetY = initialY + jumpAmount;
-        while (rb.position.y < targetY)
+
+        while (rb.position.y < targetY && !Physics2D.Raycast(new Vector2(col.bounds.center.x, col.bounds.max.y), Vector2.up, 0.01f, groundLayer))
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpSpeed);
             yield return new WaitForFixedUpdate();
@@ -358,7 +409,7 @@ public class PlayerController : MonoBehaviour
 
         float targetY = initialY + jumpAmountY;
 
-        while (rb.position.y < targetY)
+        while (rb.position.y < targetY && !Physics2D.Raycast(new Vector2(col.bounds.center.x, col.bounds.max.y), Vector2.up, 0.01f, groundLayer))
         {
             rb.linearVelocity = new Vector2(jumpSpeedX, jumpSpeedY);
             yield return new WaitForFixedUpdate();

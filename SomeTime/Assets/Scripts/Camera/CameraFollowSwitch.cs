@@ -25,20 +25,20 @@ public class CameraFollowSwitch : MonoBehaviour
 
             if (difference.x > boundsXY.x)
             {
-                transform.position = new Vector3(player.position.x - boundsXY.x, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x + 2 * boundsXY.x, transform.position.y, transform.position.z);
             }
             else if (difference.x < -boundsXY.x)
             {
-                transform.position = new Vector3(player.position.x + boundsXY.x, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x - 2 * boundsXY.x, transform.position.y, transform.position.z);
             }
 
             if (difference.y > boundsXY.y)
             {
-                transform.position = new Vector3(transform.position.x, player.position.y - boundsXY.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x, transform.position.y + 2 * boundsXY.y, transform.position.z);
             }
             else if (difference.y < -boundsXY.y)
             {
-                transform.position = new Vector3(transform.position.x, player.position.y + boundsXY.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x, transform.position.y - 2 * boundsXY.y, transform.position.z);
             }
         }
     }

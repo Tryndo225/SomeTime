@@ -57,11 +57,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-<<<<<<< HEAD
-  spritePixelsToUnits: 100
-=======
   spritePixelsToUnits: 184
->>>>>>> origin/main
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -139,29 +135,20 @@ TextureImporter:
       name: HoodedPlayer_WallSlide_0
       rect:
         serializedVersion: 2
-<<<<<<< HEAD
-        x: 121
-        y: 74
-        width: 233
-        height: 231
-      alignment: 0
-      pivot: {x: 0, y: 0}
-=======
         x: 0
         y: 0
         width: 384
         height: 384
-      alignment: 9
+      alignment: 0
       pivot: {x: 0.5, y: 0.5}
->>>>>>> origin/main
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1ad08ff1964733b80800000000000000
-      internalID: -8416255283768586847
+      spriteID: 47dd3864809417d4ca94fcda7246cdab
+      internalID: -1928875209
       vertices: []
       indices: 
       edges: []
@@ -170,29 +157,20 @@ TextureImporter:
       name: HoodedPlayer_WallSlide_1
       rect:
         serializedVersion: 2
-<<<<<<< HEAD
-        x: 480
-        y: 19
-        width: 146
-        height: 253
-      alignment: 0
-      pivot: {x: 0, y: 0}
-=======
         x: 384
         y: 0
         width: 384
         height: 384
-      alignment: 9
+      alignment: 0
       pivot: {x: 0.5, y: 0.5}
->>>>>>> origin/main
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e72306ddf976020c0800000000000000
-      internalID: -4602564882861116802
+      spriteID: 05602da757ddc2240bde27962da16aea
+      internalID: -2043763057
       vertices: []
       indices: 
       edges: []
@@ -201,29 +179,20 @@ TextureImporter:
       name: HoodedPlayer_WallSlide_2
       rect:
         serializedVersion: 2
-<<<<<<< HEAD
-        x: 747
-        y: 21
-        width: 388
-        height: 224
-      alignment: 0
-      pivot: {x: 0, y: 0}
-=======
         x: 768
         y: 0
         width: 384
         height: 384
-      alignment: 9
+      alignment: 0
       pivot: {x: 0.5, y: 0.5}
->>>>>>> origin/main
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 328273000f6ea39f0800000000000000
-      internalID: -487823691146123229
+      spriteID: e6f895565b01f81489badd04051fac71
+      internalID: 885808259
       vertices: []
       indices: 
       edges: []
@@ -232,11 +201,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-<<<<<<< HEAD
-    spriteID: 
-=======
-    spriteID: 83f34beb68de3be4b87ecd7fb4df0152
->>>>>>> origin/main
+    spriteID: 8c7698635f53f9e438362dd7f9cadd3c
     internalID: 0
     vertices: []
     indices: 
@@ -244,17 +209,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-<<<<<<< HEAD
-      entries: []
-=======
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":384.0,"y":384.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
->>>>>>> origin/main
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":384.0,"y":384.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      HoodedPlayer_WallSlide_0: -8416255283768586847
-      HoodedPlayer_WallSlide_1: -4602564882861116802
-      HoodedPlayer_WallSlide_2: -487823691146123229
+      HoodedPlayer_WallSlide_0: -1928875209
+      HoodedPlayer_WallSlide_1: -2043763057
+      HoodedPlayer_WallSlide_2: 885808259
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

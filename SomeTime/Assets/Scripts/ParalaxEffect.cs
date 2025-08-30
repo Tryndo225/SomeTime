@@ -5,15 +5,21 @@ using System.Collections.Generic;
 public struct ParalaxScale
 {
     public Transform Background;
-    public float Smoothing;
+    public Vector2 Smoothing;
 
-    public ParalaxScale(Transform background, float smoothing)
+    public ParalaxScale(Transform background, Vector2 smoothing)
     {
         Background = background;
         Smoothing = smoothing;
     }
 
-    public static ParalaxScale Default => new ParalaxScale(null, 0.5f);
+    public ParalaxScale(Transform background) : this(background, new Vector2(0.5f, 0.5f))
+    {
+    }
+
+    public static ParalaxScale Default => new ParalaxScale(null, new Vector2(0.5f, 0.5f));
+
+    public static implicit operator ParalaxScale(Transform background) => new ParalaxScale(background);
 }
 
 public class ParalaxEffect : MonoBehaviour
@@ -41,8 +47,9 @@ public class ParalaxEffect : MonoBehaviour
         {
             for (int i = 0; i < backgrounds.Count; i++)
             {
-                var targetPosition = Vector3.Lerp(originalPosition, player.position, backgrounds[i].Smoothing);
-                backgrounds[i].Background.position = new Vector3(targetPosition.x, targetPosition.y, backgrounds[i].Background.position.z);
+                var targetPositionX = Mathf.Lerp(originalPosition.x, player.position.x, backgrounds[i].Smoothing.x);
+                var targetPositionY = Mathf.Lerp(originalPosition.y, player.position.y, backgrounds[i].Smoothing.y);
+                backgrounds[i].Background.position = new Vector3(targetPositionX, targetPositionY, backgrounds[i].Background.position.z);
             }
         }
     }
