@@ -7,10 +7,14 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
     [SerializeField] private Vector3 defaultPosition;
 
     private bool pickedUp = false;
-    void Start()
+
+    private void Start()
     {
         defaultPosition = gameObject.transform.position;
     }
+
+    public float GetMaxTime() => goneTime;
+
     public void UpdateObject(float currentTime)
     {
         gameObject.GetComponent<SpriteRenderer>().color = new Color(0, 0, 0, 1 - (currentTime / goneTime));
@@ -19,7 +23,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
             gameObject.GetComponent<Collider2D>().enabled = false;
 
             if (!pickedUp) return;
-            
+
             pickedUp = false;
             player.GetComponent<Inventory>().ItemDrop(gameObject);
             gameObject.transform.position = defaultPosition;

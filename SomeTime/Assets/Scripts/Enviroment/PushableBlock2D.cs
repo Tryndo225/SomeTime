@@ -64,6 +64,10 @@ public class PushableBlock2D : MonoBehaviour
             }
 
             rb.MovePosition(rb.position + delta);
+
+            var timepos = GetComponent<TimePosition>();
+            if (timepos != null)
+                timepos.RecordPosition(rb.position + delta, transform.localRotation);
         }
 
         pushIntent = 0f;

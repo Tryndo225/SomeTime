@@ -8,6 +8,7 @@ public class SliderScript : MonoBehaviour
 {
     [Range(0f, 1f)]
     [SerializeField] private float startTime;
+
     [SerializeField] private float changeSpeedPlayer;
     [SerializeField] private float changeSpeedAuto;
 
@@ -25,7 +26,7 @@ public class SliderScript : MonoBehaviour
 
     private bool manipulating = false;
 
-    void Start()
+    private void Start()
     {
         foreach (var affect in affectedObjects)
         {
@@ -34,7 +35,8 @@ public class SliderScript : MonoBehaviour
 
         currentValue = startTime;
     }
-    void Update()
+
+    private void Update()
     {
         if (hitTimeBlockers > 0)
         {
@@ -68,7 +70,6 @@ public class SliderScript : MonoBehaviour
             manipulating = true;
         }
 
-
         if (Keyboard.current.rightArrowKey.isPressed)
         {
             currentValue += Time.deltaTime * changeSpeedPlayer;
@@ -100,7 +101,16 @@ public class SliderScript : MonoBehaviour
     {
         currentValue += Time.deltaTime * changeSpeedAuto;
 
-        if (currentValue > 1) currentValue = 1;
+        float maxValue = 1f;
+
+        foreach (var affect in affectedObjects)
+        {
+            var localMax = ((ITimeAffectable)affect).GetMaxTime();
+            if (maxValue < localMax)
+                maxValue = localMax;
+        }
+
+        if (currentValue > maxValue) currentValue = maxValue;
 
         foreach (var affect in affectedObjects)
         {
