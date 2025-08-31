@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 42460871c640b494ab331861b6b31efc
+guid: 957cd219993da0843a4cd1288d28de9c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7778530612261468362
-    second: backgroundglobe_layer4_0
+      213: -8658172528042922741
+    second: backgroundcitystreet_layer4_0
+  - first:
+      213: -7102200720497567361
+    second: backgroundcitystreet_layer4_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +129,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: backgroundglobe_layer4_0
+      name: backgroundcitystreet_layer4_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2560
-        height: 338
+        width: 627
+        height: 1440
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +144,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ac8b8522164e2fb60800000000000000
-      internalID: 7778530612261468362
+      spriteID: b0da4fd65fdf7d780800000000000000
+      internalID: -8658172528042922741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: backgroundcitystreet_layer4_1
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 56
+        width: 1762
+        height: 1384
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f791833e21aef6d90800000000000000
+      internalID: -7102200720497567361
       vertices: []
       indices: 
       edges: []
@@ -161,7 +186,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      backgroundglobe_layer4_0: 7778530612261468362
+      backgroundcitystreet_layer4_0: -8658172528042922741
+      backgroundcitystreet_layer4_1: -7102200720497567361
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

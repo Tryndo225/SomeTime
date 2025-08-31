@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 6a06998d927d1a749b928bba7b6ddcfe
+guid: 5cb1732ac64c5364daa2d3b183920f35
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7118218655480262566
-    second: mainmenu_layer6_0
-  - first:
-      213: -1153696245086778488
-    second: mainmenu_layer6_1
+      213: -5459434785107213579
+    second: backgroundcitystreet_layer1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -129,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: mainmenu_layer6_0
+      name: backgroundcitystreet_layer1_0
       rect:
         serializedVersion: 2
-        x: 549
-        y: 454
-        width: 1470
-        height: 285
+        x: 0
+        y: 0
+        width: 2560
+        height: 1440
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -144,30 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6afa579372ef8c260800000000000000
-      internalID: 7118218655480262566
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mainmenu_layer6_1
-      rect:
-        serializedVersion: 2
-        x: 1115
-        y: 669
-        width: 451
-        height: 231
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 88b86eca06f3dffe0800000000000000
-      internalID: -1153696245086778488
+      spriteID: 5f2064ffcf03c34b0800000000000000
+      internalID: -5459434785107213579
       vertices: []
       indices: 
       edges: []
@@ -186,8 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mainmenu_layer6_0: 7118218655480262566
-      mainmenu_layer6_1: -1153696245086778488
+      backgroundcitystreet_layer1_0: -5459434785107213579
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

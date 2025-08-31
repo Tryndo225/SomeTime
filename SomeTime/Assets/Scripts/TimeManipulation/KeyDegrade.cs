@@ -28,7 +28,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
     private bool _state = true; // true = whole, false = gone
     private Collider2D _collider2D;
 
-    private bool pickedUp = false;
+    private bool _pickedUp = false;
 
     private void OnValidate()
     {
@@ -83,12 +83,16 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
 
             _collider2D.enabled = false;
 
-            if (!pickedUp) return;
+            if (!_pickedUp) return;
 
-            pickedUp = false;
+            _pickedUp = false;
             _playerInventory.ItemDrop(gameObject);
         }
+<<<<<<< HEAD
         else
+=======
+        else if (!_pickedUp)
+>>>>>>> origin/main
         {
             if (!_state)
             {
@@ -110,7 +114,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
     {
         if (other.tag != "Player") { return; }
         _collider2D.enabled = false;
-        pickedUp = true;
+        _pickedUp = true;
         _playerInventory.ItemPickup(gameObject);
     }
 }

@@ -243,7 +243,7 @@ public class PlayerController : MonoBehaviour
         var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
         var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
         animator.SetBool("onWall", WLeft || WRight);
-        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f && moveInput > 0.1f);
+        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f && moveInput != 0f);
         animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.01f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.01f), groundLayer));
         animator.Update(0f);
 

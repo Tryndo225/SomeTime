@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: 0310f5b48caf03546bf3f425bd5a6cb8
+guid: e8cc46b35723c4b40b7a574c468811e1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1678651062226477752
-    second: backgroundglobe_layer2_0
-  - first:
-      213: 8863219422645333625
-    second: backgroundglobe_layer2_1
-  - first:
-      213: -7254367409901009536
-    second: backgroundglobe_layer2_2
+      213: -255734761940751498
+    second: backgroundcitystreet_layer2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -132,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: backgroundglobe_layer2_0
+      name: backgroundcitystreet_layer2_0
       rect:
         serializedVersion: 2
-        x: 304
-        y: 628
-        width: 301
-        height: 510
+        x: 0
+        y: 120
+        width: 1910
+        height: 1320
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,52 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 84d9826b0cb34b8e0800000000000000
-      internalID: -1678651062226477752
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: backgroundglobe_layer2_1
-      rect:
-        serializedVersion: 2
-        x: 1123
-        y: 628
-        width: 301
-        height: 510
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 97e2e150b1b700b70800000000000000
-      internalID: 8863219422645333625
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: backgroundglobe_layer2_2
-      rect:
-        serializedVersion: 2
-        x: 1933
-        y: 623
-        width: 301
-        height: 510
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0850ea6a64f435b90800000000000000
-      internalID: -7254367409901009536
+      spriteID: 67b6dc5c692737cf0800000000000000
+      internalID: -255734761940751498
       vertices: []
       indices: 
       edges: []
@@ -211,9 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      backgroundglobe_layer2_0: -1678651062226477752
-      backgroundglobe_layer2_1: 8863219422645333625
-      backgroundglobe_layer2_2: -7254367409901009536
+      backgroundcitystreet_layer2_0: -255734761940751498
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
