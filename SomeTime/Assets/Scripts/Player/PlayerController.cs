@@ -64,6 +64,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField, Range(1, 10)]
     private int groundCheckZones = 3;
 
+    [SerializeField] private float maxFloatTime = 5f;
+
     [Header("Wall Check Settings")]
     [SerializeField]
     private LayerMask wallLayer;
@@ -112,6 +114,9 @@ public class PlayerController : MonoBehaviour
     private float _wallSlideTimer;
     private float _jumpBufferTimer;
     private bool _isPushing;
+
+    private float _lastGroundedTime;
+    private Vector2 _lastGroundedLocation;
 
     // -- Public Properties -- //
     public bool Pushing => _isPushing;
@@ -238,7 +243,7 @@ public class PlayerController : MonoBehaviour
         var WLeft = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0;
         var WRight = Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
         animator.SetBool("onWall", WLeft || WRight);
-        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f);
+        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f && moveInput > 0.1f);
         animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.01f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.01f), groundLayer));
         animator.Update(0f);
 
@@ -279,7 +284,16 @@ public class PlayerController : MonoBehaviour
             Jump();
         }
 
-        GroundedCheck();
+        if (GroundedCheck() || WallCheck())
+        {
+            _lastGroundedTime = Time.time;
+            _lastGroundedLocation = rb.position;
+        }
+        else if (Time.time - _lastGroundedTime >= maxFloatTime)
+        {
+            rb.position = _lastGroundedLocation;
+        }
+
         float moveInput = moveAction.action.ReadValue<float>();
         HandlePushing(moveInput);
         HandleWall(moveInput);
@@ -303,19 +317,20 @@ public class PlayerController : MonoBehaviour
         Vector2 boundsDown;
         if (moveInput > 0)
         {
-            boundsUp = new Vector2(col.bounds.max.x + 0.1f, col.bounds.max.y);
-            boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y + 0.3f);
+            boundsUp = new Vector2(col.bounds.max.x + 0.1f, col.bounds.max.y - 0.2f);
+            boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y + 0.5f);
         }
         else
         {
-            boundsUp = new Vector2(col.bounds.min.x - 0.1f, col.bounds.max.y);
-            boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y + 0.3f);
+            boundsUp = new Vector2(col.bounds.min.x - 0.1f, col.bounds.max.y - 0.2f);
+            boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y + 0.5f);
         }
-        var hit = Physics2D.Linecast(boundsUp, boundsDown, pushLayer);
+        var hit = Physics2D.LinecastAll(boundsUp, boundsDown, pushLayer);
 
-        if (GroundedCheck() && hit && Mathf.Abs(moveInput) > 0f)
+        if (_isGrounded && hit.Length > 0 && Mathf.Abs(moveInput) > 0f)
         {
-            hit.transform.GetComponent<PushableBlock2D>().Push(moveInput);
+            for (int i = 0; i < hit.Length; i++)
+                hit[i].transform.GetComponent<PushableBlock2D>().Push(moveInput);
             animator.SetBool("isPushing", true);
         }
         else
@@ -326,7 +341,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleWall(float moveInput)
     {
-        if (!_isGrounded && WallCheck() && (moveInput < 0 && _isWalled < 0) || (moveInput > 0 && _isWalled > 0) && rb.linearVelocity.y <= 0f)
+        if (!_isGrounded && _isWalled != 0 && (moveInput < 0 && _isWalled < 0) || (moveInput > 0 && _isWalled > 0) && rb.linearVelocity.y <= 0f)
         {
             if (_wallSlideTimer > wallSlideDelay)
             {
