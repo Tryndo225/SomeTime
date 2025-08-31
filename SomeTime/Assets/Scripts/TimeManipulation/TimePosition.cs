@@ -23,7 +23,7 @@ public class PositionInTime
     public float rotation;
     public float pointInTime;
     [NonSerialized] public float originalPointInTime;
-    [NonSerialized] public PositionInTime branchParent = new PositionInTime();
+    [NonSerialized] public PositionInTime branchParent = null;
 
     public PositionInTime() { }
     public PositionInTime(Vector3 pos, float rot, float timePoint, PositionInTime parent = null)
