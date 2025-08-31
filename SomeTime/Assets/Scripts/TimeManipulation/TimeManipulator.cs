@@ -74,18 +74,18 @@ public class SliderScript : MonoBehaviour
         {
             InteractAuto();
         }
-        else if (player.GetComponent<PlayerController>()._isGrounded && hitStillTimeBlockers == 0)
+        else if (player.GetComponent<PlayerController>().Grounded && hitStillTimeBlockers == 0)
         {
             InteractPlayer();
         }
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
         fixedRan = true;
     }
 
-    void LateUpdate()
+    private void LateUpdate()
     {
         if (!fixedRan) return;
 
@@ -157,7 +157,6 @@ public class SliderScript : MonoBehaviour
         }
 
         if (currentValue > GetMaxTime()) currentValue = GetMaxTime();
-
     }
 
     private void InteractAuto()

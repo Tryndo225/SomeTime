@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -93,35 +94,51 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private AudioClip[] jumpSound;
 
+    [SerializeField, Range(0f, 5f)] private float jumpSoundVolume = 1f;
+
     [SerializeField]
     private AudioClip[] stepSound;
 
     [SerializeField]
     private float stepInterval = 0.5f;
 
+    [SerializeField, Range(0f, 5f)]
+    private float stepSoundVolume = 1f;
+
     [SerializeField]
     private AudioClip[] landSound;
+
+    [SerializeField, Range(0f, 5f)]
+    private float landSoundVolume = 1f;
 
     [SerializeField]
     private AudioClip[] wallSlideSound;
 
+    [SerializeField, Range(0f, 5f)]
+    private float wallSlideSoundVolume = 1f;
+
     // state
 
-    public bool _isGrounded { get; private set; }
+    private int _isGrounded;
     private int _isWalled;
     private float _wallSlideTimer;
     private float _jumpBufferTimer;
     private bool _isPushing;
 
-    private bool _stepSoundCoroutineRunning = false;
+    private Coroutine _stepSoundCoroutine = null;
+
+    private Coroutine _jumpCoroutine = null;
+    private Coroutine _wallJumpCoroutine = null;
 
     private float _lastGroundedTime;
     private Vector2 _lastGroundedLocation;
 
+    private float _stepTimer = 0f;
+
     // -- Public Properties -- //
     public bool Pushing => _isPushing;
 
-    public bool Grounded => _isGrounded;
+    public bool Grounded => _isGrounded != 0;
     public bool Walled => _isWalled != 0;
     public int WallDirection => _isWalled;
 
@@ -240,33 +257,37 @@ public class PlayerController : MonoBehaviour
         bool originalOnWall = animator.GetBool("onWall");
 
         float moveInput = moveAction.action.ReadValue<float>();
-        var wallCheck = Physics2D.Linecast(new Vector2(col.bounds.min.x - 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.min.x - 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput < 0 ||
-            Physics2D.Linecast(new Vector2(col.bounds.max.x + 0.01f, col.bounds.min.y + wallCheckOffset), new Vector2(col.bounds.max.x + 0.01f, col.bounds.max.y - wallCheckOffset), wallLayer) && moveInput > 0;
-        animator.SetBool("onWall", wallCheck);
-        animator.SetBool("isMoving", Mathf.Abs(rb.linearVelocity.x) > 0.02f && moveInput != 0f);
-        animator.SetBool("isGrounded", Physics2D.Linecast(new Vector2(col.bounds.min.x + wallCheckOffset, col.bounds.min.y - 0.01f), new Vector2(col.bounds.max.x - wallCheckOffset, col.bounds.min.y - 0.01f), groundLayer));
+        animator.SetBool("onWall", WallCheck() && _isWalled == moveInput);
+        animator.SetBool("isGrounded", GroundedCheck());
+        animator.SetBool("isMoving", _isGrounded != 0 && moveInput != 0f);
         animator.Update(0f);
 
         if (!originalGrounded && !originalOnWall && (animator.GetBool("isGrounded") || animator.GetBool("onWall")))
         {
             if (landSound.Length > 0)
-                SoundManager.Instance.PlaySFXClip(landSound[Random.Range(0, landSound.Length)]);
+                SoundManager.Instance.PlaySFXClip(landSound[Random.Range(0, landSound.Length)], landSoundVolume);
         }
 
-        if (animator.GetBool("onWall"))
+        if (animator.GetBool("onWall") && _isGrounded == 0)
         {
             if (wallSlideSound.Length > 0)
-                SoundManager.Instance.ContinueSFXClip(wallSlideSound[Random.Range(0, wallSlideSound.Length)]);
+                SoundManager.Instance.ContinueSFXClip(wallSlideSound[Random.Range(0, wallSlideSound.Length)], wallSlideSoundVolume);
         }
 
         if (animator.GetBool("isMoving") && animator.GetBool("isGrounded") && !animator.GetBool("isPushing"))
         {
-            StepSoundCoroutine(stepInterval);
+            if (_stepSoundCoroutine == null)
+            {
+                _stepSoundCoroutine = StartCoroutine(StepSoundCoroutine(stepInterval));
+            }
         }
-        else if (_stepSoundCoroutineRunning)
+        else
         {
-            StopCoroutine(StepSoundCoroutine(stepInterval));
-            _stepSoundCoroutineRunning = false;
+            if (_stepSoundCoroutine != null)
+            {
+                StopCoroutine(_stepSoundCoroutine);
+                _stepSoundCoroutine = null;
+            }
         }
 
         HandleRotation(moveInput);
@@ -274,14 +295,19 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator StepSoundCoroutine(float stepTiming)
     {
-        _stepSoundCoroutineRunning = true;
-        while (animator.GetBool("isMoving") && animator.GetBool("isGrounded") && !animator.GetBool("isPushing"))
+        while (true)
         {
-            if (stepSound.Length > 0)
-                SoundManager.Instance.PlaySFXClip(stepSound[Random.Range(0, stepSound.Length)]);
-            yield return new WaitForSeconds(stepTiming);
+            if (Time.time - _stepTimer < stepTiming)
+            {
+                yield return new WaitForFixedUpdate();
+            }
+            else
+            {
+                _stepTimer = Time.time;
+                if (stepSound.Length > 0)
+                    SoundManager.Instance.PlaySFXClip(stepSound[Random.Range(0, stepSound.Length)], stepSoundVolume);
+            }
         }
-        _stepSoundCoroutineRunning = false;
     }
 
     private void FixedUpdate()
@@ -290,8 +316,8 @@ public class PlayerController : MonoBehaviour
         {
             Jump();
         }
-
-        if (GroundedCheck() || WallCheck())
+        GroundedCheck();
+        if (_isGrounded == 3)
         {
             _lastGroundedTime = Time.time;
             _lastGroundedLocation = rb.position;
@@ -324,17 +350,17 @@ public class PlayerController : MonoBehaviour
         Vector2 boundsDown;
         if (moveInput > 0)
         {
-            boundsUp = new Vector2(col.bounds.max.x + 0.1f, col.bounds.max.y - 0.2f);
+            boundsUp = new Vector2(col.bounds.max.x + 0.1f, col.bounds.max.y);
             boundsDown = new Vector2(col.bounds.max.x + 0.1f, col.bounds.min.y + 0.5f);
         }
         else
         {
-            boundsUp = new Vector2(col.bounds.min.x - 0.1f, col.bounds.max.y - 0.2f);
+            boundsUp = new Vector2(col.bounds.min.x - 0.1f, col.bounds.max.y);
             boundsDown = new Vector2(col.bounds.min.x - 0.1f, col.bounds.min.y + 0.5f);
         }
         var hit = Physics2D.LinecastAll(boundsUp, boundsDown, pushLayer);
 
-        if (_isGrounded && hit.Length > 0 && Mathf.Abs(moveInput) > 0f)
+        if (_isGrounded != 0 && hit.Length > 0 && Mathf.Abs(moveInput) > 0f)
         {
             for (int i = 0; i < hit.Length; i++)
                 hit[i].transform.GetComponent<PushableBlock2D>().Push(moveInput);
@@ -348,7 +374,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleWall(float moveInput)
     {
-        if (!_isGrounded && _isWalled != 0 && (moveInput < 0 && _isWalled < 0) || (moveInput > 0 && _isWalled > 0) && rb.linearVelocity.y <= 0f)
+        if (!(_isGrounded != 0) && _isWalled != 0 && (moveInput < 0 && _isWalled < 0) || (moveInput > 0 && _isWalled > 0) && rb.linearVelocity.y <= 0f)
         {
             if (_wallSlideTimer > wallSlideDelay)
             {
@@ -378,8 +404,8 @@ public class PlayerController : MonoBehaviour
 
     private void HandleHorizontalMovement(float moveInput)
     {
-        float currentMoveSpeed = _isGrounded ? groundedMoveSpeed : airMoveSpeed;
-        if (_isGrounded)
+        float currentMoveSpeed = _isGrounded != 0 ? groundedMoveSpeed : airMoveSpeed;
+        if (_isGrounded != 0)
         {
             rb.linearVelocity = new Vector2(moveInput * currentMoveSpeed, rb.linearVelocity.y);
         }
@@ -405,15 +431,17 @@ public class PlayerController : MonoBehaviour
         {
             _jumpBufferTimer = 0f;
             if (jumpSound.Length > 0)
-                SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
-            StartCoroutine(JumpCoroutine(jumpHeight, jumpSpeed));
+                SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)], jumpSoundVolume);
+
+            _jumpCoroutine = StartCoroutine(JumpCoroutine(jumpHeight, jumpSpeed));
         }
         else if (WallCheck())
         {
             _jumpBufferTimer = 0f;
             if (jumpSound.Length > 0)
-                SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)]);
-            StartCoroutine(WallJumpCoroutine(jumpHeight, -_isWalled * wallBounceForce, jumpSpeed));
+                SoundManager.Instance.PlaySFXClip(jumpSound[Random.Range(0, jumpSound.Length)], jumpSoundVolume);
+
+            _wallJumpCoroutine = StartCoroutine(WallJumpCoroutine(jumpHeight, -_isWalled * wallBounceForce, jumpSpeed));
         }
     }
 
@@ -446,8 +474,10 @@ public class PlayerController : MonoBehaviour
 
     private void OnJumpCanceled(InputAction.CallbackContext context)
     {
-        StopCoroutine(JumpCoroutine(jumpHeight, jumpSpeed));
-        StopCoroutine(WallJumpCoroutine(jumpHeight, -_isWalled * wallBounceForce, jumpSpeed));
+        if (_jumpCoroutine != null)
+            StopCoroutine(_jumpCoroutine);
+        if (_wallJumpCoroutine != null)
+            StopCoroutine(_wallJumpCoroutine);
 
         StartCoroutine(CancelCoroutine());
     }
@@ -465,16 +495,16 @@ public class PlayerController : MonoBehaviour
     private bool GroundedCheck()
     {
         float amountPerZone = (col.bounds.size.x - 2 * groundCheckOffset) / (groundCheckZones);
+        _isGrounded = 0;
         for (int i = 0; i < groundCheckZones; i++)
         {
             if (Physics2D.Linecast(new Vector2(col.bounds.min.x + groundCheckOffset + i * amountPerZone, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.min.x + groundCheckOffset + (i + 1) * amountPerZone, col.bounds.min.y - groundCheckDistance), groundLayer))
             {
-                _isGrounded = true;
-                return true;
+                _isGrounded++;
             }
         }
-        _isGrounded = false;
-        return false;
+
+        return _isGrounded > 0;
     }
 
     private bool WallCheck()
@@ -494,12 +524,12 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if (count == -3)
+        if (count == -wallCheckZones)
         {
             _isWalled = -1;
             return true;
         }
-        else if (count == 3)
+        else if (count == wallCheckZones)
         {
             _isWalled = 1;
             return true;

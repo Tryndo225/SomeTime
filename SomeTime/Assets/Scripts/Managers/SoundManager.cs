@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using System.Collections.Generic;
 using UnityEditor.ShaderGraph.Internal;
+using UnityEngine.Rendering;
 
 public class SoundManager : Singleton<SoundManager>
 {
@@ -23,11 +24,14 @@ public class SoundManager : Singleton<SoundManager>
 
     private AudioSource _musicSource;
     private AudioLowPassFilter _musicLowPass;
-    private List<SoundManagerHelper> _sfxSources = new List<SoundManagerHelper>();
-    private Dictionary<SoundManagerHelper, float> _toBeContinued = new Dictionary<SoundManagerHelper, float>();
-    private List<SoundManagerHelper> _toBeRemoved;
-    private List<SoundManagerHelper> _keys;
 
+    private Dictionary<AudioClip, float> _toBeContinued = new Dictionary<AudioClip, float>();
+
+    private List<AudioClip> _toBeRemoved = new List<AudioClip>();
+
+    private List<AudioClip> _keys;
+
+    private List<SoundManagerHelper> _sfxSources = new List<SoundManagerHelper>();
     private Dictionary<AudioClip, SoundManagerHelper> _sfxMapping = new Dictionary<AudioClip, SoundManagerHelper>();
 
     private Camera _camera;
@@ -88,7 +92,7 @@ public class SoundManager : Singleton<SoundManager>
         helper.Loop = loop;
     }
 
-    public void PlaySFXClip(AudioClip clip, Transform transform, float volume, float pitch, bool loop = false, float specialBlend = 0.0f, bool reset = true)
+    public void PlaySFXClip(AudioClip clip, Transform transform, float volume = 1f, float pitch = 1f, bool loop = false, float specialBlend = 0.0f, bool reset = true)
     {
         if (clip == null) return;
 
@@ -98,6 +102,7 @@ public class SoundManager : Singleton<SoundManager>
             {
                 if (!_sfxSources[i].IsUsed)
                 {
+                    _sfxMapping.Remove(_sfxSources[i].Clip);
                     SetUpHelper(_sfxSources[i], clip, transform, volume * sfxVolume, pitch, loop, specialBlend);
                     _sfxMapping[clip] = _sfxSources[i];
                     _sfxSources[i].PlaySound();
@@ -131,17 +136,29 @@ public class SoundManager : Singleton<SoundManager>
     {
         PlaySFXClip(clip, transform, 1f, 1f, true, 0.0f, false);
 
-        _toBeContinued[_sfxMapping[clip]] = continueThreshold;
+        _toBeContinued[clip] = continueThreshold;
+    }
+
+    public void ContinueSFXClip(AudioClip clip, float volume)
+    {
+        PlaySFXClip(clip, transform, volume, 1f, true, 0.0f, false);
+
+        _toBeContinued[clip] = continueThreshold;
+    }
+
+    public void PlaySFXClip(AudioClip clip, float volume)
+    {
+        PlaySFXClip(clip, transform, volume);
     }
 
     public void PlaySFXClip(AudioClip clip, Transform transform)
     {
-        PlaySFXClip(clip, transform, 1f, 1f);
+        PlaySFXClip(clip, transform);
     }
 
     public void PlaySFXClip(AudioClip clip)
     {
-        PlaySFXClip(clip, transform, 1f, 1f);
+        PlaySFXClip(clip, transform);
     }
 
     public void PauseSFXClip(AudioClip clip)
@@ -189,26 +206,32 @@ public class SoundManager : Singleton<SoundManager>
         {
             transform.position = _camera.transform.position;
         }
-        _toBeRemoved = new List<SoundManagerHelper>();
 
-        _keys = new List<SoundManagerHelper>(_toBeContinued.Keys);
-
-        foreach (var helper in _keys)
+        foreach (var helper in _sfxSources)
         {
-            if (_toBeContinued[helper] - Time.deltaTime > 0)
+            helper.transform.position = transform.position;
+        }
+
+        _toBeRemoved.Clear();
+
+        _keys = new List<AudioClip>(_toBeContinued.Keys);
+
+        foreach (var clip in _keys)
+        {
+            if (_toBeContinued[clip] - Time.deltaTime > 0)
             {
-                _toBeContinued[helper] -= Time.deltaTime;
+                _toBeContinued[clip] -= Time.deltaTime;
             }
             else
             {
-                helper.PauseSound();
-                _toBeRemoved.Add(helper);
+                _sfxMapping[clip].StopSound();
+                _toBeRemoved.Add(clip);
             }
         }
 
-        foreach (var helper in _toBeRemoved)
+        foreach (var clip in _toBeRemoved)
         {
-            _toBeContinued.Remove(helper);
+            _toBeContinued.Remove(clip);
         }
     }
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(FloatingItem))]
 public class KeyDegrade : MonoBehaviour, ITimeAffectable
 {
     [Header("Degrade Settings")]
@@ -27,8 +28,11 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
     private int _lastIndex; // To track the last sprite index used
     private bool _state = true; // true = whole, false = gone
     private Collider2D _collider2D;
+    private FloatingItem _floatingItem;
 
     private bool _pickedUp = false;
+
+    public bool PickedUp => _pickedUp;
 
     private void OnValidate()
     {
@@ -53,6 +57,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _collider2D = GetComponent<Collider2D>();
         _lastIndex = animationSprites.Length - 1;
+        _floatingItem = GetComponent<FloatingItem>();
     }
 
     public float GetMaxTime() => goneTime;
@@ -68,7 +73,11 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
             yield return new WaitForSeconds(1f / animationSpeed);
         }
 
-        if (!foreward) gameObject.transform.position = defaultPosition;
+        if (!foreward)
+        {
+            gameObject.transform.position = defaultPosition;
+            _floatingItem.StartFloating();
+        }
     }
 
     public void UpdateObject(float currentTime, bool m)
@@ -111,6 +120,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
         if (other.tag != "Player") { return; }
         _collider2D.enabled = false;
         _pickedUp = true;
+        _floatingItem.StopFloating();
         _playerInventory.ItemPickup(gameObject);
     }
 }

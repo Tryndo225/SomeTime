@@ -18,6 +18,8 @@ public class PushableBlock2D : MonoBehaviour
     [Header("Sound FX")]
     [SerializeField] private AudioClip pushSound;
 
+    [SerializeField, Range(0f, 5f)] private float pushSoundVolume = 1f;
+
     private Rigidbody2D _rb;
     private ContactFilter2D _filter;
     private readonly RaycastHit2D[] _hits = new RaycastHit2D[6];
@@ -74,13 +76,9 @@ public class PushableBlock2D : MonoBehaviour
                 timepos.RecordPosition(_rb.position + delta, transform.localRotation);
         }
 
-        if (pushSound != null && (targetVx == 0f || delta.sqrMagnitude < 0.01f))
+        if (pushSound && delta.sqrMagnitude > 0.01f)
         {
-            SoundManager.Instance?.ResetSFXClip(pushSound);
-        }
-        else if (pushSound != null && delta.sqrMagnitude > 0.01f)
-        {
-            SoundManager.Instance?.ContinueSFXClip(pushSound);
+            SoundManager.Instance?.ContinueSFXClip(pushSound, pushSoundVolume);
         }
 
         _pushIntent = 0f;
