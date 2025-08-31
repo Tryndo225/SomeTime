@@ -27,6 +27,8 @@ public class ParalaxEffect : MonoBehaviour
     [SerializeField] private List<ParalaxScale> backgrounds;
     [SerializeField, ReadOnly] private Transform player;
     [SerializeField, ReadOnly] private Transform mainCamera;
+    [SerializeField] private bool targetPlayer = true;
+    [SerializeField, ShowIf(nameof(targetPlayer), false)] private Transform target = null;
 
     private void OnValidate()
     {
@@ -42,13 +44,14 @@ public class ParalaxEffect : MonoBehaviour
 
     private void Update()
     {
+        var lerpTarget = targetPlayer ? player : target;
         Vector3 originalPosition = mainCamera.position;
-        if (player != null)
+        if (lerpTarget != null)
         {
             for (int i = 0; i < backgrounds.Count; i++)
             {
-                var targetPositionX = Mathf.Lerp(originalPosition.x, player.position.x, backgrounds[i].Smoothing.x);
-                var targetPositionY = Mathf.Lerp(originalPosition.y, player.position.y, backgrounds[i].Smoothing.y);
+                var targetPositionX = Mathf.Lerp(originalPosition.x, lerpTarget.position.x, backgrounds[i].Smoothing.x);
+                var targetPositionY = Mathf.Lerp(originalPosition.y, lerpTarget.position.y, backgrounds[i].Smoothing.y);
                 backgrounds[i].Background.position = new Vector3(targetPositionX, targetPositionY, backgrounds[i].Background.position.z);
             }
         }
