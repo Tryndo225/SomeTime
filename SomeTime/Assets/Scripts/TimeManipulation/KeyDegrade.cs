@@ -88,11 +88,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
             _pickedUp = false;
             _playerInventory.ItemDrop(gameObject);
         }
-<<<<<<< HEAD
         else
-=======
-        else if (!_pickedUp)
->>>>>>> origin/main
         {
             if (!_state)
             {
