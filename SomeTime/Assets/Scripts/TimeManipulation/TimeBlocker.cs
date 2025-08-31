@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TimeBlocker : MonoBehaviour
 {
-    public enum BlockerType { FORWARD, STILL }
+    public enum BlockerType { FORWARD, STILL, BACKWARD }
 
     [SerializeField] private SliderScript parent;
     [SerializeField] private BlockerType type;

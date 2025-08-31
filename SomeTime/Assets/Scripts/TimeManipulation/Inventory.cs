@@ -14,7 +14,7 @@ public class Inventory : MonoBehaviour
     {
         for (int i = 0; i < obtainedObjects.Count; i++)
         {
-            Vector2 newPosition = Camera.main.ScreenToWorldPoint(new Vector2(objectOffsetX + (i * objectSpacing), Screen.height - objectOffsetY));
+            Vector2 newPosition = Camera.main.ScreenToWorldPoint(new Vector2(objectOffsetX + (i * objectSpacing), objectOffsetY));
 
             obtainedObjects[i].transform.position = newPosition;
         }

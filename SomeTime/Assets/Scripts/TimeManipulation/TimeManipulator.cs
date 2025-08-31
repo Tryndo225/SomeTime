@@ -21,6 +21,7 @@ public class SliderScript : MonoBehaviour
     private bool fixedRan = false;
 
     private int hitForwardTimeBlockers = 0;
+    private int hitBackwardTimeBlockers = 0;
     private int hitStillTimeBlockers = 0;
 
     [SerializeField] private List<MonoBehaviour> affectedObjects;
@@ -72,7 +73,11 @@ public class SliderScript : MonoBehaviour
 
         if (hitForwardTimeBlockers > 0)
         {
-            InteractAuto();
+            InteractAuto(1);
+        }
+        else if (hitBackwardTimeBlockers > 0)
+        {
+            InteractAuto(-2);
         }
         else if (player.GetComponent<PlayerController>().Grounded && hitStillTimeBlockers == 0)
         {
@@ -109,6 +114,10 @@ public class SliderScript : MonoBehaviour
 
             case TimeBlocker.BlockerType.STILL:
                 hitStillTimeBlockers += increment;
+                break;
+
+            case TimeBlocker.BlockerType.BACKWARD:
+                hitBackwardTimeBlockers += increment;
                 break;
         }
 
@@ -159,9 +168,9 @@ public class SliderScript : MonoBehaviour
         if (currentValue > GetMaxTime()) currentValue = GetMaxTime();
     }
 
-    private void InteractAuto()
+    private void InteractAuto(int direction)
     {
-        currentValue += Time.deltaTime * changeSpeedAuto;
+        currentValue += Time.deltaTime * changeSpeedAuto * direction;
 
         foreach (var affect in affectedObjects)
         {
