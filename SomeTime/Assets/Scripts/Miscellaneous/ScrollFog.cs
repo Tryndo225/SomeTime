@@ -21,9 +21,9 @@ public class ScrollFog : MonoBehaviour
                 go.transform.position -= Vector3.right * go.GetComponent<SpriteRenderer>().bounds.size.x * 2;
             }
 
-            else if (scrollSpeed < 0 && Camera.main.WorldToViewportPoint(go.transform.position).x - (bounds / 2) < 0)
+            else if (scrollSpeed < 0 && Camera.main.WorldToViewportPoint(go.transform.position).x + (bounds / 2) < 0)
             {
-                go.transform.position -= Vector3.right * go.GetComponent<SpriteRenderer>().bounds.size.x * 2;
+                go.transform.position += Vector3.right * go.GetComponent<SpriteRenderer>().bounds.size.x * 2;
             }
         }
     }
