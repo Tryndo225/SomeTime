@@ -211,14 +211,14 @@ MonoBehaviour:
     m_Bits: 64
   groundLayer:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 321
   groundCheckDistance: 0.02
   groundCheckOffset: 0.05
   groundCheckZones: 3
   maxFloatTime: 5
   wallLayer:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 321
   wallCheckDistance: 0.02
   wallCheckOffset: 0.05
   wallCheckZones: 3
