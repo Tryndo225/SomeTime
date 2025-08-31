@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 4992713405404868150}
   - component: {fileID: 4326354106491532677}
   - component: {fileID: -5423572344878410622}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TimedBox
-  m_TagString: Untagged
+  m_TagString: GameController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -198,5 +198,5 @@ MonoBehaviour:
   skin: 0.01
   obstacleLayers:
     serializedVersion: 2
-    m_Bits: 191
-  pushSound: {fileID: 0}
+    m_Bits: 457
+  pushSound: {fileID: 8300000, guid: 685c0e80c28af3548a98f98aedbeda9c, type: 3}
