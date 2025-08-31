@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 384
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -129,12 +129,12 @@ TextureImporter:
       name: crate_0
       rect:
         serializedVersion: 2
-        x: 24
-        y: 58
-        width: 302
-        height: 319
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 16
+        y: 15
+        width: 354
+        height: 351
+      alignment: 9
+      pivot: {x: 0.49999997, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 41b0594e1f44bcf4ca342233e72ea4cb
     internalID: 0
     vertices: []
     indices: 

@@ -31,8 +31,14 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
 
     [SerializeField] private ParticleSystem overflowParticles;
     [SerializeField] private float overflowThreshold = 0.9f;
+    [SerializeField] private float maxOverflow = 5f;
     [SerializeField] private float overflowLightMaxIntensity = 0.5f;
     [SerializeField] private float overflowParticleMaxEmission = 20f;
+
+    [Header("Debug")]
+    [SerializeField] private bool updateInEditor = false;
+
+    [SerializeField] private float debugTime = 0.5f;
 
     public float GetMaxTime() => 1f;
 
@@ -64,6 +70,9 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
             var mainModule = overflowParticles.main;
             mainModule.startColor = outlineColor;
         }
+
+        if (updateInEditor)
+            UpdateObject(debugTime);
     }
 
     private void Start()
@@ -94,6 +103,7 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
 
         hourHand.color = lerpedColor;
         minuteHand.color = lerpedColor;
+        dot.color = lerpedColor;
 
         fillOutline.fillAmount = clampedTime;
 
@@ -105,7 +115,7 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
         if (time > overflowThreshold)
         {
             float overflowAmount = time - overflowThreshold;
-            overflowAmount = Mathf.Clamp(overflowAmount, 0f, 2f) / 2f;
+            overflowAmount = Mathf.Clamp(overflowAmount, 0f, maxOverflow) / maxOverflow;
 
             overflowLight.intensity = overflowAmount * overflowLightMaxIntensity;
 

@@ -6,13 +6,12 @@ using UnityEngine.InputSystem;
 
 public class SliderScript : MonoBehaviour
 {
-    [Range(0f, 1f)]
-    [SerializeField] private float startTime;
+    [SerializeField, Range(0f, 1f)] private float startTime;
 
     [SerializeField] private float changeSpeedPlayer;
     [SerializeField] private float changeSpeedAuto;
 
-    [SerializeField] private GameObject player;
+    [SerializeField, ReadOnly] private Transform player;
 
     public float currentValue { get; private set; }
 
@@ -20,12 +19,21 @@ public class SliderScript : MonoBehaviour
     private int hitStillTimeBlockers = 0;
 
     [SerializeField] private List<MonoBehaviour> affectedObjects;
-    [SerializeField] private AudioSource musicPlayer;
 
     [SerializeField] private float lowPassLimit;
     [SerializeField] private float baseLowPass;
 
     private bool manipulating = false;
+
+    private void OnValidate()
+    {
+        if (player == null) player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
+
+    private void Awake()
+    {
+        if (player == null) player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
 
     private void Start()
     {
@@ -60,6 +68,7 @@ public class SliderScript : MonoBehaviour
             case TimeBlocker.BlockerType.FORWARD:
                 hitForwardTimeBlockers += increment;
                 break;
+
             case TimeBlocker.BlockerType.STILL:
                 hitStillTimeBlockers += increment;
                 break;
@@ -77,7 +86,7 @@ public class SliderScript : MonoBehaviour
 
     private void InteractPlayer()
     {
-        if ((Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame) && musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency == baseLowPass)
+        if ((Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame) && SoundManager.Instance.MusicLowPass.cutoffFrequency == baseLowPass)
         {
             StartCoroutine(SoundCoroutine(0.2f, false));
             manipulating = true;
@@ -93,7 +102,7 @@ public class SliderScript : MonoBehaviour
         }
         else
         {
-            if (musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency == lowPassLimit)
+            if (SoundManager.Instance.MusicLowPass.cutoffFrequency == lowPassLimit)
             {
                 StartCoroutine(SoundCoroutine(0.2f, true));
                 manipulating = false;
@@ -107,6 +116,7 @@ public class SliderScript : MonoBehaviour
             ((ITimeAffectable)affect).UpdateObject(currentValue, manipulating);
         }
     }
+
     private void InteractAuto()
     {
         currentValue += Time.deltaTime * changeSpeedAuto;
@@ -123,7 +133,7 @@ public class SliderScript : MonoBehaviour
         while (time < duration)
         {
             time += Time.unscaledDeltaTime;
-            musicPlayer.GetComponent<AudioLowPassFilter>().cutoffFrequency = up ? Mathf.Lerp(lowPassLimit, baseLowPass, time / duration) : Mathf.Lerp(baseLowPass, lowPassLimit, time / duration);
+            SoundManager.Instance.MusicLowPass.cutoffFrequency = up ? Mathf.Lerp(lowPassLimit, baseLowPass, time / duration) : Mathf.Lerp(baseLowPass, lowPassLimit, time / duration);
             yield return null;
         }
     }
