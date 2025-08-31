@@ -10,11 +10,20 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
     [SerializeField] private Color outlineColor;
     [SerializeField] private Image fillOutline;
     [SerializeField] private Color fillOutlineColor;
+    [SerializeField] private Image fillOutlineOutline;
 
     [Header("Clock Hands")]
+    [SerializeField] private Color outlineHandsColor;
+
+    [SerializeField] private Image dot;
+
+    [SerializeField] private Image dotOutline;
     [SerializeField] private Image hourHand;
 
+    [SerializeField] private Image hourHandOutline;
+
     [SerializeField] private Image minuteHand;
+    [SerializeField] private Image minuteHandOutline;
     [SerializeField] private int hourHandMaxRotations = 100;
 
     [Header("Overflow Effects")]
@@ -39,6 +48,16 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
             minuteHand.color = fillOutlineColor;
         if (hourHand != null)
             hourHand.color = fillOutlineColor;
+        if (dot != null)
+            dot.color = fillOutlineColor;
+        if (dotOutline != null)
+            dotOutline.color = outlineHandsColor;
+        if (minuteHandOutline != null)
+            minuteHandOutline.color = outlineHandsColor;
+        if (hourHandOutline != null)
+            hourHandOutline.color = outlineHandsColor;
+        if (fillOutlineOutline != null)
+            fillOutlineOutline.color = outlineHandsColor;
 
         if (overflowParticles != null)
         {
@@ -52,12 +71,12 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
         var slider = FindAnyObjectByType<SliderScript>();
         if (slider != null)
         {
-            var sliderScript = slider.GetComponent<SliderScript>().currentValue;
-            sliderScript.currentValue
+            var currentTime = slider.GetComponent<SliderScript>().currentValue;
+            UpdateObject(currentTime);
         }
     }
 
-    public void UpdateObject(float time)
+    public void UpdateObject(float time, bool changedTimeBool = false)
     {
         outline.color = outlineColor;
         fillOutline.color = fillOutlineColor;
@@ -79,7 +98,9 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
         fillOutline.fillAmount = clampedTime;
 
         hourHand.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations);
+        hourHandOutline.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations);
         minuteHand.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations * 60);
+        minuteHandOutline.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations * 60);
 
         if (time > overflowThreshold)
         {
