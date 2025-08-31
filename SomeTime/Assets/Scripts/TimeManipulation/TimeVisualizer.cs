@@ -109,8 +109,8 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
 
         hourHand.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations);
         hourHandOutline.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations);
-        minuteHand.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations * 60);
-        minuteHandOutline.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations * 60);
+        minuteHand.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations * 2);
+        minuteHandOutline.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -clampedTime * 360f * hourHandMaxRotations * 2);
 
         if (time > overflowThreshold)
         {
@@ -135,5 +135,7 @@ public class TimeVisualizer : MonoBehaviour, ITimeAffectable
             if (overflowParticles.isPlaying)
                 overflowParticles.Stop();
         }
+
+        return;
     }
 }

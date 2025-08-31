@@ -38,6 +38,8 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
         {
             _playerInventory = playerTranform.GetComponent<Inventory>();
         }
+
+        _collider2D = gameObject.GetComponent<Collider2D>();
     }
 
     private void Start()
@@ -100,6 +102,7 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
             }
             _collider2D.enabled = true;
         }
+        return;
     }
 
     private void OnTriggerEnter2D(Collider2D other)

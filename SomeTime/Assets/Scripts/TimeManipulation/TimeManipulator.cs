@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class SliderScript : MonoBehaviour
 {
@@ -11,9 +12,13 @@ public class SliderScript : MonoBehaviour
     [SerializeField] private float changeSpeedPlayer;
     [SerializeField] private float changeSpeedAuto;
 
-    [SerializeField, ReadOnly] private Transform player;
+    [SerializeField, ReadOnly] private GameObject player;
+
+    [SerializeField] public TMP_Text branchDetection;
 
     public float currentValue { get; private set; }
+    public bool zeroWarning = false;
+    private bool fixedRan = false;
 
     private int hitForwardTimeBlockers = 0;
     private int hitStillTimeBlockers = 0;
@@ -27,12 +32,12 @@ public class SliderScript : MonoBehaviour
 
     private void OnValidate()
     {
-        if (player == null) player = GameObject.FindGameObjectWithTag("Player").transform;
+        if (player == null) player = GameObject.FindGameObjectWithTag("Player");
     }
 
     private void Awake()
     {
-        if (player == null) player = GameObject.FindGameObjectWithTag("Player").transform;
+        if (player == null) player = GameObject.FindGameObjectWithTag("Player");
     }
 
     private void Start()
@@ -47,6 +52,24 @@ public class SliderScript : MonoBehaviour
 
     private void Update()
     {
+        bool branching = false;
+
+        foreach (var affect in affectedObjects)
+        {
+            branching |= ((ITimeAffectable)affect).IsBranching();
+        }
+
+        if (branching)
+        {
+            branchDetection.text = "Branch Detected";
+            branchDetection.color = Color.red;
+        }
+        else
+        {
+            branchDetection.text = "Timeline Stable";
+            branchDetection.color = Color.lightBlue;
+        }
+
         if (hitForwardTimeBlockers > 0)
         {
             InteractAuto();
@@ -55,6 +78,21 @@ public class SliderScript : MonoBehaviour
         {
             InteractPlayer();
         }
+    }
+
+    void FixedUpdate()
+    {
+        fixedRan = true;
+    }
+
+    void LateUpdate()
+    {
+        if (!fixedRan) return;
+
+        GameObject.Find("zeroWarning").GetComponent<TMP_Text>().alpha = zeroWarning ? 1 : 0;
+
+        zeroWarning = false;
+        fixedRan = false;
     }
 
     public void TriggerTimeBlocker(TimeBlocker.BlockerType type, Collider2D other, int increment)
@@ -95,10 +133,12 @@ public class SliderScript : MonoBehaviour
         if (Keyboard.current.rightArrowKey.isPressed)
         {
             currentValue += Time.unscaledDeltaTime * changeSpeedPlayer;
+            manipulating = true;
         }
         else if (Keyboard.current.leftArrowKey.isPressed)
         {
             currentValue -= Time.unscaledDeltaTime * changeSpeedPlayer;
+            manipulating = true;
         }
         else
         {
@@ -115,6 +155,9 @@ public class SliderScript : MonoBehaviour
         {
             ((ITimeAffectable)affect).UpdateObject(currentValue, manipulating);
         }
+
+        if (currentValue > GetMaxTime()) currentValue = GetMaxTime();
+
     }
 
     private void InteractAuto()
@@ -125,6 +168,8 @@ public class SliderScript : MonoBehaviour
         {
             ((ITimeAffectable)affect).UpdateObject(currentValue, true);
         }
+
+        if (currentValue > GetMaxTime()) currentValue = GetMaxTime();
     }
 
     private IEnumerator SoundCoroutine(float duration, bool up)

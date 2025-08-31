@@ -12,6 +12,8 @@ public interface ITimeAffectable
     public void UpdateObject(float num, bool m);
 
     public float GetMaxTime();
+
+    public bool IsBranching() => false;
 }
 
 [System.Serializable]
@@ -157,23 +159,36 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             gameObject.transform.rotation = Quaternion.Slerp(firstPosition.rotation, secondPosition.rotation, normalizedTime);
         }
 
-        if (lastKeyframePosition.branchParent is not null && lastKeyframePosition.branchParent.branchParent is not null)
+        if (lastKeyframePosition.branchParent is not null)
         {
-            lastKeyframePosition = new PositionInTime(
+            if (lastKeyframePosition.branchParent.branchParent is not null)
+            {
+                lastKeyframePosition = new PositionInTime(
                     gameObject.transform.position,
                     gameObject.transform.rotation,
                     currentTime,
                     lastKeyframePosition.branchParent);
+            }
         }
     }
     public void RecordPosition(Vector2 pos, Quaternion rot)
     {
+        FindAnyObjectByType<SliderScript>().zeroWarning |= currentTimeStore == 0;
+
+        if (currentTimeStore == 0) return;
+
         if (lastKeyframePosition.pointInTime == currentTimeStore)
         {
             lastKeyframePosition.position = pos;
             lastKeyframePosition.rotation = rot;
 
             lastKeyframePosition.branchParent.pointInTime = ((currentTimeStore - lastKeyframePosition.pointInTime) * (Vector3.Distance(lastKeyframePosition.branchParent.position, pos) / Vector3.Distance(lastKeyframePosition.branchParent.branchParent.position, lastKeyframePosition.branchParent.position))) + lastKeyframePosition.branchParent.pointInTime;
+        }
+        else if (lastKeyframePosition.branchParent is not null && lastKeyframePosition.branchParent.branchParent is null)
+        {
+            lastKeyframePosition = new PositionInTime(pos, rot, ((currentTimeStore - lastKeyframePosition.branchParent.pointInTime) / 2) + lastKeyframePosition.branchParent.pointInTime, lastKeyframePosition.branchParent);
+
+            lastKeyframePosition = new PositionInTime(pos, rot, currentTimeStore, lastKeyframePosition);
         }
         else
         {
@@ -183,10 +198,19 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
     }
     private void NewPhysicsPosition()
     {
+        if (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.rotation != lastKeyframePosition.rotation)
+
         lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.rotation, currentTimeStore, lastKeyframePosition);
     }
     public float GetMaxTime()
     {
+        if (gameObject.GetComponent<Rigidbody2D>().gravityScale == 1)
+        {
+            return currentTimeStore + 0.1f;
+        }
+
         return Mathf.Max(keyframes.Last().pointInTime, lastKeyframePosition.pointInTime);
     }
+
+    bool ITimeAffectable.IsBranching() => lastKeyframePosition.branchParent is not null;
 }
