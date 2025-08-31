@@ -215,6 +215,7 @@ MonoBehaviour:
   groundCheckDistance: 0.02
   groundCheckOffset: 0.05
   groundCheckZones: 3
+  maxFloatTime: 5
   wallLayer:
     serializedVersion: 2
     m_Bits: 119
@@ -311,13 +312,21 @@ MonoBehaviour:
     m_Reference: {fileID: 0}
   autoAssign: 1
   jumpSound:
-  - {fileID: 0}
-  stepSound: []
-  stepInterval: 0.5
+  - {fileID: 8300000, guid: 3a85bf0fd31818043bac3c496cffd780, type: 3}
+  stepSound:
+  - {fileID: 8300000, guid: 15d79286e5088aa45867bdb7a02e9ab5, type: 3}
+  - {fileID: 8300000, guid: ababa345fae3b8941ab57b9592bbf103, type: 3}
+  - {fileID: 8300000, guid: 541a8ea943bd8c846a91ae05a2a991f7, type: 3}
+  - {fileID: 8300000, guid: 6160aa540bdeb5341bb0f656414462e4, type: 3}
+  - {fileID: 8300000, guid: 4c8c22c82e11d6644ba6e8f8d5c3333e, type: 3}
+  - {fileID: 8300000, guid: b4be548a12befbd4b8a1f9c19c3a6a4e, type: 3}
+  - {fileID: 8300000, guid: 5bcc1f45a381d1f4bbe206ae37df5686, type: 3}
+  - {fileID: 8300000, guid: 803d438c96595384ba974e3295ff1355, type: 3}
+  stepInterval: 0.05
   landSound:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: ce7517bb5c9590d4792be22bf088cd0b, type: 3}
   wallSlideSound:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 98a2a74c47bf03244811567f1cc58440, type: 3}
 --- !u!114 &4857752565845637479
 MonoBehaviour:
   m_ObjectHideFlags: 0
