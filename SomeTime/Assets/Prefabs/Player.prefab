@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2457108298204861496}
   - component: {fileID: 6765504033936088063}
   - component: {fileID: 3817953062572261671}
+  - component: {fileID: 4857752565845637479}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -210,13 +211,13 @@ MonoBehaviour:
     m_Bits: 64
   groundLayer:
     serializedVersion: 2
-    m_Bits: 127
+    m_Bits: 119
   groundCheckDistance: 0.02
   groundCheckOffset: 0.05
   groundCheckZones: 3
   wallLayer:
     serializedVersion: 2
-    m_Bits: 127
+    m_Bits: 119
   wallCheckDistance: 0.02
   wallCheckOffset: 0.05
   wallCheckZones: 3
@@ -309,8 +310,27 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: 0}
   autoAssign: 1
-  jumpSound: {fileID: 0}
+  jumpSound:
+  - {fileID: 0}
   stepSound: []
   stepInterval: 0.5
-  landSound: {fileID: 0}
-  wallSlideSound: {fileID: 0}
+  landSound:
+  - {fileID: 0}
+  wallSlideSound:
+  - {fileID: 0}
+--- !u!114 &4857752565845637479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2618942539927502685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa1bd06b1574d84b88d552ade31faea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  obtainedObjects: []
+  objectOffsetY: 50
+  objectOffsetX: 50
+  objectSpacing: 100
