@@ -54,6 +54,13 @@ public class TypewriterEffect : MonoBehaviour
         _textboxFullEventDelay = new WaitForSeconds(sendDoneDelay);
     }
 
+    private void Start()
+    {
+        string text = _textBox.text;
+        _textBox.text = string.Empty;
+        _textBox.text = text;
+    }
+
     private void OnEnable()
     {
         TMPro_EventManager.TEXT_CHANGED_EVENT.Add(PrepareForNewText);
@@ -68,7 +75,7 @@ public class TypewriterEffect : MonoBehaviour
 
     private void Update()
     {
-        if (Mouse.current.leftButton.isPressed)
+        if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             if (_textBox.maxVisibleCharacters != _textBox.textInfo.characterCount - 1)
                 Skip();
