@@ -274,7 +274,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.48235294}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.7490196}
   m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
@@ -639,23 +639,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'In the year 3126, the remaining human factions have set up camp in previously
-    urban areas. The little drinking water that is left is strictly rationed, and
-    rotated between the camps on a biweekly basis. Ever since The Event, life has
-    been difficult.
-
-
-    Not even 10 months ago when The Clock appeared out of nowhere.
-    It sat in the Valley of Birch, collecting dust, but it seemed that everything
-    else was beholden to it to suffer the same fate. Plant life started to die out,
-    building started to crumble, it in no time at all that the world was thrust into
-    disarray.
-
-
-    No one dares even speculate what the origin of The Clock might
-    be, or what its purpose is. So we had no choice, but to get used to our new way
-    of life, scavenging, and scrapping. Everybody eventually did get used to it.
-    Well, almost everybody . . .'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5f1bd8ad07989ab498858b731a087996, type: 2}
   m_sharedMaterial: {fileID: 5486992486431565343, guid: 5f1bd8ad07989ab498858b731a087996, type: 2}
@@ -746,11 +730,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b9de02d48ec3dc4e8c5483965aafb2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypewriterEffect
-  charactersPerSecond: 20
-  interpunctuationDelay: 0.5
-  quickSkip: 0
-  skipSpeedup: 5
-  sendDoneDelay: 0.25
+  targetText: {fileID: 0}
+  textToType: 'In the year 3126, the remaining human factions have set up camp in
+    previously urban areas. The little drinking water that is left is strictly rationed,
+    and rotated between the camps on a biweekly basis. Ever since The Event, life
+    has been difficult.
+
+
+    Not even 10 months ago when The Clock appeared out
+    of nowhere. It sat in the Valley of Birch, collecting dust, but it seemed that
+    everything else was beholden to it to suffer the same fate. Plant life started
+    to die out, building started to crumble, it in no time at all that the world
+    was thrust into disarray.
+
+
+    No one dares even speculate what the origin of
+    The Clock might be, or what its purpose is. So we had no choice, but to get used
+    to our new way of life, scavenging, and scrapping. Everybody eventually did get
+    used to it. Well, almost everybody . . .'
+  charsPerSecond: 40
+  skipMultiplier: 8
+  punctuationPause: 0.2
+  useUnscaledTime: 0
+  startOnEnable: 1
+  allowSkipWithMouse: 1
+  skipMouseButton: 0
 --- !u!1 &770563883
 GameObject:
   m_ObjectHideFlags: 0
@@ -996,7 +1000,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.48235294}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.7490196}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1306,13 +1310,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   fog:
-  - {fileID: 1181224337}
-  - {fileID: 62468554}
-  scrollSpeed: 2
+  - {fileID: 600042575}
+  - {fileID: 1504108811}
+  scrollSpeed: 1
 --- !u!114 &1801911940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1366,13 +1370,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollFog
   fog:
-  - {fileID: 600042575}
-  - {fileID: 1504108811}
-  scrollSpeed: 1
+  - {fileID: 1181224337}
+  - {fileID: 62468554}
+  scrollSpeed: -2
 --- !u!114 &1801911942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1382,13 +1386,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollFog
   fog:
   - {fileID: 1043320073}
   - {fileID: 1874134741}
-  scrollSpeed: 3
+  scrollSpeed: 2.5
 --- !u!1 &1855977415
 GameObject:
   m_ObjectHideFlags: 0

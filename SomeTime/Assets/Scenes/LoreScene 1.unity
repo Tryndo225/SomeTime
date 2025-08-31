@@ -575,11 +575,11 @@ Transform:
   m_GameObject: {fileID: 600042575}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.8, y: 20.161291, z: -9720}
-  m_LocalScale: {x: 108, y: 108, z: 108}
+  m_LocalPosition: {x: 0.1, y: -0.06332138, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 658718608}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &658718607
 GameObject:
@@ -592,6 +592,7 @@ GameObject:
   - component: {fileID: 658718608}
   - component: {fileID: 658718610}
   - component: {fileID: 658718609}
+  - component: {fileID: 658718611}
   m_Layer: 5
   m_Name: Lore
   m_TagString: Untagged
@@ -610,8 +611,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 600042577}
+  m_Children: []
   m_Father: {fileID: 160586677}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -639,23 +639,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Everyone thought The Traveller crazy, when he set out for The Clock. They
-    had no clue of the powers with which he had been burdened since The Clock arrived.
-    It was better this way, they would never believe or understand him.
-
-
-    When
-    it happened, The Traveller was like any other person. Distraught at the sight
-    of this behemoth appearing out of thin air, but moreso by the havoc it wreaked
-    upon the valley it landed in. He was one of the first to approach The Clock,
-    to help the people pinned by debris. Only minutes after it had appeared, it sent
-    out a shockwave, that, surprisingly, didn''t cause any visible damage to the
-    surrounding area.
-
-
-    As days turned into weeks, however, the effect was palpable.
-    The grass began to turn brown, trees no longer yielded any fruit, and the wildlife
-    was gone, hidden. The world became a desolate wasteland at an untimely rate.'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5f1bd8ad07989ab498858b731a087996, type: 2}
   m_sharedMaterial: {fileID: 5486992486431565343, guid: 5f1bd8ad07989ab498858b731a087996, type: 2}
@@ -734,6 +718,43 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658718607}
   m_CullTransparentMesh: 1
+--- !u!114 &658718611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658718607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b9de02d48ec3dc4e8c5483965aafb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypewriterEffect
+  targetText: {fileID: 658718609}
+  textToType: 'Everyone thought The Traveller crazy, when he set out for The Clock.
+    They had no clue of the powers with which he had been burdened since The Clock
+    arrived. It was better this way, they would never believe or understand him.
+
+
+    When
+    it happened, The Traveller was like any other person. Distraught at the sight
+    of this behemoth appearing out of thin air, but moreso by the havoc it wreaked
+    upon the valley it landed in. He was one of the first to approach The Clock,
+    to help the people pinned by debris. Only minutes after it had appeared, it sent
+    out a shockwave, that, surprisingly, didn''t cause any visible damage to the
+    surrounding area.
+
+
+    As days turned into weeks, however, the effect was palpable.
+    The grass began to turn brown, trees no longer yielded any fruit, and the wildlife
+    was gone, hidden. The world became a desolate wasteland at an untimely rate.'
+  charsPerSecond: 40
+  skipMultiplier: 8
+  punctuationPause: 0.2
+  useUnscaledTime: 0
+  startOnEnable: 1
+  allowSkipWithMouse: 1
+  skipMouseButton: 0
 --- !u!1 &770563883
 GameObject:
   m_ObjectHideFlags: 0
@@ -1289,13 +1310,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   fog:
-  - {fileID: 1181224337}
-  - {fileID: 62468554}
-  scrollSpeed: 2
+  - {fileID: 600042575}
+  - {fileID: 1504108811}
+  scrollSpeed: 1
 --- !u!114 &1801911940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1349,13 +1370,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollFog
   fog:
-  - {fileID: 600042575}
-  - {fileID: 1504108811}
-  scrollSpeed: 1
+  - {fileID: 1181224337}
+  - {fileID: 62468554}
+  scrollSpeed: -2
 --- !u!114 &1801911942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1365,13 +1386,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollFog
   fog:
   - {fileID: 1043320073}
   - {fileID: 1874134741}
-  scrollSpeed: 3
+  scrollSpeed: 2.5
 --- !u!1 &1855977415
 GameObject:
   m_ObjectHideFlags: 0
@@ -1558,6 +1579,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 1801911938}
   - {fileID: 160586677}
+  - {fileID: 600042577}
   - {fileID: 1504108813}
   - {fileID: 1855977417}
   - {fileID: 770563885}
