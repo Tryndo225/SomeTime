@@ -168,12 +168,12 @@ TextureImporter:
       name: key_decay_0
       rect:
         serializedVersion: 2
-        x: 14
+        x: 0
         y: 0
-        width: 38
-        height: 63
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +190,12 @@ TextureImporter:
       name: key_decay_1
       rect:
         serializedVersion: 2
-        x: 77
+        x: 64
         y: 0
-        width: 38
-        height: 63
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +212,12 @@ TextureImporter:
       name: key_decay_2
       rect:
         serializedVersion: 2
-        x: 141
+        x: 128
         y: 0
-        width: 38
-        height: 63
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -234,12 +234,12 @@ TextureImporter:
       name: key_decay_3
       rect:
         serializedVersion: 2
-        x: 208
-        y: 39
-        width: 14
-        height: 14
+        x: 192
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -256,12 +256,12 @@ TextureImporter:
       name: key_decay_4
       rect:
         serializedVersion: 2
-        x: 214
-        y: 48
-        width: 14
-        height: 13
+        x: 256
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -274,209 +274,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: key_decay_5
-      rect:
-        serializedVersion: 2
-        x: 219
-        y: 34
-        width: 27
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 61f0dfb41352e4050800000000000000
-      internalID: 5786603464876166934
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_6
-      rect:
-        serializedVersion: 2
-        x: 225
-        y: 46
-        width: 16
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: af1ca3af1bd78c9d0800000000000000
-      internalID: -2753812968776220166
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_7
-      rect:
-        serializedVersion: 2
-        x: 277
-        y: 41
-        width: 15
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5059b4bd8dd9c6380800000000000000
-      internalID: -8976626402538580731
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_8
-      rect:
-        serializedVersion: 2
-        x: 292
-        y: 47
-        width: 10
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fd23f52d9d2cce920800000000000000
-      internalID: 3021003690851906271
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_9
-      rect:
-        serializedVersion: 2
-        x: 289
-        y: 36
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8d2258b46a333760800000000000000
-      internalID: 7436351613982354827
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_10
-      rect:
-        serializedVersion: 2
-        x: 219
-        y: 18
-        width: 16
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 28ea1e2839c4a6bc0800000000000000
-      internalID: -3789131940039119230
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_11
-      rect:
-        serializedVersion: 2
-        x: 221
-        y: 0
-        width: 24
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a078cb555d9703350800000000000000
-      internalID: 5994425061203543818
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_12
-      rect:
-        serializedVersion: 2
-        x: 229
-        y: 8
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fc96a6ddb14b138a0800000000000000
-      internalID: -6327077969706980913
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decay_13
-      rect:
-        serializedVersion: 2
-        x: 284
-        y: 5
-        width: 14
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6aa486045ef15c9d0800000000000000
-      internalID: -2754760527578641754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 99da1bd80b0c6f04890ab1c5ac95ae6b
     internalID: 0
     vertices: []
     indices: 
@@ -484,22 +286,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       key_decay_0: 8394210869843524110
       key_decay_1: -7555827011464569334
-      key_decay_10: -3789131940039119230
-      key_decay_11: 5994425061203543818
-      key_decay_12: -6327077969706980913
-      key_decay_13: -2754760527578641754
       key_decay_2: 3871517216823665864
       key_decay_3: -3706158106241385814
       key_decay_4: 5064458586182136666
-      key_decay_5: 5786603464876166934
-      key_decay_6: -2753812968776220166
-      key_decay_7: -8976626402538580731
-      key_decay_8: 3021003690851906271
-      key_decay_9: 7436351613982354827
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

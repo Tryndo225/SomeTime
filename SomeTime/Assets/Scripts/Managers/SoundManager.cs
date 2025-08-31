@@ -19,6 +19,7 @@ public class SoundManager : Singleton<SoundManager>
     [SerializeField] private AudioMixerGroup sfxMixerGroup;
 
     private AudioSource _musicSource;
+    public AudioLowPassFilter _musicLowPass;
     private List<SoundManagerHelper> _sfxSources = new List<SoundManagerHelper>();
     private List<SoundManagerHelper> _toBeContinued = new List<SoundManagerHelper>();
     private List<SoundManagerHelper> _onContinue = new List<SoundManagerHelper>();
@@ -26,6 +27,8 @@ public class SoundManager : Singleton<SoundManager>
     private Dictionary<AudioClip, SoundManagerHelper> _sfxMapping = new Dictionary<AudioClip, SoundManagerHelper>();
 
     private Camera _camera;
+
+    public AudioLowPassFilter MusicLowPass => _musicLowPass;
 
     // Singleton pattern to ensure only one instance of SoundManager exists
     protected override void Awake()
@@ -36,6 +39,10 @@ public class SoundManager : Singleton<SoundManager>
         _musicSource.loop = true;
         _musicSource.volume = musicVolume;
         _musicSource.outputAudioMixerGroup = musicMixerGroup;
+
+        _musicLowPass = gameObject.AddComponent<AudioLowPassFilter>();
+        _musicLowPass.cutoffFrequency = 22000f;
+        _musicLowPass.lowpassResonanceQ = 1f;
     }
 
     public void PlayMusic(AudioClip clip)
@@ -182,10 +189,6 @@ public class SoundManager : Singleton<SoundManager>
         {
             transform.position = _camera.transform.position;
         }
-    }
-
-    public void FixedUpdate()
-    {
         for (int i = 0; i < _onContinue.Count; ++i)
         {
             if (_toBeContinued.Contains(_onContinue[i]))

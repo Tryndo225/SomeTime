@@ -168,12 +168,12 @@ TextureImporter:
       name: key_decayreverse_0
       rect:
         serializedVersion: 2
-        x: 21
-        y: 39
-        width: 15
-        height: 16
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +190,12 @@ TextureImporter:
       name: key_decayreverse_1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 45
-        width: 10
-        height: 13
+        x: 64
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +212,12 @@ TextureImporter:
       name: key_decayreverse_2
       rect:
         serializedVersion: 2
-        x: 77
-        y: 39
-        width: 14
-        height: 14
+        x: 128
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -234,12 +234,12 @@ TextureImporter:
       name: key_decayreverse_3
       rect:
         serializedVersion: 2
-        x: 83
-        y: 48
-        width: 14
-        height: 13
+        x: 192
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -256,12 +256,12 @@ TextureImporter:
       name: key_decayreverse_4
       rect:
         serializedVersion: 2
-        x: 88
-        y: 34
-        width: 27
-        height: 21
+        x: 256
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -274,209 +274,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_5
-      rect:
-        serializedVersion: 2
-        x: 94
-        y: 46
-        width: 16
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2a02c971e9d903970800000000000000
-      internalID: 8732652979797893282
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_6
-      rect:
-        serializedVersion: 2
-        x: 141
-        y: 0
-        width: 38
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 47c973ecc848cc1d0800000000000000
-      internalID: -3329140284243600268
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_7
-      rect:
-        serializedVersion: 2
-        x: 205
-        y: 0
-        width: 38
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7cb26cf8846537550800000000000000
-      internalID: 6157359985195363271
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_8
-      rect:
-        serializedVersion: 2
-        x: 268
-        y: 0
-        width: 38
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dc0f583b2282883c0800000000000000
-      internalID: -4357188509975056179
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_9
-      rect:
-        serializedVersion: 2
-        x: 33
-        y: 34
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 69566bf2e4ecc5a30800000000000000
-      internalID: 4205462987260454294
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_10
-      rect:
-        serializedVersion: 2
-        x: 88
-        y: 18
-        width: 16
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e32cf3659c95bb070800000000000000
-      internalID: 8123185074163139134
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_11
-      rect:
-        serializedVersion: 2
-        x: 28
-        y: 3
-        width: 14
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c6c70eb65ef8b52b0800000000000000
-      internalID: -5594719896557552532
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_12
-      rect:
-        serializedVersion: 2
-        x: 90
-        y: 0
-        width: 24
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b92db075fcd9897b0800000000000000
-      internalID: -5217246654464535909
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: key_decayreverse_13
-      rect:
-        serializedVersion: 2
-        x: 98
-        y: 8
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5252237b870287910800000000000000
-      internalID: 1835252550995158309
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f0a3b19cb9adb0540b4a418b9857cb3a
     internalID: 0
     vertices: []
     indices: 
@@ -484,22 +286,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       key_decayreverse_0: 7840829543407651765
       key_decayreverse_1: 5084478175526843837
-      key_decayreverse_10: 8123185074163139134
-      key_decayreverse_11: -5594719896557552532
-      key_decayreverse_12: -5217246654464535909
-      key_decayreverse_13: 1835252550995158309
       key_decayreverse_2: -3206231583830131512
       key_decayreverse_3: -1507500242730510491
       key_decayreverse_4: 6272162686460588050
-      key_decayreverse_5: 8732652979797893282
-      key_decayreverse_6: -3329140284243600268
-      key_decayreverse_7: 6157359985195363271
-      key_decayreverse_8: -4357188509975056179
-      key_decayreverse_9: 4205462987260454294
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
