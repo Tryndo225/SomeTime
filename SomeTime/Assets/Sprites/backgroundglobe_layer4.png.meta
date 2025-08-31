@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ddabc2b0c6dc75f47af033fc42e8a764
+guid: 42460871c640b494ab331861b6b31efc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1807125615787039003
-    second: tiles_0
+      213: 7778530612261468362
+    second: backgroundglobe_layer4_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tiles_0
+      name: backgroundglobe_layer4_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 224
-        height: 192
+        width: 2560
+        height: 338
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b19de794c23341910800000000000000
-      internalID: 1807125615787039003
+      spriteID: ac8b8522164e2fb60800000000000000
+      internalID: 7778530612261468362
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tiles_0: 1807125615787039003
+      backgroundglobe_layer4_0: 7778530612261468362
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

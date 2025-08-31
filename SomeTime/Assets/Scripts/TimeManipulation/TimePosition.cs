@@ -20,13 +20,13 @@ public interface ITimeAffectable
 public class PositionInTime
 {
     public Vector3 position;
-    public Quaternion rotation;
+    public float rotation;
     public float pointInTime;
     [NonSerialized] public float originalPointInTime;
     [NonSerialized] public PositionInTime branchParent = null;
 
     public PositionInTime() { }
-    public PositionInTime(Vector3 pos, Quaternion rot, float timePoint, PositionInTime parent = null)
+    public PositionInTime(Vector3 pos, float rot, float timePoint, PositionInTime parent = null)
     {
         position = pos;
         rotation = rot;
@@ -67,7 +67,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         {
             timer = 0;
             if (lastKeyframePosition.branchParent is not null && 
-                (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.rotation != lastKeyframePosition.rotation) &&
+                (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.eulerAngles.z != lastKeyframePosition.rotation) &&
                 gameObject.GetComponent<Rigidbody2D>().gravityScale == 1)
             {
                 NewPhysicsPosition();
@@ -144,7 +144,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         if (secondPosition.pointInTime == keyframes.First().pointInTime)
         {
             gameObject.transform.position = firstPosition.position;
-            gameObject.transform.rotation = firstPosition.rotation;
+            gameObject.transform.rotation = Quaternion.Euler(0, 0, firstPosition.rotation);
         }
         else
         {
@@ -157,7 +157,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             float normalizedTime = (currentTime - firstPosition.pointInTime) / (secondPosition.pointInTime - firstPosition.pointInTime);
 
             gameObject.transform.position = Vector3.Lerp(firstPosition.position, secondPosition.position, normalizedTime);
-            gameObject.transform.rotation = Quaternion.Slerp(firstPosition.rotation, secondPosition.rotation, normalizedTime);
+            gameObject.transform.rotation = Quaternion.Euler(0, 0, Mathf.Lerp(firstPosition.rotation, secondPosition.rotation, normalizedTime));
         }
 
         if (lastKeyframePosition.branchParent is not null)
@@ -166,7 +166,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             {
                 lastKeyframePosition = new PositionInTime(
                     gameObject.transform.position,
-                    gameObject.transform.rotation,
+                    gameObject.transform.eulerAngles.z,
                     currentTime,
                     lastKeyframePosition.branchParent);
             }
@@ -181,36 +181,36 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         if (lastKeyframePosition.pointInTime == currentTimeStore && lastKeyframePosition.branchParent is not null)
         {
             lastKeyframePosition.position = pos;
-            lastKeyframePosition.rotation = rot;
 
             if (lastKeyframePosition.branchParent.branchParent is not null) lastKeyframePosition.branchParent.pointInTime = ((currentTimeStore - lastKeyframePosition.pointInTime) * (Vector3.Distance(lastKeyframePosition.branchParent.position, pos) / Vector3.Distance(lastKeyframePosition.branchParent.branchParent.position, lastKeyframePosition.branchParent.position))) + lastKeyframePosition.branchParent.pointInTime;
             else lastKeyframePosition.branchParent.pointInTime = ((currentTimeStore - lastKeyframePosition.pointInTime) * (Vector3.Distance(lastKeyframePosition.branchParent.position, pos) / Vector3.Distance(keyframes[keyframes.IndexOf(lastKeyframePosition.branchParent) - 1].position, lastKeyframePosition.branchParent.position))) + lastKeyframePosition.branchParent.pointInTime;
         }
         else if (lastKeyframePosition.branchParent is not null && lastKeyframePosition.branchParent.branchParent is null)
         {
-            lastKeyframePosition = new PositionInTime(pos, rot, ((currentTimeStore - lastKeyframePosition.branchParent.pointInTime) / 2) + lastKeyframePosition.branchParent.pointInTime, lastKeyframePosition.branchParent);
+            lastKeyframePosition = new PositionInTime(pos, rot.eulerAngles.z, ((currentTimeStore - lastKeyframePosition.branchParent.pointInTime) / 2) + lastKeyframePosition.branchParent.pointInTime, lastKeyframePosition.branchParent);
 
-            lastKeyframePosition = new PositionInTime(pos, rot, currentTimeStore, lastKeyframePosition);
+            lastKeyframePosition = new PositionInTime(pos, lastKeyframePosition.rotation, currentTimeStore, lastKeyframePosition);
         }
         else
         {
             if (lastKeyframePosition.pointInTime == currentTimeStore)
             {
+                print(1);
                 lastKeyframePosition.pointInTime = ((currentTimeStore - keyframes[keyframes.IndexOf(lastKeyframePosition) - 1].pointInTime) / 2) + keyframes[keyframes.IndexOf(lastKeyframePosition) - 1].pointInTime;
             }
             else
             {
-                lastKeyframePosition = new PositionInTime(pos, rot, ((currentTimeStore - lastKeyframePosition.pointInTime) / 2) + lastKeyframePosition.pointInTime, lastKeyframePosition);
+                lastKeyframePosition = new PositionInTime(pos, rot.eulerAngles.z, ((currentTimeStore - lastKeyframePosition.pointInTime) / 2) + lastKeyframePosition.pointInTime, lastKeyframePosition);
             }
 
-            lastKeyframePosition = new PositionInTime(pos, rot, currentTimeStore, lastKeyframePosition);
+            lastKeyframePosition = new PositionInTime(pos, lastKeyframePosition.rotation, currentTimeStore, lastKeyframePosition);
         }
     }
     private void NewPhysicsPosition()
     {
-        if (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.rotation != lastKeyframePosition.rotation)
+        if (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.eulerAngles.z != lastKeyframePosition.rotation)
 
-        lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.rotation, currentTimeStore, lastKeyframePosition);
+        lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.eulerAngles.z, currentTimeStore, lastKeyframePosition);
     }
     public float GetMaxTime()
     {
