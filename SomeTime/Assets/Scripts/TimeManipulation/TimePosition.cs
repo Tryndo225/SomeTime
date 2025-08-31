@@ -54,6 +54,8 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         {
             keyframe.originalPointInTime = keyframe.pointInTime;
         }
+
+        keyframes.Add(new PositionInTime(keyframes.Last().position, keyframes.Last().rotation, Int32.MaxValue));
     }
     void Update()
     {
@@ -112,7 +114,11 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         {
             if (currentTime <= lastKeyframePosition.branchParent.pointInTime)
             {
-                lastKeyframePosition.branchParent.pointInTime = lastKeyframePosition.branchParent.originalPointInTime;
+                if (lastKeyframePosition.branchParent.branchParent is not null)
+                {
+                    lastKeyframePosition.branchParent.pointInTime = lastKeyframePosition.branchParent.originalPointInTime;
+                }
+
                 lastKeyframePosition = lastKeyframePosition.branchParent;
             }
 
@@ -130,29 +136,24 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         else
         {
             firstPosition = keyframes.Where(x => x.pointInTime <= currentTime).Last();
+            secondPosition = keyframes.Where(x => x.pointInTime >= currentTime).First();
 
-            if (currentTime > 1)
-            {
-                secondPosition = new PositionInTime(firstPosition.position, firstPosition.rotation, Int32.MaxValue);
-            }
-            else
-            {
-                secondPosition = keyframes.Where(x => x.pointInTime >= currentTime).First();
-            }
+            lastKeyframePosition = firstPosition;
         }
 
-        if (firstPosition.pointInTime == keyframes.Last().pointInTime)
-        {
-            gameObject.transform.position = secondPosition.position;
-            gameObject.transform.rotation = secondPosition.rotation;
-        }
-        else if (secondPosition.pointInTime == keyframes.First().pointInTime)
+        if (secondPosition.pointInTime == keyframes.First().pointInTime)
         {
             gameObject.transform.position = firstPosition.position;
             gameObject.transform.rotation = firstPosition.rotation;
         }
         else
         {
+            if (firstPosition.pointInTime == 1) secondPosition = keyframes.Last();
+
+            int index = keyframes.IndexOf(secondPosition) + 1;
+
+            if (index < keyframes.Count) keyframes[index].pointInTime = keyframes[index].originalPointInTime;
+
             float normalizedTime = (currentTime - firstPosition.pointInTime) / (secondPosition.pointInTime - firstPosition.pointInTime);
 
             gameObject.transform.position = Vector3.Lerp(firstPosition.position, secondPosition.position, normalizedTime);
@@ -177,12 +178,13 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
 
         if (currentTimeStore == 0) return;
 
-        if (lastKeyframePosition.pointInTime == currentTimeStore)
+        if (lastKeyframePosition.pointInTime == currentTimeStore && lastKeyframePosition.branchParent is not null)
         {
             lastKeyframePosition.position = pos;
             lastKeyframePosition.rotation = rot;
 
-            lastKeyframePosition.branchParent.pointInTime = ((currentTimeStore - lastKeyframePosition.pointInTime) * (Vector3.Distance(lastKeyframePosition.branchParent.position, pos) / Vector3.Distance(lastKeyframePosition.branchParent.branchParent.position, lastKeyframePosition.branchParent.position))) + lastKeyframePosition.branchParent.pointInTime;
+            if (lastKeyframePosition.branchParent.branchParent is not null) lastKeyframePosition.branchParent.pointInTime = ((currentTimeStore - lastKeyframePosition.pointInTime) * (Vector3.Distance(lastKeyframePosition.branchParent.position, pos) / Vector3.Distance(lastKeyframePosition.branchParent.branchParent.position, lastKeyframePosition.branchParent.position))) + lastKeyframePosition.branchParent.pointInTime;
+            else lastKeyframePosition.branchParent.pointInTime = ((currentTimeStore - lastKeyframePosition.pointInTime) * (Vector3.Distance(lastKeyframePosition.branchParent.position, pos) / Vector3.Distance(keyframes[keyframes.IndexOf(lastKeyframePosition.branchParent) - 1].position, lastKeyframePosition.branchParent.position))) + lastKeyframePosition.branchParent.pointInTime;
         }
         else if (lastKeyframePosition.branchParent is not null && lastKeyframePosition.branchParent.branchParent is null)
         {
@@ -192,7 +194,15 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         }
         else
         {
-            lastKeyframePosition = new PositionInTime(pos, rot, ((currentTimeStore - lastKeyframePosition.pointInTime) / 2) + lastKeyframePosition.pointInTime, lastKeyframePosition);
+            if (lastKeyframePosition.pointInTime == currentTimeStore)
+            {
+                lastKeyframePosition.pointInTime = ((currentTimeStore - keyframes[keyframes.IndexOf(lastKeyframePosition) - 1].pointInTime) / 2) + keyframes[keyframes.IndexOf(lastKeyframePosition) - 1].pointInTime;
+            }
+            else
+            {
+                lastKeyframePosition = new PositionInTime(pos, rot, ((currentTimeStore - lastKeyframePosition.pointInTime) / 2) + lastKeyframePosition.pointInTime, lastKeyframePosition);
+            }
+
             lastKeyframePosition = new PositionInTime(pos, rot, currentTimeStore, lastKeyframePosition);
         }
     }
@@ -209,7 +219,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             return currentTimeStore + 0.1f;
         }
 
-        return Mathf.Max(keyframes.Last().pointInTime, lastKeyframePosition.pointInTime);
+        return Mathf.Max(keyframes[keyframes.Count - 2].pointInTime, lastKeyframePosition.pointInTime);
     }
 
     bool ITimeAffectable.IsBranching() => lastKeyframePosition.branchParent is not null;

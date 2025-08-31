@@ -299,96 +299,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &74684457
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 74684459}
-  - component: {fileID: 74684458}
-  m_Layer: 0
-  m_Name: background_layer2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!212 &74684458
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 74684457}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -4
-  m_Sprite: {fileID: 21300000, guid: 7c2f5bcd02f45c843be6b092970d43f8, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 21.333334, y: 12}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!4 &74684459
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 74684457}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.97, y: 0.48, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &160586673
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,11 +485,11 @@ Transform:
   m_GameObject: {fileID: 600042575}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.8, y: 20.161291, z: -9720}
-  m_LocalScale: {x: 108, y: 108, z: 108}
+  m_LocalPosition: {x: 0.1, y: -0.06332138, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 658718608}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &658718607
 GameObject:
@@ -592,6 +502,7 @@ GameObject:
   - component: {fileID: 658718608}
   - component: {fileID: 658718610}
   - component: {fileID: 658718609}
+  - component: {fileID: 658718611}
   m_Layer: 5
   m_Name: Lore
   m_TagString: Untagged
@@ -610,8 +521,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 600042577}
+  m_Children: []
   m_Father: {fileID: 160586677}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -639,8 +549,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Not long after The Event, The Traveller felt something different. Time
-    seemed to flow strangely, though no one around him seemed to take note. '
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5f1bd8ad07989ab498858b731a087996, type: 2}
   m_sharedMaterial: {fileID: 5486992486431565343, guid: 5f1bd8ad07989ab498858b731a087996, type: 2}
@@ -719,6 +628,43 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658718607}
   m_CullTransparentMesh: 1
+--- !u!114 &658718611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658718607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b9de02d48ec3dc4e8c5483965aafb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypewriterEffect
+  targetText: {fileID: 658718609}
+  textToType: 'Not long after The Event, The Traveller felt something different.
+    Time seemed to flow strangely, though no one around him seemed to take note.
+    At times it would stop completely, for long stretches, leaving The Traveller
+    stranded in a single moment for what felt like an eternity.
+
+
+    But, with all
+    this extra time, The Traveller was able to learn how to harness and direct this
+    power. At first, he time could only slow time to a crawl, but with millenia of
+    practice in just weeks, the power to stop, even rewind time was revealed to him.
+
+
+    Living
+    life as before became unbearable, with such power at his fingertips. Though he
+    bent a knee to it for what seemed like an eternity, he wasn''t going to remain
+    idle any more. He had to find the secrets of The Clock, the very object that
+    changed his life, once and for all . . .'
+  charsPerSecond: 40
+  skipMultiplier: 8
+  punctuationPause: 0.2
+  useUnscaledTime: 0
+  startOnEnable: 1
+  allowSkipWithMouse: 1
+  skipMouseButton: 0
 --- !u!1 &770563883
 GameObject:
   m_ObjectHideFlags: 0
@@ -1388,13 +1334,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   fog:
-  - {fileID: 1181224337}
-  - {fileID: 62468554}
-  scrollSpeed: 2
+  - {fileID: 1504108811}
+  - {fileID: 600042575}
+  scrollSpeed: 1
 --- !u!114 &1801911940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1448,13 +1394,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollFog
   fog:
-  - {fileID: 600042575}
-  - {fileID: 1504108811}
-  scrollSpeed: 1
+  - {fileID: 1181224337}
+  - {fileID: 62468554}
+  scrollSpeed: -2
 --- !u!114 &1801911942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1464,13 +1410,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1801911935}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ce7bb62262a5a647a047c3acebef2c0, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a01a08583f587943905a0d12948b19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollFog
   fog:
   - {fileID: 1043320073}
   - {fileID: 1874134741}
-  scrollSpeed: 3
+  scrollSpeed: 2.5
 --- !u!1 &1855977415
 GameObject:
   m_ObjectHideFlags: 0
@@ -1651,12 +1597,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2116719889
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2116719891}
+  - component: {fileID: 2116719890}
+  m_Layer: 0
+  m_Name: backgroundroad_layer3_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &2116719890
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116719889}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -4
+  m_Sprite: {fileID: 410875840719113582, guid: 41e159da084d84642b3b30538fe94a29, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 25.6, y: 10.91}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &2116719891
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116719889}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.07, y: -0.44, z: 0}
+  m_LocalScale: {x: 0.7152, y: 0.875, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1801911938}
   - {fileID: 160586677}
+  - {fileID: 600042577}
   - {fileID: 1504108813}
   - {fileID: 1855977417}
   - {fileID: 770563885}
@@ -1666,6 +1703,6 @@ SceneRoots:
   - {fileID: 62468556}
   - {fileID: 1043320075}
   - {fileID: 1874134743}
-  - {fileID: 74684459}
   - {fileID: 802987823}
   - {fileID: 1325958022}
+  - {fileID: 2116719891}

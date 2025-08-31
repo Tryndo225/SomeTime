@@ -67,6 +67,8 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
             _lastIndex = i;
             yield return new WaitForSeconds(1f / animationSpeed);
         }
+
+        if (!foreward) gameObject.transform.position = defaultPosition;
     }
 
     public void UpdateObject(float currentTime, bool m)
@@ -85,9 +87,8 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
 
             pickedUp = false;
             _playerInventory.ItemDrop(gameObject);
-            gameObject.transform.position = defaultPosition;
         }
-        else if (!pickedUp)
+        else
         {
             if (!_state)
             {
