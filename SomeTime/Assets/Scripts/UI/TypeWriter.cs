@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 using Object = UnityEngine.Object;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(TMP_Text))]
 public class TypewriterEffect : MonoBehaviour
@@ -67,7 +68,7 @@ public class TypewriterEffect : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(1))
+        if (Mouse.current.leftButton.isPressed)
         {
             if (_textBox.maxVisibleCharacters != _textBox.textInfo.characterCount - 1)
                 Skip();

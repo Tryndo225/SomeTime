@@ -14,7 +14,9 @@ public class ScrollFog : MonoBehaviour
         {
             go.transform.position += Vector3.right * Time.deltaTime * scrollSpeed;
 
-            if (Camera.main.WorldToViewportPoint(go.transform.position).x > 1)
+            float bounds = Camera.main.WorldToViewportPoint(go.GetComponent<SpriteRenderer>().bounds.max).x - Camera.main.WorldToViewportPoint(go.GetComponent<SpriteRenderer>().bounds.min).x;
+
+            if (Camera.main.WorldToViewportPoint(go.transform.position).x - (bounds / 2) > 1)
             {
                 go.transform.position -= Vector3.right * go.GetComponent<SpriteRenderer>().bounds.size.x * 2;
             }
