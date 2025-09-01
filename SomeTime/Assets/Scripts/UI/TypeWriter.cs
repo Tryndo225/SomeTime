@@ -28,8 +28,15 @@ public class TypewriterEffect : MonoBehaviour
     [SerializeField] private bool allowSkipWithMouse = true;
     [Range(0, 2)][SerializeField] private int skipMouseButton = 0; // 0=LMB,1=RMB,2=MMB
 
+    [Header("Scene")]
+    [SerializeField] private bool changeSceneWhenFinished = false;
+
+    [SerializeField, ShowIf(nameof(changeSceneWhenFinished))] private SceneAssetHelper nextScene;
+
     private Coroutine typingRoutine;
     private bool skipLockedFast = false;   // becomes true after first click, stays until end
+
+    private bool _finished = false;
 
     private void Reset()
     {
@@ -48,6 +55,13 @@ public class TypewriterEffect : MonoBehaviour
 
     private void Update()
     {
+        if (_finished)
+        {
+            if (SkipClickedThisFrame() && changeSceneWhenFinished && nextScene != null)
+            {
+                SceneManagement.Instance.ChangeScene(nextScene);
+            }
+        }
         // one-time toggle to fast-forward
         if (!skipLockedFast && allowSkipWithMouse && SkipClickedThisFrame())
             skipLockedFast = true;
@@ -111,6 +125,7 @@ public class TypewriterEffect : MonoBehaviour
             }
             else
             {
+                _finished = true;
                 yield return null; // final frame / zero-speed safety
             }
         }
