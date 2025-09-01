@@ -132,7 +132,7 @@ public class PlayerController : MonoBehaviour
     private Coroutine _wallJumpCoroutine = null;
 
     private float _lastGroundedTime;
-    private Vector2 _lastGroundedLocation;
+    private Vector2? _lastGroundedLocation;
 
     private float _stepTimer = 0f;
 
@@ -171,6 +171,8 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
+        _lastGroundedLocation = null;
+        _lastGroundedTime = Time.time;
         if (autoAssign)
         {
             AssignInputs();
@@ -325,9 +327,9 @@ public class PlayerController : MonoBehaviour
             _lastGroundedTime = Time.time;
             _lastGroundedLocation = rb.position;
         }
-        else if (Time.time - _lastGroundedTime >= maxFloatTime)
+        else if (Time.time - _lastGroundedTime >= maxFloatTime && _lastGroundedLocation != null)
         {
-            rb.position = _lastGroundedLocation;
+            rb.position = _lastGroundedLocation.Value;
         }
 
         float moveInput = moveAction.action.ReadValue<float>();

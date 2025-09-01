@@ -65,11 +65,31 @@ MonoBehaviour:
     scenePath: Assets/Scenes/LoreScene 2.unity
     sceneAsset: {fileID: 102900000, guid: c67afc854426e514396086884ad4a8e3, type: 3}
     audioClip: {fileID: 8300000, guid: 82d5a36b8842b37448da206185736906, type: 3}
-  - sceneName: Main Menu
-    scenePath: Assets/Scenes/Main Menu.unity
-    sceneAsset: {fileID: 102900000, guid: 54216697fa0ab83409c1e49b9b44c046, type: 3}
-    audioClip: {fileID: 8300000, guid: 8c0466cbb2fdda243a552eb129d423a8, type: 3}
   - sceneName: Level Scene
     scenePath: Assets/Scenes/Level Scene.unity
     sceneAsset: {fileID: 102900000, guid: d478c7871d1de3845ae91171cd186d39, type: 3}
     audioClip: {fileID: 8300000, guid: 8c0466cbb2fdda243a552eb129d423a8, type: 3}
+  - sceneName: Level 1
+    scenePath: Assets/Scenes/Level 1.unity
+    sceneAsset: {fileID: 102900000, guid: 7a07145e1841a134185e54eb05e4161b, type: 3}
+    audioClip: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
+  - sceneName: Level 2
+    scenePath: Assets/Scenes/Level 2.unity
+    sceneAsset: {fileID: 102900000, guid: 0fa5ec576f2dc9a408d962a7eefcad07, type: 3}
+    audioClip: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
+  - sceneName: Level 3
+    scenePath: Assets/Scenes/Level 3.unity
+    sceneAsset: {fileID: 102900000, guid: 0085f3903ce6abe409ff5c2d5349603a, type: 3}
+    audioClip: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
+  - sceneName: Level 4
+    scenePath: Assets/Scenes/Level 4.unity
+    sceneAsset: {fileID: 102900000, guid: ecbefe4458efb3c4995dfefe721286d0, type: 3}
+    audioClip: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
+  - sceneName: Level 5
+    scenePath: Assets/Scenes/Level 5.unity
+    sceneAsset: {fileID: 102900000, guid: 3e064fae3f9e09f489b9b35247c00b3a, type: 3}
+    audioClip: {fileID: 8300000, guid: 82d5a36b8842b37448da206185736906, type: 3}
+  - sceneName: LoreScene 3
+    scenePath: Assets/Scenes/LoreScene 3.unity
+    sceneAsset: {fileID: 102900000, guid: 02bd79e882a9e894d8621dd0731b3769, type: 3}
+    audioClip: {fileID: 8300000, guid: 82d5a36b8842b37448da206185736906, type: 3}

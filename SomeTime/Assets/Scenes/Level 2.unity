@@ -858,11 +858,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4793430035834362691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
       propertyPath: defaultPosition.x
-      value: 7.25
+      value: 25.29
       objectReference: {fileID: 0}
     - target: {fileID: 4793430035834362691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
       propertyPath: defaultPosition.y
-      value: 2
+      value: -3.6
       objectReference: {fileID: 0}
     - target: {fileID: 7568393783326298691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
       propertyPath: m_Name
@@ -13295,11 +13295,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4793430035834362691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
       propertyPath: defaultPosition.x
-      value: 53.24
+      value: 7.25
       objectReference: {fileID: 0}
     - target: {fileID: 4793430035834362691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
       propertyPath: defaultPosition.y
-      value: 1.35
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7568393783326298691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
       propertyPath: m_Name
@@ -15230,18 +15230,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
-      propertyPath: sfxVolume
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
-      propertyPath: musicVolume
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6893520207347157394, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -15600,14 +15588,6 @@ PrefabInstance:
     - target: {fileID: 2618942539927502685, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3817953062572261671, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 321
-      objectReference: {fileID: 0}
-    - target: {fileID: 3817953062572261671, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 321
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.x
