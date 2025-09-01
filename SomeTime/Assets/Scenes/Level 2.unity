@@ -15101,18 +15101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Time Visualizer
       objectReference: {fileID: 0}
-    - target: {fileID: 5290818494717642566, guid: 82fbf83c7a770c64cb53724c7ebe2217, type: 3}
-      propertyPath: hourHandMaxRotations
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 6459817236858428729, guid: 82fbf83c7a770c64cb53724c7ebe2217, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 7527538881127725051}
-    - target: {fileID: 6459817236858428729, guid: 82fbf83c7a770c64cb53724c7ebe2217, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 7215623563676552675, guid: 82fbf83c7a770c64cb53724c7ebe2217, type: 3}
       propertyPath: m_Pivot.x
       value: 0
