@@ -2,8 +2,6 @@ using Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using System.Collections.Generic;
-using UnityEditor.ShaderGraph.Internal;
-using UnityEngine.Rendering;
 
 public class SoundManager : Singleton<SoundManager>
 {

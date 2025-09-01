@@ -576,9 +576,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   actionType: 0
   sceneToLoad:
-    sceneName: Level 3
-    scenePath: Assets/Scenes/Level 3.unity
-    sceneAsset: {fileID: 102900000, guid: 0085f3903ce6abe409ff5c2d5349603a, type: 3}
+    sceneName: LoreScene 2
+    scenePath: Assets/Scenes/LoreScene 2.unity
+    sceneAsset: {fileID: 102900000, guid: c67afc854426e514396086884ad4a8e3, type: 3}
 --- !u!114 &563293882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1433,9 +1433,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   actionType: 0
   sceneToLoad:
-    sceneName: Level 2
-    scenePath: Assets/Scenes/Level 2.unity
-    sceneAsset: {fileID: 102900000, guid: 0fa5ec576f2dc9a408d962a7eefcad07, type: 3}
+    sceneName: LoreScene 1
+    scenePath: Assets/Scenes/LoreScene 1.unity
+    sceneAsset: {fileID: 102900000, guid: 703e5d52a43aef84b9b11c9382e13b3f, type: 3}
 --- !u!1 &1685598941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1765,9 +1765,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   actionType: 0
   sceneToLoad:
-    sceneName: Level 4
-    scenePath: Assets/Scenes/Level 4.unity
-    sceneAsset: {fileID: 102900000, guid: ecbefe4458efb3c4995dfefe721286d0, type: 3}
+    sceneName: LoreScene 3
+    scenePath: Assets/Scenes/LoreScene 3.unity
+    sceneAsset: {fileID: 102900000, guid: 02bd79e882a9e894d8621dd0731b3769, type: 3}
 --- !u!114 &1839953040
 MonoBehaviour:
   m_ObjectHideFlags: 0

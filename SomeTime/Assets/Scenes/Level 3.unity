@@ -480,6 +480,10 @@ PrefabInstance:
       value: Door (1)
       objectReference: {fileID: 0}
     - target: {fileID: 2589590364821722806, guid: 0691bdbdceaaa9b4eb90db00a96577c1, type: 3}
+      propertyPath: exit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2589590364821722806, guid: 0691bdbdceaaa9b4eb90db00a96577c1, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1006172763}
@@ -1423,11 +1427,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.49
+      value: -6.87
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.54
+      value: -3.67
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1625,6 +1629,7 @@ GameObject:
   - component: {fileID: 1335328679}
   - component: {fileID: 1335328681}
   - component: {fileID: 1335328680}
+  - component: {fileID: 1335328682}
   m_Layer: 5
   m_Name: Fader
   m_TagString: Untagged
@@ -1689,6 +1694,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1335328678}
   m_CullTransparentMesh: 1
+--- !u!114 &1335328682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1335328678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d9c6617e54ff04b9f1072c1007d4c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fading
+  goToScene: 1
+  sceneToGoTo:
+    sceneName: Level Scene
+    scenePath: Assets/Scenes/Level Scene.unity
+    sceneAsset: {fileID: 102900000, guid: d478c7871d1de3845ae91171cd186d39, type: 3}
 --- !u!1001 &1434864692
 PrefabInstance:
   m_ObjectHideFlags: 0

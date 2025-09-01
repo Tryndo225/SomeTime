@@ -11508,7 +11508,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorInteract
   player: {fileID: 699435427}
-  movePosition: {x: 0, y: 0, z: 0}
+  movePosition: {x: -7.78, y: -3.797, z: 0}
+  exit: 1
 --- !u!61 &1226208556
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12366,15 +12367,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
       propertyPath: sfxVolume
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
       propertyPath: musicVolume
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6893520207347157394, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12521,22 +12522,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
-    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
-      propertyPath: goToScene
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
-      propertyPath: sceneToGoTo.sceneName
-      value: Level Scene
-      objectReference: {fileID: 0}
-    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
-      propertyPath: sceneToGoTo.scenePath
-      value: Assets/Scenes/Level Scene.unity
-      objectReference: {fileID: 0}
-    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
-      propertyPath: sceneToGoTo.sceneAsset
-      value: 
-      objectReference: {fileID: 102900000, guid: d478c7871d1de3845ae91171cd186d39, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

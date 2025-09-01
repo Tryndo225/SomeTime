@@ -23,11 +23,15 @@ public class SceneAssetHelper : SerializableRunnable
         scenePath = string.Empty;
     }
 
+#if UNITY_EDITOR
+
     public SceneAssetHelper(UnityEditor.SceneAsset scene)
     {
         sceneAsset = scene;
         ConsistencyKeep();
     }
+
+#endif
 
     public SceneAssetHelper(string sceneName, string scenePath)
     {
