@@ -129,12 +129,12 @@ TextureImporter:
       name: backgroundcitystreet_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 208
         y: 0
-        width: 2560
+        width: 1484
         height: 1440
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ac56e9f6b5f8341489f2ac181e04c299
     internalID: 0
     vertices: []
     indices: 

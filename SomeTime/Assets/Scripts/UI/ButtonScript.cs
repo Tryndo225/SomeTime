@@ -13,6 +13,10 @@ public class ButtonScript : MonoBehaviour
     public void OnButtonClick()
     {
         Debug.Log("Button clicked!");
+        if (actionType == ActionType.ChangeScene)
+        {
+            SceneChange(sceneToLoad);
+        }
     }
 
     public void SceneChange(SceneAssetHelper scene)
