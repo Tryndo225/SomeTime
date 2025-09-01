@@ -12880,6 +12880,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 3817953062572261671, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: wallLayer.m_Bits
       value: 321
@@ -12888,6 +12889,8 @@ PrefabInstance:
       propertyPath: groundLayer.m_Bits
       value: 321
       objectReference: {fileID: 0}
+=======
+>>>>>>> origin/main
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.x
       value: 44.5
