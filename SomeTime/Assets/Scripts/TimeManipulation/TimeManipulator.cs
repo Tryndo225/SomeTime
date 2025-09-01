@@ -79,8 +79,15 @@ public class SliderScript : MonoBehaviour
         {
             InteractAuto(-2);
         }
-        else if (player.GetComponent<PlayerController>().Grounded && hitStillTimeBlockers == 0)
+        else if (player.GetComponent<PlayerController>().Grounded && hitStillTimeBlockers == 0 && !player.GetComponent<PlayerController>().Moving)
         {
+            RaycastHit2D[] temp = player.GetComponent<PlayerController>().GroundedCheckLayer();
+
+            foreach (var affect in affectedObjects)
+            {
+                if (System.Array.IndexOf(temp, affect) > -1) return;
+            }
+
             InteractPlayer();
         }
     }
