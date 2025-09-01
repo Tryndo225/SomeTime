@@ -340,7 +340,7 @@ BoxCollider2D:
   m_Offset: {x: -0.00015953183, y: -0.0010312498}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -396,7 +396,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -638,7 +638,7 @@ BoxCollider2D:
   m_Offset: {x: -0.00082856417, y: -0.00014927983}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -694,7 +694,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11469,7 +11469,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -3813957895643319183, guid: f793acc7c85c11f4c9900bb7a9c0583f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 352d47a4cf6593b42be06a8f5e6368fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11547,13 +11547,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.56, y: 5.01}
+    oldSize: {x: 3.4133334, y: 5.12}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.56, y: 5.01}
+  m_Size: {x: 2.5, y: 5.2}
   m_EdgeRadius: 0
 --- !u!1 &1354219420
 GameObject:
@@ -11689,7 +11689,7 @@ BoxCollider2D:
   m_Offset: {x: 0.00037634373, y: 0.00030505657}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -11745,7 +11745,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11899,7 +11899,7 @@ BoxCollider2D:
   m_Offset: {x: -0.00049215555, y: 0.00079905987}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -11955,7 +11955,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12521,6 +12521,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
+      propertyPath: goToScene
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
+      propertyPath: sceneToGoTo.sceneName
+      value: Level Scene
+      objectReference: {fileID: 0}
+    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
+      propertyPath: sceneToGoTo.scenePath
+      value: Assets/Scenes/Level Scene.unity
+      objectReference: {fileID: 0}
+    - target: {fileID: 9223248241933701721, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
+      propertyPath: sceneToGoTo.sceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: d478c7871d1de3845ae91171cd186d39, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12724,11 +12740,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 44.26
+      value: 51.76
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.38
+      value: 2.64
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.z
