@@ -124,6 +124,7 @@ public class PlayerController : MonoBehaviour
     private float _wallSlideTimer;
     private float _jumpBufferTimer;
     private bool _isPushing;
+    private bool _isMoving;
 
     private Coroutine _stepSoundCoroutine = null;
 
@@ -138,6 +139,7 @@ public class PlayerController : MonoBehaviour
     // -- Public Properties -- //
     public bool Pushing => _isPushing;
 
+    public bool Moving => _isMoving;
     public bool Grounded => _isGrounded != 0;
     public bool Walled => _isWalled != 0;
     public int WallDirection => _isWalled;
@@ -259,6 +261,7 @@ public class PlayerController : MonoBehaviour
         float moveInput = moveAction.action.ReadValue<float>();
         animator.SetBool("onWall", WallCheck() && _isWalled == moveInput);
         animator.SetBool("isGrounded", GroundedCheck());
+        _isMoving = rb.linearVelocity.sqrMagnitude != 0;
         animator.SetBool("isMoving", _isGrounded != 0 && moveInput != 0f);
         animator.Update(0f);
 
@@ -505,6 +508,18 @@ public class PlayerController : MonoBehaviour
         }
 
         return _isGrounded > 0;
+    }
+
+    public RaycastHit2D[] GroundedCheckLayer()
+    {
+        RaycastHit2D[] hits = new RaycastHit2D[groundCheckZones];
+        float amountPerZone = (col.bounds.size.x - 2 * groundCheckOffset) / (groundCheckZones);
+        for (int i = 0; i < groundCheckZones; i++)
+        {
+            hits[i] = Physics2D.Linecast(new Vector2(col.bounds.min.x + groundCheckOffset + i * amountPerZone, col.bounds.min.y - groundCheckDistance), new Vector2(col.bounds.min.x + groundCheckOffset + (i + 1) * amountPerZone, col.bounds.min.y - groundCheckDistance), groundLayer);
+        }
+
+        return hits;
     }
 
     private bool WallCheck()
