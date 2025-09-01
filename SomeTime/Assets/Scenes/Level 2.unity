@@ -407,7 +407,7 @@ BoxCollider2D:
   m_Offset: {x: 0.0009877682, y: -0.0010792017}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -463,7 +463,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13064,13 +13064,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.56, y: 5.01}
+    oldSize: {x: 3.4133334, y: 5.12}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.56, y: 5.01}
+  m_Size: {x: 2.5, y: 5.2}
   m_EdgeRadius: 0
 --- !u!114 &1100540877
 MonoBehaviour:
@@ -13086,6 +13086,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorInteract
   player: {fileID: 699435427}
   movePosition: {x: 28.84, y: -3.29, z: 0}
+  exit: 0
 --- !u!212 &1100540878
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -13133,7 +13134,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -3813957895643319183, guid: f793acc7c85c11f4c9900bb7a9c0583f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 352d47a4cf6593b42be06a8f5e6368fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13598,7 +13599,7 @@ BoxCollider2D:
   m_Offset: {x: 0.0009877682, y: 0.0014110208}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -13654,7 +13655,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13880,10 +13881,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 2560, y: 1440}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -14002,13 +14003,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.56, y: 5.01}
+    oldSize: {x: 3.4133334, y: 5.12}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.56, y: 5.01}
+  m_Size: {x: 2.5, y: 5.2}
   m_EdgeRadius: 0
 --- !u!114 &1799533544
 MonoBehaviour:
@@ -14024,6 +14025,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorInteract
   player: {fileID: 699435427}
   movePosition: {x: 28.84, y: -3.29, z: 0}
+  exit: 1
 --- !u!212 &1799533545
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -14071,7 +14073,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -3813957895643319183, guid: f793acc7c85c11f4c9900bb7a9c0583f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 352d47a4cf6593b42be06a8f5e6368fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14199,13 +14201,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.56, y: 5.01}
+    oldSize: {x: 3.4133334, y: 5.12}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.56, y: 5.01}
+  m_Size: {x: 2.5, y: 5.2}
   m_EdgeRadius: 0
 --- !u!114 &1811994996
 MonoBehaviour:
@@ -14221,6 +14223,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorInteract
   player: {fileID: 699435427}
   movePosition: {x: 46.17, y: -0.65, z: 0}
+  exit: 0
 --- !u!212 &1811994997
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -14268,7 +14271,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -3813957895643319183, guid: f793acc7c85c11f4c9900bb7a9c0583f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 352d47a4cf6593b42be06a8f5e6368fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14563,7 +14566,7 @@ BoxCollider2D:
   m_Offset: {x: 0.002087593, y: 0.00030498207}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -14619,7 +14622,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14678,10 +14681,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1454289189}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1946836377
 MonoBehaviour:
@@ -14733,6 +14736,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2d9c6617e54ff04b9f1072c1007d4c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fading
+  goToScene: 1
+  sceneToGoTo:
+    sceneName: Level Scene
+    scenePath: Assets/Scenes/Level Scene.unity
+    sceneAsset: {fileID: 102900000, guid: d478c7871d1de3845ae91171cd186d39, type: 3}
 --- !u!114 &1957165877 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4793430035834362691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
@@ -14880,7 +14888,7 @@ BoxCollider2D:
   m_Offset: {x: -0.00066044927, y: -0.001355052}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.49999997, y: 0.5}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 0.9915254}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -14936,7 +14944,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1163504838602118676, guid: 0a69ebfb603d8184bb689206fef8453b, type: 3}
+  m_Sprite: {fileID: -2065513696561681548, guid: edd8457e1de7b134daaf4f5cf75e68ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -15352,22 +15360,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3339194354956739800, guid: ef7c221b461f3214cb7b488fe69b3f7a, type: 3}
-      propertyPath: m_Size.x
-      value: 1.007236
-      objectReference: {fileID: 0}
-    - target: {fileID: 3339194354956739800, guid: ef7c221b461f3214cb7b488fe69b3f7a, type: 3}
-      propertyPath: m_Size.y
-      value: 0.9988345
-      objectReference: {fileID: 0}
-    - target: {fileID: 3339194354956739800, guid: ef7c221b461f3214cb7b488fe69b3f7a, type: 3}
-      propertyPath: m_Offset.x
-      value: -0.00012943149
-      objectReference: {fileID: 0}
-    - target: {fileID: 3339194354956739800, guid: ef7c221b461f3214cb7b488fe69b3f7a, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.00040215254
-      objectReference: {fileID: 0}
     - target: {fileID: 3714773880932179751, guid: ef7c221b461f3214cb7b488fe69b3f7a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.085
@@ -15619,11 +15611,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.63
+      value: -7.78
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.34
+      value: -3.797
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.z

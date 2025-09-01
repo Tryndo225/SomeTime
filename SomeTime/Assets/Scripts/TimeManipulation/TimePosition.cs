@@ -1,11 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEditor.PlayerSettings;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 public interface ITimeAffectable
 {
@@ -25,7 +21,9 @@ public class PositionInTime
     [NonSerialized] public float originalPointInTime;
     [NonSerialized] public PositionInTime branchParent = null;
 
-    public PositionInTime() { }
+    public PositionInTime()
+    { }
+
     public PositionInTime(Vector3 pos, float rot, float timePoint, PositionInTime parent = null)
     {
         position = pos;
@@ -46,7 +44,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
     public float branchInterpolationCoefficient;
     private float timer = 0;
 
-    void Start()
+    private void Start()
     {
         keyframes = keyframes.OrderBy(x => x.pointInTime).ToList();
 
@@ -57,7 +55,8 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
 
         keyframes.Add(new PositionInTime(keyframes.Last().position, keyframes.Last().rotation, Int32.MaxValue));
     }
-    void Update()
+
+    private void Update()
     {
         currentTimeStore = FindAnyObjectByType<SliderScript>().currentValue;
 
@@ -66,7 +65,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         if (timer >= 0.1)
         {
             timer = 0;
-            if (lastKeyframePosition.branchParent is not null && 
+            if (lastKeyframePosition.branchParent is not null &&
                 (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.eulerAngles.z != lastKeyframePosition.rotation) &&
                 gameObject.GetComponent<Rigidbody2D>().gravityScale == 1)
             {
@@ -172,6 +171,7 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             }
         }
     }
+
     public void RecordPosition(Vector2 pos, Quaternion rot)
     {
         FindAnyObjectByType<SliderScript>().zeroWarning |= currentTimeStore == 0;
@@ -206,12 +206,14 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
             lastKeyframePosition = new PositionInTime(pos, lastKeyframePosition.rotation, currentTimeStore, lastKeyframePosition);
         }
     }
+
     private void NewPhysicsPosition()
     {
         if (gameObject.transform.position != lastKeyframePosition.position || gameObject.transform.eulerAngles.z != lastKeyframePosition.rotation)
 
-        lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.eulerAngles.z, currentTimeStore, lastKeyframePosition);
+            lastKeyframePosition = new PositionInTime(gameObject.transform.position, gameObject.transform.eulerAngles.z, currentTimeStore, lastKeyframePosition);
     }
+
     public float GetMaxTime()
     {
         if (gameObject.GetComponent<Rigidbody2D>().gravityScale == 1)

@@ -665,6 +665,11 @@ MonoBehaviour:
   startOnEnable: 1
   allowSkipWithMouse: 1
   skipMouseButton: 0
+  changeSceneWhenFinished: 1
+  nextScene:
+    sceneName: Level 3
+    scenePath: Assets/Scenes/Level 3.unity
+    sceneAsset: {fileID: 102900000, guid: 0085f3903ce6abe409ff5c2d5349603a, type: 3}
 --- !u!1 &770563883
 GameObject:
   m_ObjectHideFlags: 0
@@ -1669,7 +1674,7 @@ SpriteRenderer:
   m_Size: {x: 25.6, y: 10.91}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &2116719891

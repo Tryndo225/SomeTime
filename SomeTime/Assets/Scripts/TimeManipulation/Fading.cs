@@ -17,8 +17,14 @@ public class Fading : MonoBehaviour
     {
         yield return StartCoroutine(FadeCoroutine(1));
 
-        if (player is not null && moveTo is not null && goToScene == false) player.transform.position = (Vector3)moveTo;
-        else if (goToScene && player is not null) SceneManagement.Instance.ChangeScene(sceneToGoTo);
+        if (player is not null && moveTo is not null)
+            player.transform.position = (Vector3)moveTo;
+        else if (goToScene && player is not null && moveTo is null)
+        {
+            SceneManagement.Instance.ChangeScene(sceneToGoTo);
+            StopAllCoroutines();
+            yield break;
+        }
 
         StartCoroutine(FadeCoroutine(0));
     }
