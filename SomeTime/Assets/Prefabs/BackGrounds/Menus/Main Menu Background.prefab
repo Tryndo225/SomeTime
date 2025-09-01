@@ -144,18 +144,18 @@ MonoBehaviour:
   - Background: {fileID: 9186351774693199786}
     Smoothing: {x: 0, y: 0}
   - Background: {fileID: 2537545374455208328}
-    Smoothing: {x: 0.01, y: 0.001}
+    Smoothing: {x: 0.01, y: 0.01}
   - Background: {fileID: 3081193352851687683}
-    Smoothing: {x: 0.02, y: 0.002}
+    Smoothing: {x: 0.02, y: 0.02}
   - Background: {fileID: 2513757641970482961}
-    Smoothing: {x: 0.03, y: 0.003}
+    Smoothing: {x: 0.03, y: 0.03}
   - Background: {fileID: 6329040757285877536}
-    Smoothing: {x: 0.04, y: 0.004}
+    Smoothing: {x: 0.04, y: 0.04}
   - Background: {fileID: 8872957673431342020}
-    Smoothing: {x: 0.05, y: 0.005}
+    Smoothing: {x: 0.05, y: 0.05}
   player: {fileID: 0}
   mainCamera: {fileID: 0}
-  targetPlayer: 1
+  targetPlayer: 0
   target: {fileID: 0}
 --- !u!1 &2505629306361598029
 GameObject:
