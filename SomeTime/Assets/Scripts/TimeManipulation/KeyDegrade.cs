@@ -82,6 +82,8 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
 
     public void UpdateObject(float currentTime, bool m)
     {
+        if (!gameObject.activeSelf) { return; }
+
         if (currentTime > goneTime)
         {
             if (_state)
