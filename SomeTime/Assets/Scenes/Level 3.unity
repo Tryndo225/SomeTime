@@ -1521,9 +1521,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40c29b85ef8157040b5bbed43c1f3958, type: 3}
-<<<<<<< HEAD
---- !u!114 &1360770979 stripped
-=======
 --- !u!1 &1335328678
 GameObject:
   m_ObjectHideFlags: 0
@@ -1563,7 +1560,6 @@ RectTransform:
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1335328680
->>>>>>> origin/main
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4793430035834362691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
   m_PrefabInstance: {fileID: 924699368}
@@ -1573,9 +1569,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71d774ea112bd304593e06ff08e69294, type: 3}
   m_Name: 
-<<<<<<< HEAD
-  m_EditorClassIdentifier: '::'
-=======
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0}
@@ -1620,7 +1613,6 @@ MonoBehaviour:
     sceneName: Level Scene
     scenePath: Assets/Scenes/Level Scene.unity
     sceneAsset: {fileID: 102900000, guid: d478c7871d1de3845ae91171cd186d39, type: 3}
->>>>>>> origin/main
 --- !u!1001 &1434864692
 PrefabInstance:
   m_ObjectHideFlags: 0
