@@ -755,6 +755,11 @@ MonoBehaviour:
   startOnEnable: 1
   allowSkipWithMouse: 1
   skipMouseButton: 0
+  changeSceneWhenFinished: 1
+  nextScene:
+    sceneName: Level 1
+    scenePath: Assets/Scenes/Level 1.unity
+    sceneAsset: {fileID: 102900000, guid: 7a07145e1841a134185e54eb05e4161b, type: 3}
 --- !u!1 &770563883
 GameObject:
   m_ObjectHideFlags: 0

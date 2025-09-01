@@ -1082,9 +1082,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   actionType: 0
   sceneToLoad:
-    sceneName: Level 1
-    scenePath: Assets/Scenes/Level 1.unity
-    sceneAsset: {fileID: 102900000, guid: 7a07145e1841a134185e54eb05e4161b, type: 3}
+    sceneName: LoreScene 0
+    scenePath: Assets/Scenes/LoreScene 0.unity
+    sceneAsset: {fileID: 102900000, guid: 52c496f5493585a43ac9fc8c95c678df, type: 3}
 --- !u!114 &1245689940
 MonoBehaviour:
   m_ObjectHideFlags: 0
