@@ -337,7 +337,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0009880662, y: 0.00030498207}
+  m_Offset: {x: -0.00015953183, y: -0.0010312498}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.49999997, y: 0.5}
@@ -347,7 +347,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9245504, y: 0.9153861}
+  m_Size: {x: 1.0032325, y: 0.99640054}
   m_EdgeRadius: 0
 --- !u!212 &149013736
 SpriteRenderer:
@@ -635,7 +635,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0009880662, y: 0.00030498207}
+  m_Offset: {x: -0.00082856417, y: -0.00014927983}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.49999997, y: 0.5}
@@ -645,7 +645,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9245504, y: 0.9153861}
+  m_Size: {x: 1.0044976, y: 0.9962413}
   m_EdgeRadius: 0
 --- !u!212 &190077207
 SpriteRenderer:
@@ -11686,7 +11686,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0009880662, y: 0.00030498207}
+  m_Offset: {x: 0.00037634373, y: 0.00030505657}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.49999997, y: 0.5}
@@ -11696,7 +11696,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9245504, y: 0.9153861}
+  m_Size: {x: 1.008867, y: 0.9984801}
   m_EdgeRadius: 0
 --- !u!212 &1354219425
 SpriteRenderer:
@@ -11998,7 +11998,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0009880662, y: 0.00030498207}
+  m_Offset: {x: -0.00049215555, y: 0.00079905987}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.49999997, y: 0.5}
@@ -12008,7 +12008,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9245504, y: 0.9153861}
+  m_Size: {x: 1.0065618, y: 0.997401}
   m_EdgeRadius: 0
 --- !u!212 &1681649082
 SpriteRenderer:
