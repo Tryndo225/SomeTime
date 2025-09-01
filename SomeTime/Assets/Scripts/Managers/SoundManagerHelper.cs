@@ -36,6 +36,7 @@ public class SoundManagerHelper : MonoBehaviour
         audioSource.loop = Loop;
         audioSource.spatialBlend = SpatialBlend;
         audioSource.playOnAwake = PlayOnStart;
+        DontDestroyOnLoad(gameObject);
     }
 
     public void PlaySound()

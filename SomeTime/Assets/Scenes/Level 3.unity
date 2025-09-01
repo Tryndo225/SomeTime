@@ -227,7 +227,7 @@ MonoBehaviour:
   - {fileID: 8856531010960555041}
   - {fileID: 352005758}
   - {fileID: 560830679}
-  - {fileID: 0}
+  - {fileID: 924699369}
   lowPassLimit: 6000
   baseLowPass: 22000
 --- !u!4 &19460646
@@ -253,18 +253,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
-      propertyPath: sfxVolume
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 128388056923196851, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
-      propertyPath: musicVolume
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6893520207347157394, guid: ec5e98c2473b7f34da1d87432fd6c920, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1166,6 +1154,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
+--- !u!114 &924699369 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4793430035834362691, guid: 145a101408a57f4429e2c75e92cedd3c, type: 3}
+  m_PrefabInstance: {fileID: 924699368}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71d774ea112bd304593e06ff08e69294, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &995726669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1319,14 +1318,6 @@ PrefabInstance:
     - target: {fileID: 2618942539927502685, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3817953062572261671, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 321
-      objectReference: {fileID: 0}
-    - target: {fileID: 3817953062572261671, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 321
       objectReference: {fileID: 0}
     - target: {fileID: 4372165751564948999, guid: 8c5e2521d6ec2d445938916b600d8c32, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7285,6 +7276,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1885866135}
+    - target: {fileID: 1829337135116476955, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
+      propertyPath: m_VertexColorAlwaysGammaSpace
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6907344903959119419, guid: 79b99a44de6b97647864c3b4680f4706, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -7974,90 +7969,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.size
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[7].audioClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[7].sceneName
-      value: Level 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[7].scenePath
-      value: Assets/Scenes/Level 1.unity
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[8].audioClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[8].sceneName
-      value: Level 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[8].scenePath
-      value: Assets/Scenes/Level 2.unity
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[9].audioClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[9].sceneName
-      value: Level 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[9].scenePath
-      value: Assets/Scenes/Level 3.unity
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[10].audioClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[10].sceneName
-      value: Level 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[10].scenePath
-      value: Assets/Scenes/Level 4.unity
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[11].audioClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 559d206ea11dcda4385824f55bfd38df, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[11].sceneName
-      value: Level 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[11].scenePath
-      value: Assets/Scenes/Level 5.unity
-      objectReference: {fileID: 0}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[7].sceneAsset
-      value: 
-      objectReference: {fileID: 102900000, guid: 7a07145e1841a134185e54eb05e4161b, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[8].sceneAsset
-      value: 
-      objectReference: {fileID: 102900000, guid: 0fa5ec576f2dc9a408d962a7eefcad07, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[9].sceneAsset
-      value: 
-      objectReference: {fileID: 102900000, guid: 0085f3903ce6abe409ff5c2d5349603a, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[10].sceneAsset
-      value: 
-      objectReference: {fileID: 102900000, guid: ecbefe4458efb3c4995dfefe721286d0, type: 3}
-    - target: {fileID: 7822774212235638133, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
-      propertyPath: sceneAudioClipPairs.Array.data[11].sceneAsset
-      value: 
-      objectReference: {fileID: 102900000, guid: 3e064fae3f9e09f489b9b35247c00b3a, type: 3}
     - target: {fileID: 8266484839340739864, guid: 8d639f5d103c21a4c92d2b05abb13097, type: 3}
       propertyPath: m_Name
       value: SceneManager

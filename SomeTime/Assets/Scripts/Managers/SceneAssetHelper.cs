@@ -63,16 +63,16 @@ public class SceneAssetHelper : SerializableRunnable
 
     private void ConsistencyKeep()
     {
+#if UNITY_EDITOR
         if (sceneAsset != null)
         {
             sceneName = sceneAsset.name;
             scenePath = UnityEditor.AssetDatabase.GetAssetPath(sceneAsset);
+            return;
         }
-        else
-        {
-            sceneName = string.Empty;
-            scenePath = string.Empty;
-        }
+#endif
+        sceneName = string.Empty;
+        scenePath = string.Empty;
     }
 
     public static implicit operator SceneAssetHelper(Scene scene)

@@ -263,7 +263,7 @@ public class PlayerController : MonoBehaviour
         float moveInput = moveAction.action.ReadValue<float>();
         animator.SetBool("onWall", WallCheck() && _isWalled == moveInput);
         animator.SetBool("isGrounded", GroundedCheck());
-        _isMoving = rb.linearVelocity.sqrMagnitude != 0;
+        _isMoving = rb.linearVelocity.sqrMagnitude != 0 || moveInput != 0f;
         animator.SetBool("isMoving", _isGrounded != 0 && moveInput != 0f);
         animator.Update(0f);
 
@@ -322,10 +322,12 @@ public class PlayerController : MonoBehaviour
             Jump();
         }
         GroundedCheck();
-        if (_isGrounded == 3)
+        if (_isGrounded != 0)
         {
             _lastGroundedTime = Time.time;
-            _lastGroundedLocation = rb.position;
+
+            if (_isGrounded == groundCheckZones)
+                _lastGroundedLocation = rb.position;
         }
         else if (Time.time - _lastGroundedTime >= maxFloatTime && _lastGroundedLocation != null)
         {

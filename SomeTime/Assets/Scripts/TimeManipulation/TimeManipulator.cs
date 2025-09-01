@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using TMPro;
 
@@ -33,12 +32,12 @@ public class SliderScript : MonoBehaviour
 
     private void OnValidate()
     {
-        if (player == null) player = GameObject.FindGameObjectWithTag("Player");
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 
     private void Awake()
     {
-        if (player == null) player = GameObject.FindGameObjectWithTag("Player");
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 
     private void Start()
@@ -47,7 +46,7 @@ public class SliderScript : MonoBehaviour
         {
             ((ITimeAffectable)affect).UpdateObject(startTime, false);
         }
-
+        player = GameObject.FindGameObjectWithTag("Player");
         currentValue = startTime;
     }
 
@@ -55,9 +54,12 @@ public class SliderScript : MonoBehaviour
     {
         bool branching = false;
 
-        foreach (var affect in affectedObjects)
+        foreach (var mb in affectedObjects)
         {
-            branching |= ((ITimeAffectable)affect).IsBranching();
+            if (!mb) continue;
+            var affect = mb as ITimeAffectable;
+            if (affect == null) continue;
+            branching |= affect.IsBranching();
         }
 
         if (branching)

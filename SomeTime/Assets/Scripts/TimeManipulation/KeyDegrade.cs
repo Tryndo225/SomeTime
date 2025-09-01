@@ -34,10 +34,20 @@ public class KeyDegrade : MonoBehaviour, ITimeAffectable
 
     public bool PickedUp => _pickedUp;
 
-    private void OnValidate()
+    private void OnAwake()
     {
         defaultPosition = gameObject.transform.position;
         playerTranform = GameObject.FindWithTag("Player").transform;
+        if (playerTranform != null)
+        {
+            _playerInventory = playerTranform.GetComponent<Inventory>();
+        }
+        _collider2D = gameObject.GetComponent<Collider2D>();
+    }
+
+    private void OnValidate()
+    {
+        defaultPosition = gameObject.transform.position;
         if (playerTranform != null)
         {
             _playerInventory = playerTranform.GetComponent<Inventory>();

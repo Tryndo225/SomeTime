@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 19851786}
   - component: {fileID: 19851785}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -219,7 +219,7 @@ GameObject:
   m_Component:
   - component: {fileID: 62468556}
   - component: {fileID: 62468555}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: backgroundroad_layer6_0 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -411,7 +411,7 @@ GameObject:
   m_Component:
   - component: {fileID: 213386211}
   - component: {fileID: 213386210}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: background_layer1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -501,7 +501,7 @@ GameObject:
   m_Component:
   - component: {fileID: 600042577}
   - component: {fileID: 600042576}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: background_sky
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -730,7 +730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b9de02d48ec3dc4e8c5483965aafb2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypewriterEffect
-  targetText: {fileID: 0}
+  targetText: {fileID: 658718609}
   textToType: 'In the year 3126, the remaining human factions have set up camp in
     previously urban areas. The little drinking water that is left is strictly rationed,
     and rotated between the camps on a biweekly basis. Ever since The Event, life
@@ -751,7 +751,7 @@ MonoBehaviour:
   charsPerSecond: 40
   skipMultiplier: 8
   punctuationPause: 0.2
-  useUnscaledTime: 0
+  useUnscaledTime: 1
   startOnEnable: 1
   allowSkipWithMouse: 1
   skipMouseButton: 0
@@ -770,7 +770,7 @@ GameObject:
   m_Component:
   - component: {fileID: 770563885}
   - component: {fileID: 770563884}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -917,7 +917,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1043320075}
   - component: {fileID: 1043320074}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: backgroundroad_layer6_0 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -970,7 +970,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.7882353}
   m_FlipX: 0
@@ -1007,7 +1007,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1181224339}
   - component: {fileID: 1181224338}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: backgroundroad_layer6_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1097,7 +1097,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1315596028}
   - component: {fileID: 1315596027}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1187,7 +1187,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1504108813}
   - component: {fileID: 1504108812}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: background_sky (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1522,7 +1522,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1855977417}
   - component: {fileID: 1855977416}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1612,7 +1612,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1874134743}
   - component: {fileID: 1874134742}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: backgroundroad_layer6_0 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1665,7 +1665,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.7882353}
   m_FlipX: 1

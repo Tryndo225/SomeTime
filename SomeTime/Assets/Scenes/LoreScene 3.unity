@@ -808,7 +808,7 @@ MonoBehaviour:
   charsPerSecond: 40
   skipMultiplier: 8
   punctuationPause: 0.2
-  useUnscaledTime: 0
+  useUnscaledTime: 1
   startOnEnable: 1
   allowSkipWithMouse: 1
   skipMouseButton: 0
@@ -1047,7 +1047,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.7882353}
   m_FlipX: 0
@@ -1685,7 +1685,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.7882353}
   m_FlipX: 1

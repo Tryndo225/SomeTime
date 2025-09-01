@@ -44,16 +44,27 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
     public float branchInterpolationCoefficient;
     private float timer = 0;
 
-    private void Start()
+    private void Awake()
     {
         keyframes = keyframes.OrderBy(x => x.pointInTime).ToList();
-
         foreach (var keyframe in keyframes)
         {
             keyframe.originalPointInTime = keyframe.pointInTime;
         }
 
         keyframes.Add(new PositionInTime(keyframes.Last().position, keyframes.Last().rotation, Int32.MaxValue));
+
+        if (lastKeyframePosition == null)
+            lastKeyframePosition = keyframes[0];
+    }
+
+    private void Start()
+    {
+        if (keyframes == null || keyframes.Count == 0)
+        {
+            Debug.LogError($"{name}: TimePosition has no keyframes", this);
+            keyframes = new() { new PositionInTime(transform.position, transform.eulerAngles.z, 0f) };
+        }
     }
 
     private void Update()
@@ -153,10 +164,19 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
 
             if (index < keyframes.Count) keyframes[index].pointInTime = keyframes[index].originalPointInTime;
 
+            if (Mathf.Approximately(firstPosition.pointInTime, secondPosition.pointInTime))
+            {
+                transform.SetPositionAndRotation(
+                    firstPosition.position,
+                    Quaternion.Euler(0f, 0f, firstPosition.rotation)
+                );
+                return;
+            }
+
             float normalizedTime = (currentTime - firstPosition.pointInTime) / (secondPosition.pointInTime - firstPosition.pointInTime);
 
             gameObject.transform.position = Vector3.Lerp(firstPosition.position, secondPosition.position, normalizedTime);
-            gameObject.transform.rotation = Quaternion.Euler(0, 0, Mathf.Lerp(firstPosition.rotation, secondPosition.rotation, normalizedTime));
+            gameObject.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(firstPosition.rotation, secondPosition.rotation, normalizedTime));
         }
 
         if (lastKeyframePosition.branchParent is not null)
@@ -224,5 +244,9 @@ public class TimePosition : MonoBehaviour, ITimeAffectable
         return Mathf.Max(keyframes[keyframes.Count - 2].pointInTime, lastKeyframePosition.pointInTime);
     }
 
-    bool ITimeAffectable.IsBranching() => lastKeyframePosition.branchParent is not null;
+    bool ITimeAffectable.IsBranching()
+    {
+        return lastKeyframePosition != null &&
+               lastKeyframePosition.branchParent != null;
+    }
 }

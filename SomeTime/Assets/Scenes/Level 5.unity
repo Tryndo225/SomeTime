@@ -169,20 +169,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b9de02d48ec3dc4e8c5483965aafb2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypewriterEffect
-  targetText: {fileID: 0}
-  textToType: Coming Soon
-  charsPerSecond: 40
+  targetText: {fileID: 31768725}
+  textToType: Coming Soon...
+  charsPerSecond: 5
   skipMultiplier: 8
-  punctuationPause: 0.2
+  punctuationPause: 1
   useUnscaledTime: 0
   startOnEnable: 1
   allowSkipWithMouse: 1
   skipMouseButton: 0
   changeSceneWhenFinished: 1
   nextScene:
-    sceneName: Level 1
-    scenePath: Assets/Scenes/Level 1.unity
-    sceneAsset: {fileID: 102900000, guid: 7a07145e1841a134185e54eb05e4161b, type: 3}
+    sceneName: Level Scene
+    scenePath: Assets/Scenes/Level Scene.unity
+    sceneAsset: {fileID: 102900000, guid: d478c7871d1de3845ae91171cd186d39, type: 3}
 --- !u!114 &31768725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,8 +212,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190335
+  m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 1
   m_colorMode: 3
   m_fontColorGradient:
@@ -762,7 +762,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.7882353}
   m_FlipX: 0
@@ -1226,7 +1226,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 0
   m_Sprite: {fileID: -3805574080935560123, guid: 6591f227efbc69c4287394eaa7e0a34e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.7882353}
   m_FlipX: 1
@@ -1592,7 +1592,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 1476248777}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
